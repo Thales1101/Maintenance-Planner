@@ -6097,6 +6097,112 @@
       stroke-dashoffset: 0;
     }
   }
+  /* talking to Eddy */
+  .as-bubble.as-talk {
+    width: min(360px, calc(100vw - 24px));
+  }
+  .as-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: min(300px, 42vh);
+    overflow: auto;
+    margin: 4px 0 2px;
+    padding-right: 2px;
+    overscroll-behavior: contain;
+  }
+  .as-m {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 90%;
+  }
+  .as-m.me {
+    align-self: flex-end;
+    align-items: flex-end;
+  }
+  .as-m span {
+    background: var(--surface-2);
+    border-radius: 12px 12px 12px 4px;
+    padding: 6px 10px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .as-m.me span {
+    background: color-mix(in srgb, var(--accent) 28%, var(--surface));
+    border-radius: 12px 12px 4px 12px;
+  }
+  .as-cacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 5px;
+  }
+  .as-m.typing span {
+    display: inline-flex;
+    gap: 4px;
+    padding: 10px 12px;
+  }
+  .as-m.typing i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    animation: asDot 1s ease-in-out infinite;
+  }
+  .as-m.typing i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .as-m.typing i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  @keyframes asDot {
+    0%,
+    80%,
+    100% {
+      opacity: 0.3;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+  }
+  .as-ask {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .as-ask input {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+  }
+  @media (max-width: 899px) {
+    .as-ask input {
+      font-size: 16px;
+    }
+  }
+  .as-send {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .as-send .ico {
+    width: 17px;
+    height: 17px;
+  }
 </style>
 
 <div class="app">
@@ -6159,6 +6265,30 @@ const I18N = {
     'f.done': 'Done',
     'f.all': 'All',
     'nav.chat': 'Chat',
+    'ed.ph': 'Tell Eddy what to do…',
+    'ed.send': 'Send',
+    'ed.chat': 'Chat with Eddy',
+    'ed.thinking': 'Eddy is thinking…',
+    'ed.hello':
+      'Tell me what to do, for example “show overdue orders”, “open BC-01”, “dashboard for this week” or “new order: belt torn on BC-03”.',
+    'ed.formReady': 'I filled in the form. Check it and press “{b}”.',
+    'ed.notFound': 'I could not find “{q}”.',
+    'ed.noRight': 'You can only view in this app, so I cannot change anything for you.',
+    'ed.locked': 'Order {no} is closed and locked.',
+    'ed.confirmStatus': 'Change {no} to “{s}”?',
+    'ed.confirmComment': 'Add this comment to {no}: “{c}”?',
+    'ed.yes': 'Yes, do it',
+    'ed.no': 'Cancel',
+    'ed.done': 'Done.',
+    'ed.cancelled': 'OK, I left it as it is.',
+    'ed.doneConfirm': 'I opened {no}. Confirm “Done” there; it asks for the sign-off.',
+    'ed.rejectConfirm': 'I opened {no}. Write the reason and confirm the rejection there.',
+    'ed.unknown':
+      'Sorry, I did not get that. Try “show overdue”, “open BC-01”, “my tasks”, “dashboard month” or “new order: …”.',
+    'ed.failed': 'Something went wrong, please try again.',
+    'ed.clear': 'Clear chat',
+    'ed.here': 'Here you go.',
+    'ed.ok': 'On it!',
     'as.vpick': 'Which voice',
     'as.vauto': "Automatic (best man's voice)",
     'as.vtest': 'Listen',
@@ -7458,6 +7588,30 @@ const I18N = {
     'f.done': 'დასრულებული',
     'f.all': 'ყველა',
     'nav.chat': 'ჩატი',
+    'ed.ph': 'უთხარით ედის, რა გააკეთოს…',
+    'ed.send': 'გაგზავნა',
+    'ed.chat': 'ედისთან საუბარი',
+    'ed.thinking': 'ედი ფიქრობს…',
+    'ed.hello':
+      'მითხარით, რა გავაკეთო, მაგალითად „მაჩვენე ვადაგადაცილებული დავალებები“, „გახსენი BC-01“, „ამ კვირის მიმოხილვა“ ან „ახალი დავალება: BC-03-ზე ლენტი გაწყდა“.',
+    'ed.formReady': 'ფორმა შევავსე. გადაამოწმეთ და დააჭირეთ „{b}“.',
+    'ed.notFound': 'ვერ ვიპოვე „{q}“.',
+    'ed.noRight': 'აპში მხოლოდ ნახვის უფლება გაქვთ, ამიტომ ვერაფერს შევცვლი.',
+    'ed.locked': 'დავალება {no} დახურული და დაბლოკილია.',
+    'ed.confirmStatus': '{no}-ის სტატუსი შევცვალო „{s}“-ზე?',
+    'ed.confirmComment': 'დავამატო ეს კომენტარი {no}-ს: „{c}“?',
+    'ed.yes': 'დიახ, გააკეთე',
+    'ed.no': 'გაუქმება',
+    'ed.done': 'მზადაა.',
+    'ed.cancelled': 'კარგი, ისე დავტოვე.',
+    'ed.doneConfirm': 'გავხსენი {no}. იქ დაადასტურეთ „დასრულება“, ხელმოწერას მოითხოვს.',
+    'ed.rejectConfirm': 'გავხსენი {no}. ჩაწერეთ მიზეზი და იქ დაადასტურეთ უარყოფა.',
+    'ed.unknown':
+      'ბოდიში, ვერ გავიგე. სცადეთ „ვადაგადაცილებულები“, „გახსენი BC-01“, „ჩემი დავალებები“, „თვის მიმოხილვა“ ან „ახალი დავალება: …“.',
+    'ed.failed': 'რაღაც შეცდომა მოხდა, სცადეთ ხელახლა.',
+    'ed.clear': 'ჩატის გასუფთავება',
+    'ed.here': 'აი, ინებეთ.',
+    'ed.ok': 'ახლავე!',
     'as.vpick': 'რომელი ხმა',
     'as.vauto': 'ავტომატური (საუკეთესო მამაკაცის ხმა)',
     'as.vtest': 'მოსმენა',
@@ -8756,6 +8910,30 @@ const I18N = {
     'f.done': 'Выполненные',
     'f.all': 'Все',
     'nav.chat': 'Чат',
+    'ed.ph': 'Скажите Эдди, что сделать…',
+    'ed.send': 'Отправить',
+    'ed.chat': 'Чат с Эдди',
+    'ed.thinking': 'Эдди думает…',
+    'ed.hello':
+      'Скажите, что сделать, например «покажи просроченные наряды», «открой BC-01», «отчёт за эту неделю» или «новый наряд: порвана лента на BC-03».',
+    'ed.formReady': 'Я заполнил форму. Проверьте её и нажмите «{b}».',
+    'ed.notFound': 'Не нашёл «{q}».',
+    'ed.noRight': 'У вас в приложении только просмотр, поэтому я не могу ничего изменить.',
+    'ed.locked': 'Наряд {no} закрыт и заблокирован.',
+    'ed.confirmStatus': 'Перевести {no} в статус «{s}»?',
+    'ed.confirmComment': 'Добавить к {no} комментарий: «{c}»?',
+    'ed.yes': 'Да, сделай',
+    'ed.no': 'Отмена',
+    'ed.done': 'Готово.',
+    'ed.cancelled': 'Хорошо, оставил как есть.',
+    'ed.doneConfirm': 'Открыл {no}. Подтвердите там «Выполнено», потребуется подпись.',
+    'ed.rejectConfirm': 'Открыл {no}. Укажите причину и подтвердите отклонение там.',
+    'ed.unknown':
+      'Извините, не понял. Попробуйте «просроченные», «открой BC-01», «мои задачи», «отчёт за месяц» или «новый наряд: …».',
+    'ed.failed': 'Что-то пошло не так, попробуйте ещё раз.',
+    'ed.clear': 'Очистить чат',
+    'ed.here': 'Пожалуйста.',
+    'ed.ok': 'Сейчас!',
     'as.vpick': 'Какой голос',
     'as.vauto': 'Автоматически (лучший мужской голос)',
     'as.vtest': 'Прослушать',
@@ -20200,7 +20378,8 @@ function asToggle() {
     asRender();
     asMood('idle');
     asSnd('close');
-  } else asTip();
+  } else if (AS.chat.length > 1) asOpenChat();
+  else asTip();
 }
 function asCheer(no) {
   if (!AS.on) return;
@@ -20286,7 +20465,7 @@ function asCheck() {
   AS.noteN = n;
 }
 const asBubble = m =>
-  `<div class="as-bubble${m.noFoot ? ' nofoot' : ''}" role="status" aria-live="polite"><button type="button" class="as-x" data-act="as-close" aria-label="${esc(t('as.close'))}" title="${esc(t('as.close'))}">×</button>${m.kicker ? `<div class="as-k">${esc(m.kicker)}</div>` : ''}${m.title ? `<b class="as-t">${esc(m.title)}</b>` : ''}${(m.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}${m.list?.length ? `<div class="as-list">${m.list.map(([id, no, ti, over]) => `<button type="button" class="as-tk${over ? ' over' : ''}" data-act="open-tk" data-id="${esc(id)}"><code>${esc(no)}</code><span>${esc(ti)}</span></button>`).join('')}${m.more ? `<small>${esc(t('as.more', { n: m.more }))}</small>` : ''}</div>` : ''}${m.acts?.length ? `<div class="as-acts">${m.acts.map(([l, a, id], i) => `<button type="button" class="btn sm${i ? '' : ' primary'}" data-act="${a}" data-id="${esc(id)}">${esc(l)}</button>`).join('')}</div>` : ''}<div class="as-foot"><button type="button" class="as-link" data-act="as-next">${esc(t('as.next'))} →</button><button type="button" class="as-link muted" data-act="as-hide">${esc(t('as.hide'))}</button></div></div>`;
+  `<div class="as-bubble${m.noFoot ? ' nofoot' : ''}${m.chat ? ' as-talk' : ''}" role="status" aria-live="polite"><button type="button" class="as-x" data-act="as-close" aria-label="${esc(t('as.close'))}" title="${esc(t('as.close'))}">×</button>${m.kicker ? `<div class="as-k">${esc(m.kicker)}</div>` : ''}${m.title ? `<b class="as-t">${esc(m.title)}</b>` : ''}${(m.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}${m.chat ? asChatHtml() : ''}${m.list?.length ? `<div class="as-list">${m.list.map(([id, no, ti, over]) => `<button type="button" class="as-tk${over ? ' over' : ''}" data-act="open-tk" data-id="${esc(id)}"><code>${esc(no)}</code><span>${esc(ti)}</span></button>`).join('')}${m.more ? `<small>${esc(t('as.more', { n: m.more }))}</small>` : ''}</div>` : ''}${m.acts?.length ? `<div class="as-acts">${m.acts.map(([l, a, id], i) => `<button type="button" class="btn sm${i ? '' : ' primary'}" data-act="${a}" data-id="${esc(id)}">${esc(l)}</button>`).join('')}</div>` : ''}${m.noFoot ? '' : `<form class="as-ask" autocomplete="off"><input id="asIn" maxlength="300" enterkeyhint="send" placeholder="${esc(t('ed.ph'))}" aria-label="${esc(t('ed.ph'))}"><button type="submit" class="iconbtn sm as-send" aria-label="${esc(t('ed.send'))}" title="${esc(t('ed.send'))}">${ico('send')}</button></form>`}<div class="as-foot">${m.chat ? `<button type="button" class="as-link" data-act="as-clear">${esc(t('ed.clear'))}</button>` : `<button type="button" class="as-link" data-act="as-next">${esc(t('as.next'))} →</button>`}<button type="button" class="as-link muted" data-act="as-hide">${esc(t('as.hide'))}</button></div></div>`;
 function asRender() {
   let root = $('#asstRoot');
   if (!root) {
@@ -20315,8 +20494,15 @@ function asRender() {
   const slot = root.querySelector('.as-slot'),
     html = AS.open && AS.msg ? asBubble(AS.msg()) : '';
   if (slot.dataset.h !== html) {
+    const typed = $('#asIn')?.value || '',
+      focused = document.activeElement?.id === 'asIn';
     slot.innerHTML = html;
     slot.dataset.h = html;
+    const ch = $('#asChat');
+    if (ch) ch.scrollTop = ch.scrollHeight;
+    const i = $('#asIn');
+    if (i && typed) i.value = typed;
+    if (i && focused) i.focus();
   }
   asPlace();
   asCheck();
@@ -20610,6 +20796,449 @@ function asChute(then, from) {
     then?.();
   }, 4250);
 }
+
+/* ---------- talking to Eddy ----------
+   A message box in his bubble. Claude reads the message together with a compact summary of the site (orders,
+   equipment, people, plans) and answers with a reply plus up to 3 actions, which the app carries out:
+   show a screen or a filtered list, open an order or a machine, fill in a new-order or edit form, propose a
+   status change / comment (the user confirms), dashboard period, knock, hide, sounds, reminders.
+   Claude is reached through the artifact's "sample" capability on claude.ai, or the "eddy" Edge Function on a
+   Supabase server. Without either, a keyword parser understands the simple commands in all three languages. */
+const ED_RULES =
+  'You are Eddy, the friendly helper inside the Maintenance Planner app (maintenance of terminals, ports and industrial sites). The user writes in English, Georgian or Russian. Work out what they want and answer with ONE JSON object and nothing else:\n{"reply":"short friendly answer in the user\'s language, at most 3 sentences","actions":[]}\nUp to 3 actions, each one of:\n{"type":"view","view":"plan|tickets|schedule|equipment|people|dashboard|chat|settings"}\n{"type":"filter","status":"active|overdue|progress|done|rejected|unsigned|all","priority":"all|critical|high|medium|low","mine":false,"search":""}\n{"type":"open_order","no":"work order number"}\n{"type":"open_equipment","code":"equipment code"}\n{"type":"new_order","title":"","equipment":"code","priority":"critical|high|medium|low","discipline":"Mechanical|Electrical|Structural|Lubrication|Safety|Inspection|Cleaning","crew":"","responsible":"person name","due":"YYYY-MM-DD","details":""}\n{"type":"set_status","no":"","status":"open|progress|hold|done|rejected"}\n{"type":"assign","no":"","person":"person name"}\n{"type":"comment","no":"","text":""}\n{"type":"dashboard","period":"week|month|quarter|year"}\n{"type":"remind"} (knock now and list the user\'s tasks)\n{"type":"hide"} (Eddy leaves through his door)\n{"type":"sounds","on":true}\n{"type":"reminders","every":60} (0, 30, 60 or 120 minutes)\nRules:\n- Use only work order numbers, equipment codes and people that appear in DATA. Never invent records, numbers or dates.\n- Questions ("how many", "what is due", "which conveyor") are answered in "reply" from DATA, with no action or with a filter/view action that shows the matching items.\n- To create an order use new_order with what the user said; the app opens a filled-in form for the user to check and save.\n- Changes (status, assignment, comment) are only proposed: the app asks the user to confirm.\n- If the request is unclear, ask one short question in "reply" and use no actions. If it is not about maintenance or this app, answer briefly and kindly.\n- DATA.today is the current date; turn words like "tomorrow" or "Friday" into YYYY-MM-DD.\nDATA: orders are [number,title,status,priority,due,equipment code,crew,responsible,discipline]; equipment is [code,name,zone,parent code]; people are [name,crew,position]; plans are [title,equipment code,next due].';
+AS.chat = [];
+AS.pend = {};
+AS.thinking = false;
+AS.sampler = null;
+const asNorm = s =>
+  String(s || '')
+    .trim()
+    .toLowerCase();
+function asFindOrder(q) {
+  const n = asNorm(q);
+  if (!n) return null;
+  const tail = n.replace(/^wo-?/, '');
+  return (
+    S.tk.find(x => asNorm(x.no) === n) ||
+    (tail.length >= 3 ? S.tk.find(x => asNorm(x.no).endsWith(tail)) : null) ||
+    S.tk.find(x => !tkClosed(x) && asNorm(x.title).includes(n)) ||
+    S.tk.find(x => asNorm(x.title).includes(n)) ||
+    null
+  );
+}
+function asFindEq(q) {
+  const n = asNorm(q);
+  if (!n) return null;
+  return (
+    S.eq.find(e => asNorm(e.code) === n) ||
+    S.eq.find(e => asNorm(e.code).startsWith(n)) ||
+    S.eq.find(e => asNorm(e.name).includes(n)) ||
+    null
+  );
+}
+function asFindPerson(q) {
+  const n = asNorm(q);
+  if (!n) return null;
+  const ps = S.people.filter(x => x.active !== false);
+  return (
+    ps.find(x => asNorm(x.name) === n) ||
+    ps.find(x => asNorm(x.name).includes(n)) ||
+    ps.find(x =>
+      asNorm(x.name)
+        .split(/\s+/)
+        .some(w => w.length > 2 && n.includes(w))
+    ) ||
+    null
+  );
+}
+/* what Claude gets to see: small and to the point */
+function asContext() {
+  const me = myPerson(),
+    mi = meInfo(),
+    cut = (s, n) => String(s || '').slice(0, n),
+    code = id => eqById(id)?.code || '',
+    pn = id => personById(id)?.name || '',
+    open = S.tk.filter(x => !tkClosed(x)),
+    recent = S.tk
+      .filter(x => tkClosed(x))
+      .sort((a, b) => String(b.closedAt || '').localeCompare(String(a.closedAt || '')))
+      .slice(0, 15);
+  return {
+    today: today(),
+    user: mi?.name || '',
+    canEdit: !!S.canWrite,
+    screen: S.view,
+    counts: {
+      open: open.length,
+      overdue: open.filter(x => isOverdue(x)).length,
+      critical: open.filter(x => x.priority === 'critical').length,
+      dueToday: open.filter(x => x.due === today()).length,
+      mine: me ? open.filter(x => x.respId === me.id || x.apprId === me.id).length : 0,
+    },
+    orders: [...open.slice(0, 80), ...recent].map(x => [
+      x.no,
+      cut(x.title, 70),
+      x.status,
+      x.priority,
+      x.due || '',
+      code(x.assetId),
+      x.crew || '',
+      pn(x.respId),
+      x.category || '',
+    ]),
+    equipment: S.eq.slice(0, 150).map(e => [e.code, cut(e.name, 50), e.zone || '', code(e.parentId)]),
+    people: S.people
+      .filter(x => x.active !== false)
+      .slice(0, 60)
+      .map(x => [x.name, x.crew || '', x.position || '']),
+    plans: S.pm.slice(0, 40).map(x => [cut(x.title, 60), code(x.assetId), x.nextDue || '']),
+    crews: crewNames(),
+  };
+}
+const asHistory = () =>
+  AS.chat
+    .slice(-7, -1)
+    .map(c => (c.me ? 'USER: ' : 'EDDY: ') + c.text)
+    .join('\n');
+async function asAI(text) {
+  const ctx = JSON.stringify(asContext()),
+    history = asHistory();
+  if (window.claude?.use) {
+    AS.sampler ??= await window.claude.use('sample').catch(() => null);
+    if (!AS.sampler) return null;
+    return await AS.sampler.json(
+      `${ED_RULES}\n${ctx}\n${history ? 'EARLIER:\n' + history + '\n' : ''}USER: ${text}`,
+      { modelTier: 'default' }
+    );
+  }
+  if (S.sb) {
+    const { data, error } = await S.sb.functions.invoke('eddy', {
+      body: { message: text, context: ctx, history },
+    });
+    if (error || !data?.result) return null;
+    return data.result;
+  }
+  return null;
+}
+/* the keyword parser: simple commands in English, Georgian and Russian */
+function asRules(text) {
+  const s = text.toLowerCase(),
+    has = re => re.test(s),
+    wo = text.match(/\bWO-[\w-]+/i),
+    esc2 = c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+    eq = S.eq.find(e => new RegExp('(^|[\\s,(])' + esc2(e.code) + '($|[\\s,.!?)])', 'i').test(text));
+  /* whole words only: "пока" (bye) is also the start of "покажи" (show) */
+  const word = re => new RegExp('(^|[\\s,.!?])(' + re + ')(?=$|[\\s,.!?])', 'i').test(s);
+  if (word('hide|go away|bye|goodbye|спрячься|спрячь|уйди|пока|до свидания|დაიმალე|დამალე|წადი|ნახვამდის'))
+    return { reply: t('as.bye'), actions: [{ type: 'hide' }] };
+  if (has(/how many|сколько|რამდენი/)) {
+    const c = asCounts();
+    return {
+      reply: [t('as.over', { n: c.over }), t('as.crit', { n: c.crit }), t('as.pm', { n: c.pm })].join(' · '),
+      actions: [],
+    };
+  }
+  if (has(/remind|knock|напомни|постучи|შემახსენე|დააკაკუნე/))
+    return { reply: t('ed.ok'), actions: [{ type: 'remind' }] };
+  if (
+    has(/\b(new|create|add|make)\b.*\b(order|job|task)\b|создай|создать|новый наряд|შექმენი|ახალი დავალება/)
+  ) {
+    const m = text.match(/[:：]\s*(.+)$/),
+      title = (
+        m ? m[1] : text.replace(/^.*?(work order|order|job|task|наряд|задачу|задача|დავალება)\s*/i, '')
+      ).trim();
+    return { reply: '', actions: [{ type: 'new_order', title, equipment: eq?.code }] };
+  }
+  if (wo) return { reply: '', actions: [{ type: 'open_order', no: wo[0] }] };
+  if (eq) return { reply: '', actions: [{ type: 'open_equipment', code: eq.code }] };
+  if (has(/overdue|late|просроч|ვადაგადაც/))
+    return { reply: t('ed.here'), actions: [{ type: 'filter', status: 'overdue' }] };
+  if (has(/critical|urgent|критич|срочн|კრიტიკ|სასწრაფ/))
+    return { reply: t('ed.here'), actions: [{ type: 'filter', status: 'active', priority: 'critical' }] };
+  if (has(/\bmy\b|\bmine\b|мои|моих|ჩემი/))
+    return { reply: t('ed.here'), actions: [{ type: 'filter', status: 'active', mine: true }] };
+  const per = has(/week|недел|კვირ/)
+    ? 'week'
+    : has(/quarter|квартал|კვარტალ/)
+      ? 'quarter'
+      : has(/year|год|წლ/)
+        ? 'year'
+        : 'month';
+  if (has(/dashboard|report|statistic|дашборд|отч[её]т|статист|მიმოხილვ|ანგარიშ|სტატისტ/))
+    return { reply: t('ed.here'), actions: [{ type: 'dashboard', period: per }] };
+  if (has(/sounds? off|mute|без звука|выключи звук|ხმა გამორთე|ჩუმად/))
+    return { reply: t('ed.done'), actions: [{ type: 'sounds', on: false }] };
+  if (has(/sounds? on|включи звук|ხმა ჩართე/))
+    return { reply: t('ed.done'), actions: [{ type: 'sounds', on: true }] };
+  if (has(/settings|настройк|პარამეტრ/))
+    return { reply: t('ed.here'), actions: [{ type: 'view', view: 'settings' }] };
+  for (const [v, re] of [
+    ['plan', /site plan|\bmap\b|layout|карт|план площадки|რუკ|ტერიტორ/],
+    ['schedule', /schedule|\bpm\b|maintenance plan|график|план то|განრიგ|გეგმ/],
+    ['equipment', /equipment|machine|оборудован|აღჭურვ/],
+    ['people', /people|team|staff|люди|сотрудник|команд|ხალხ|თანამშრომ|გუნდ/],
+    ['chat', /\bchat\b|чат|ჩატ/],
+    ['tickets', /orders|work order|tasks|jobs|наряд|задач|დავალებ/],
+  ])
+    if (re.test(s)) return { reply: t('ed.here'), actions: [{ type: 'view', view: v }] };
+  return null;
+}
+const asAskYes = (text, fn) => {
+  const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  AS.pend[id] = fn;
+  return {
+    text,
+    acts: [
+      [t('ed.yes'), 'as-yes', id],
+      [t('ed.no'), 'as-no', id],
+    ],
+  };
+};
+async function asAct(a) {
+  const no = a.no || a.order || '',
+    can = () => S.canWrite,
+    go = () => {
+      closeSheet();
+      S.drawer = null;
+    };
+  switch (a.type) {
+    case 'view': {
+      if (a.view === 'settings') return void settingsSheet();
+      if (!['plan', 'tickets', 'schedule', 'equipment', 'people', 'dashboard', 'chat'].includes(a.view))
+        return;
+      go();
+      S.view = a.view;
+      renderAll();
+      scrollTo(0, 0);
+      return;
+    }
+    case 'filter': {
+      go();
+      S.view = 'tickets';
+      S.f = {
+        status: ['active', 'overdue', 'progress', 'done', 'rejected', 'unsigned', 'all'].includes(a.status)
+          ? a.status
+          : 'active',
+        prio: ['critical', 'high', 'medium', 'low'].includes(a.priority) ? a.priority : 'all',
+        zone: 'all',
+        kind: 'all',
+        resp: a.mine && myPerson() ? 'me' : 'all',
+        q: String(a.search || '').slice(0, 60),
+      };
+      renderAll();
+      scrollTo(0, 0);
+      return;
+    }
+    case 'open_order': {
+      const x = asFindOrder(no);
+      if (!x) return t('ed.notFound', { q: no });
+      closeSheet();
+      openTicket(x.id);
+      return;
+    }
+    case 'open_equipment': {
+      const e = asFindEq(a.code || a.equipment);
+      if (!e) return t('ed.notFound', { q: a.code || a.equipment || '' });
+      closeSheet();
+      openEq(e.id);
+      return;
+    }
+    case 'new_order': {
+      if (!can()) return t('ed.noRight');
+      const e = asFindEq(a.equipment),
+        who = asFindPerson(a.responsible),
+        xy = e ? eqXY(e) : null;
+      go();
+      renderAll();
+      ticketForm({
+        title: String(a.title || '').slice(0, 140),
+        assetId: e?.id || null,
+        x: xy?.x ?? null,
+        y: xy?.y ?? null,
+        priority: ['critical', 'high', 'medium', 'low'].includes(a.priority) ? a.priority : 'medium',
+        category: CATS.find(c => asNorm(c) === asNorm(a.discipline)) || 'Mechanical',
+        crew: String(a.crew || ''),
+        respId: who?.id || null,
+        due: /^\d{4}-\d{2}-\d{2}$/.test(a.due || '') ? a.due : undefined,
+        desc: String(a.details || '').slice(0, 1000),
+        kind: 'unscheduled',
+      });
+      return t('ed.formReady', { b: t('fm.create') });
+    }
+    case 'set_status': {
+      const x = asFindOrder(no),
+        st = a.status;
+      if (!x) return t('ed.notFound', { q: no });
+      if (!can()) return t('ed.noRight');
+      if (tkLocked(x)) return t('ed.locked', { no: x.no });
+      if (!['open', 'progress', 'hold', 'done', 'rejected'].includes(st) || x.status === st) return;
+      if (st === 'done' || st === 'rejected') {
+        closeSheet();
+        openTicket(x.id);
+        if (st === 'done') S.confirmDone = true;
+        else S.confirmRej = x.id;
+        renderDrawer();
+        return t(st === 'done' ? 'ed.doneConfirm' : 'ed.rejectConfirm', { no: x.no });
+      }
+      return asAskYes(t('ed.confirmStatus', { no: x.no, s: stL(st) }), async () => {
+        closeSheet();
+        openTicket(x.id);
+        await setStatus(st);
+      });
+    }
+    case 'assign': {
+      const x = asFindOrder(no),
+        who = asFindPerson(a.person);
+      if (!x) return t('ed.notFound', { q: no });
+      if (!who) return t('ed.notFound', { q: a.person || '' });
+      if (!can()) return t('ed.noRight');
+      if (tkLocked(x)) return t('ed.locked', { no: x.no });
+      go();
+      renderAll();
+      ticketForm({ ...x, respId: who.id });
+      return t('ed.formReady', { b: t('btn.save') });
+    }
+    case 'comment': {
+      const x = asFindOrder(no),
+        c = String(a.text || '')
+          .trim()
+          .slice(0, 1000);
+      if (!x) return t('ed.notFound', { q: no });
+      if (!c) return;
+      if (!can()) return t('ed.noRight');
+      return asAskYes(t('ed.confirmComment', { no: x.no, c }), async () => {
+        await addNote(x.id, c);
+        await Store.update('tickets/' + x.id, { updatedAt: nowIso() });
+      });
+    }
+    case 'dashboard': {
+      go();
+      S.dp = { k: ['week', 'month', 'quarter', 'year'].includes(a.period) ? a.period : 'month', off: 0 };
+      S.view = 'dashboard';
+      renderAll();
+      scrollTo(0, 0);
+      return;
+    }
+    case 'remind':
+      setTimeout(() => asKnock(true), 900);
+      return;
+    case 'hide':
+      setTimeout(asLeave, 1400);
+      return;
+    case 'sounds':
+      AS.snd = !!a.on;
+      asSave();
+      return;
+    case 'reminders':
+      AS.rem = AS_REM.includes(+a.every) ? +a.every : 60;
+      asSave();
+      asSet('mp-asst-next', AS.rem ? Date.now() + AS.rem * 60e3 : 0);
+      return;
+  }
+}
+async function asRunActions(list) {
+  const out = [];
+  for (const a of Array.isArray(list) ? list.slice(0, 3) : []) {
+    try {
+      const m = await asAct(a && typeof a === 'object' ? a : {});
+      if (m) out.push(typeof m === 'string' ? { text: m } : m);
+    } catch (e) {
+      console.warn('eddy:', e);
+      out.push({ text: t('ed.failed') });
+    }
+  }
+  return out;
+}
+const asChatView = () => ({ kicker: t('ed.chat'), chat: true });
+function asOpenChat() {
+  if (!AS.chat.length) AS.chat.push({ text: t('ed.hello') });
+  asSay(asChatView, 'talk', 1200);
+  asFocusIn(true);
+}
+const asFocusIn = force =>
+  setTimeout(() => {
+    const i = $('#asIn');
+    if (i && (force ? !isPhone() : true)) i.focus();
+  }, 60);
+async function asAsk(text) {
+  text = String(text || '')
+    .trim()
+    .slice(0, 300);
+  if (!text || AS.thinking || !AS.on) return;
+  const typing = document.activeElement?.id === 'asIn';
+  if (!AS.chat.length) AS.chat.push({ text: t('ed.hello') });
+  AS.chat.push({ me: true, text });
+  AS.thinking = true;
+  asSay(asChatView, 'think', 0);
+  asSnd('tick');
+  if (typing) asFocusIn();
+  let res = null;
+  try {
+    res = await asAI(text);
+  } catch (e) {
+    console.warn('eddy AI:', e?.message || e);
+  }
+  if (!res || typeof res !== 'object' || (!res.reply && !res.actions)) res = asRules(text);
+  AS.thinking = false;
+  const reply = String(res?.reply || '').slice(0, 700),
+    extra = await asRunActions(res?.actions);
+  if (reply) AS.chat.push({ text: reply });
+  extra.forEach(m => AS.chat.push(m));
+  if (!reply && !extra.length)
+    AS.chat.push({ text: t((res?.actions || []).length ? 'ed.here' : 'ed.unknown') });
+  AS.chat = AS.chat.slice(-40);
+  if (!AS.on) return;
+  AS.msg = asChatView;
+  AS.open = true;
+  asRender();
+  asMood('talk', 1800);
+  asSnd('pop');
+  if (typing) asFocusIn();
+  if (reply) asSpeakText(reply);
+}
+/* Eddy reads short replies aloud with the same voice as his knock */
+function asSpeakText(text) {
+  if (!AS.on || !AS.snd || !AS.voice || !('speechSynthesis' in window) || text.length > 240) return;
+  try {
+    const v = asPicked() || asVoice(LANG) || asVoice('en');
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    if (v) u.voice = v;
+    u.lang = v?.lang || { en: 'en-US', ka: 'ka-GE', ru: 'ru-RU' }[LANG];
+    u.rate = 0.95;
+    u.pitch = asIsMale(v) || asPicked() ? 1 : 0.82;
+    speechSynthesis.speak(u);
+  } catch {}
+}
+const asChatHtml = () =>
+  `<div class="as-chat" id="asChat">${AS.chat
+    .slice(-14)
+    .map(
+      c =>
+        `<div class="as-m ${c.me ? 'me' : 'ed'}"><span>${esc(c.text)}</span>${c.acts?.length ? `<div class="as-cacts">${c.acts.map(([l, a, id], i) => `<button type="button" class="btn sm${i ? '' : ' primary'}" data-act="${a}" data-id="${esc(id)}"${c.used ? ' disabled' : ''}>${esc(l)}</button>`).join('')}</div>` : ''}</div>`
+    )
+    .join(
+      ''
+    )}${AS.thinking ? `<div class="as-m ed typing" aria-label="${esc(t('ed.thinking'))}"><span><i></i><i></i><i></i></span></div>` : ''}</div>`;
+/* Eddy's message box takes its own submits before the app's form handler sees them */
+document.addEventListener(
+  'submit',
+  ev => {
+    const f = ev.target.closest?.('.as-ask');
+    if (!f) return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    const i = f.querySelector('input'),
+      v = i.value;
+    i.value = '';
+    asAsk(v);
+  },
+  true
+);
+const asUsePend = id =>
+  AS.chat.forEach(c => {
+    if (c.acts?.some(x => x[2] === id)) c.used = true;
+  });
 
 /* ---------- the right tool for the job ----------
    Opening a work order makes Eddy work on it for a few seconds with the tool of its crew or discipline:
@@ -21504,6 +22133,35 @@ document.addEventListener('click', async ev => {
         if (id === 'on') asArrive();
         else asLeave();
         settingsSheet();
+        break;
+      case 'as-yes': {
+        const f = AS.pend[id];
+        delete AS.pend[id];
+        asUsePend(id);
+        if (f)
+          try {
+            await f();
+            AS.chat.push({ text: t('ed.done') });
+          } catch (e) {
+            console.warn('eddy:', e);
+            AS.chat.push({ text: t('ed.failed') });
+          }
+        AS.msg = asChatView;
+        AS.open = true;
+        asRender();
+        asMood('talk', 1200);
+        break;
+      }
+      case 'as-no':
+        delete AS.pend[id];
+        asUsePend(id);
+        AS.chat.push({ text: t('ed.cancelled') });
+        asRender();
+        break;
+      case 'as-clear':
+        AS.chat = [];
+        AS.pend = {};
+        asOpenChat();
         break;
       case 'as-vtest':
         asCallName();
