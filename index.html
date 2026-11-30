@@ -5622,7 +5622,7 @@
     background: #245a7c;
     box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.18);
     transform-origin: 100% 50%;
-    transition: transform 0.45s ease-in-out;
+    transition: transform 0.36s cubic-bezier(0.6, 0, 1, 0.55); /* closing: speeds up into the slam (the browser needs ~50 ms to start it) */
     backface-visibility: visible;
   }
   .as-door.to-l .as-dpanel {
@@ -5630,6 +5630,7 @@
   }
   .as-door.open .as-dpanel {
     transform: rotateY(-108deg);
+    transition: transform 1.4s cubic-bezier(0.25, 0.1, 0.35, 1); /* opening: slow, as long as the creak */
   }
   .as-door.to-l.open .as-dpanel {
     transform: rotateY(108deg);
@@ -5958,6 +5959,83 @@
       transform: rotate(-10deg);
     }
   }
+  /* parachute */
+  .asst.pre {
+    opacity: 0;
+  }
+  .a-chute {
+    opacity: 0;
+    transform-origin: 50px -20px;
+  }
+  .asst.m-chute,
+  .asst.m-land {
+    z-index: 60;
+    pointer-events: none;
+  }
+  .asst.m-chute > *,
+  .asst.m-land > * {
+    pointer-events: none;
+  }
+  .m-chute .a-chute {
+    opacity: 1;
+  }
+  .m-chute .as-bot svg {
+    transform-origin: 50% -45%;
+    animation: asGlide 1.3s ease-in-out infinite alternate;
+  }
+  .m-chute .a-body {
+    animation: none;
+  }
+  .m-chute .a-armL {
+    transform: rotate(82deg);
+  }
+  .m-chute .a-armR {
+    transform: rotate(-22deg);
+  }
+  .m-chute .a-footL {
+    animation: asSway 0.9s ease-in-out infinite alternate;
+  }
+  .m-chute .a-footR {
+    animation: asSway 0.9s ease-in-out 0.3s infinite alternate-reverse;
+  }
+  .m-chute .a-mouth {
+    opacity: 0;
+  }
+  .m-chute .a-mouthO {
+    opacity: 1;
+  }
+  .m-chute .a-shadow {
+    opacity: 0;
+    animation: none;
+  }
+  .m-land .a-chute {
+    opacity: 1;
+    animation: asChuteOff 0.75s ease-in forwards;
+  }
+  .m-land .a-body {
+    animation: asJump 0.45s ease-out 1;
+  }
+  @keyframes asGlide {
+    from {
+      transform: rotate(-7deg);
+    }
+    to {
+      transform: rotate(7deg);
+    }
+  }
+  @keyframes asChuteOff {
+    0% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(38px, 70px) rotate(35deg) scale(0.4, 0.15);
+    }
+  }
+  .as-vsel {
+    max-width: min(320px, 100%);
+  }
 </style>
 
 <div class="app">
@@ -6020,6 +6098,9 @@ const I18N = {
     'f.done': 'Done',
     'f.all': 'All',
     'nav.chat': 'Chat',
+    'as.vpick': 'Which voice',
+    'as.vauto': "Automatic (best man's voice)",
+    'as.vtest': 'Listen',
     'as.lieOn': 'I was thinking about this one',
     'as.bye': 'See you next time!',
     'as.byeN': 'See you next time, {n}!',
@@ -7316,6 +7397,9 @@ const I18N = {
     'f.done': 'დასრულებული',
     'f.all': 'ყველა',
     'nav.chat': 'ჩატი',
+    'as.vpick': 'რომელი ხმა',
+    'as.vauto': 'ავტომატური (საუკეთესო მამაკაცის ხმა)',
+    'as.vtest': 'მოსმენა',
     'as.lieOn': 'ამ დავალებაზე ვფიქრობდი',
     'as.bye': 'შემდეგ შეხვედრამდე!',
     'as.byeN': 'შემდეგ შეხვედრამდე, {n}!',
@@ -8611,6 +8695,9 @@ const I18N = {
     'f.done': 'Выполненные',
     'f.all': 'Все',
     'nav.chat': 'Чат',
+    'as.vpick': 'Какой голос',
+    'as.vauto': 'Автоматически (лучший мужской голос)',
+    'as.vtest': 'Прослушать',
     'as.lieOn': 'Я думал об этом наряде',
     'as.bye': 'До встречи!',
     'as.byeN': 'До встречи, {n}!',
@@ -13867,7 +13954,7 @@ function settingsSheet() {
     ${S.canWrite && isAdmin() ? listEditor('zones') + listEditor('crews') : ''}
     ${isDev() ? row('iv.title', esc(t('iv.setP')), `<button type="button" class="btn sm" data-act="view" data-id="invoices">${ico('inv')}${esc(t('iv.open'))}</button>`) : ''}
     ${row('sg.title', esc(t('sg.p')) + (sigPerm() === 'denied' ? '<br><b>' + esc(t('sg.blocked')) + '</b>' : sigPerm() === 'na' ? '<br>' + esc(t('sg.na')) : ''), `<div class="row-actions"><div class="opt-row"><button type="button" data-act="sg-sound" data-id="on" aria-pressed="${SIG.on}">${esc(t('sg.soundOn'))}</button><button type="button" data-act="sg-sound" data-id="off" aria-pressed="${!SIG.on}">${esc(t('sg.soundOff'))}</button></div>${sigPerm() === 'default' ? `<button type="button" class="btn sm primary" data-act="sg-allow">${ico('bell')}${esc(t('sg.allow'))}</button>` : sigPerm() === 'granted' ? `<span class="ro-note">${esc(t('sg.allowed'))}</span>` : ''}<button type="button" class="btn sm" data-act="sg-test">${esc(t('sg.test'))}</button></div>`)}
-    ${row('as.set', esc(t('as.setP')), `<div class="row-actions as-setrow"><div class="opt-row"><button type="button" data-act="as-set" data-id="on" aria-pressed="${AS.on && !AS.door}">${esc(t('as.on'))}</button><button type="button" data-act="as-set" data-id="off" aria-pressed="${!AS.on || AS.door}">${esc(t('as.off'))}</button></div>${AS.on ? `<div class="as-grp"><span class="as-sl">${esc(t('as.rem'))}</span><div class="opt-row">${AS_REM.map(m => `<button type="button" data-act="as-rem" data-id="${m}" aria-pressed="${AS.rem === m}">${esc(t(m ? 'as.rem' + m : 'as.remOff'))}</button>`).join('')}</div></div><div class="as-grp"><span class="as-sl">${esc(t('as.snd'))}</span><div class="opt-row"><button type="button" data-act="as-snd" data-id="on" aria-pressed="${AS.snd}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-snd" data-id="off" aria-pressed="${!AS.snd}">${esc(t('as.sndOff'))}</button></div></div>${'speechSynthesis' in window ? `<div class="as-grp"><span class="as-sl">${esc(t('as.voice'))}</span><div class="opt-row"><button type="button" data-act="as-voice" data-id="on" aria-pressed="${AS.voice}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-voice" data-id="off" aria-pressed="${!AS.voice}">${esc(t('as.sndOff'))}</button></div></div>` : ''}<button type="button" class="btn sm" data-act="as-test">${esc(t('as.test'))}</button>${AS.pos ? `<button type="button" class="btn sm" data-act="as-reset">${esc(t('as.resetPos'))}</button>` : ''}` : ''}</div>`)}
+    ${row('as.set', esc(t('as.setP')), `<div class="row-actions as-setrow"><div class="opt-row"><button type="button" data-act="as-set" data-id="on" aria-pressed="${AS.on && !AS.door}">${esc(t('as.on'))}</button><button type="button" data-act="as-set" data-id="off" aria-pressed="${!AS.on || AS.door}">${esc(t('as.off'))}</button></div>${AS.on ? `<div class="as-grp"><span class="as-sl">${esc(t('as.rem'))}</span><div class="opt-row">${AS_REM.map(m => `<button type="button" data-act="as-rem" data-id="${m}" aria-pressed="${AS.rem === m}">${esc(t(m ? 'as.rem' + m : 'as.remOff'))}</button>`).join('')}</div></div><div class="as-grp"><span class="as-sl">${esc(t('as.snd'))}</span><div class="opt-row"><button type="button" data-act="as-snd" data-id="on" aria-pressed="${AS.snd}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-snd" data-id="off" aria-pressed="${!AS.snd}">${esc(t('as.sndOff'))}</button></div></div>${'speechSynthesis' in window ? `<div class="as-grp"><span class="as-sl">${esc(t('as.voice'))}</span><div class="opt-row"><button type="button" data-act="as-voice" data-id="on" aria-pressed="${AS.voice}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-voice" data-id="off" aria-pressed="${!AS.voice}">${esc(t('as.sndOff'))}</button></div></div>${AS.voice ? `<div class="as-grp"><span class="as-sl">${esc(t('as.vpick'))}</span><select class="sel as-vsel" id="asVoiceSel" aria-label="${esc(t('as.vpick'))}">${asVoiceOptions()}</select><button type="button" class="btn sm" data-act="as-vtest">${esc(t('as.vtest'))}</button></div>` : ''}` : ''}<button type="button" class="btn sm" data-act="as-test">${esc(t('as.test'))}</button>${AS.pos ? `<button type="button" class="btn sm" data-act="as-reset">${esc(t('as.resetPos'))}</button>` : ''}` : ''}</div>`)}
     ${row('s.people', esc(t('s.peopleP')), `<button type="button" class="btn sm" data-act="view" data-id="people">${ico('users')}${esc(t('s.peopleOpen'))}</button>`)}
     ${row('s.demo', esc(demo ? t('s.demoOn') : t('s.demoOff')), S.canWrite ? (demo && canDel() ? `<button type="button" class="btn sm danger" data-act="demo-clear">${esc(S.confirmDel ? t('s.demoRmC') : t('s.demoRm'))}</button>` : `<button type="button" class="btn sm" data-act="demo-load">${esc(t('s.demoLoad'))}</button>`) : '')}
     ${row('s.export', esc(t('s.exportP')), `<div class="row-actions"><button type="button" class="btn sm" data-act="export">${ico('dl')}${esc(t('s.exOrders'))}</button><button type="button" class="btn sm" data-act="export" data-id="labour">${esc(t('s.exMh'))}</button><button type="button" class="btn sm" data-act="export" data-id="materials">${esc(t('s.exMat'))}</button></div>`)}
@@ -19562,6 +19649,7 @@ const AS = {
   on: asLS('mp-asst', '1') !== '0',
   snd: asLS('mp-asst-snd', '1') !== '0',
   voice: asLS('mp-asst-voice', '1') !== '0',
+  vname: asLS('mp-asst-vname', ''),
   rem: +asLS('mp-asst-rem', '60') || 0,
   open: false,
   msg: null,
@@ -19743,6 +19831,16 @@ function asSnd(name) {
       case 'wake':
         tone(330, 0, 0.16, { vol: 0.1, to: 660 });
         break;
+      case 'chute':
+        hiss(0, 0.28, { f: 320, q: 0.7, vol: 0.55, type: 'lowpass' });
+        tone(85, 0, 0.26, { vol: 0.25, to: 52 });
+        hiss(0.25, 3.0, { f: 650, f2: 240, q: 0.4, vol: 0.12, type: 'lowpass' });
+        break;
+      case 'land':
+        tone(150, 0, 0.16, { vol: 0.4, to: 70 });
+        hiss(0, 0.1, { f: 900, q: 0.8, vol: 0.18 });
+        hiss(0.18, 0.4, { f: 500, f2: 200, q: 0.6, vol: 0.14, type: 'lowpass' });
+        break;
       case 'creak':
         if (asCreakBuf) {
           const n = c.createBufferSource(),
@@ -19830,6 +19928,14 @@ const asGear = (() => {
 const asSvg = () => `<svg viewBox="0 0 100 110" aria-hidden="true" focusable="false">
   <defs><mask id="asWr"><rect x="0" y="0" width="100" height="110" fill="#fff"/><rect x="92.2" y="14" width="5.6" height="9" rx="1" fill="#000" transform="rotate(20 95 23)"/></mask></defs>
   <ellipse class="a-shadow" cx="50" cy="104" rx="22" ry="4" fill="rgba(0,0,0,.18)"/>
+  <g class="a-chute">
+    <path d="M27 63 L1 -21 M73 63 L99 -21 M38 56 L27 -18 M62 56 L73 -18" stroke="#566874" stroke-width="1" fill="none"/>
+    <path d="M-3 -21 Q2 -70 50 -72 Q98 -70 103 -21 Q90 -27 76.5 -18 Q63 -27 50 -18 Q37 -27 23.5 -18 Q10 -27 -3 -21 Z" fill="#F2A900"/>
+    <path d="M50 -72 Q30 -68 23.5 -18 Q37 -27 50 -18 Z" fill="#F7F9FA"/>
+    <path d="M50 -72 Q94 -66 103 -21 Q90 -27 76.5 -18 Q74 -50 50 -72 Z" fill="#F7F9FA"/>
+    <path d="M-3 -21 Q2 -70 50 -72 Q98 -70 103 -21 Q90 -27 76.5 -18 Q63 -27 50 -18 Q37 -27 23.5 -18 Q10 -27 -3 -21 Z" fill="none" stroke="#15232D" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M50 -72 Q30 -68 23.5 -18 M50 -72 Q70 -66 76.5 -18" fill="none" stroke="#15232D" stroke-width="1.2"/>
+  </g>
   <g class="a-body">
     <g class="a-footL"><path d="M41 84 V94" stroke="#15232D" stroke-width="4" stroke-linecap="round"/><ellipse cx="40" cy="96" rx="7.5" ry="4.2" fill="#15232D"/></g>
     <g class="a-footR"><path d="M59 84 V94" stroke="#15232D" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="96" rx="7.5" ry="4.2" fill="#15232D"/></g>
@@ -19905,6 +20011,7 @@ function asSave() {
   asSet('mp-asst', AS.on ? '1' : '0');
   asSet('mp-asst-snd', AS.snd ? '1' : '0');
   asSet('mp-asst-voice', AS.voice ? '1' : '0');
+  asSet('mp-asst-vname', AS.vname || '');
   asSet('mp-asst-rem', AS.rem);
 }
 function asMood(m, ms) {
@@ -20117,11 +20224,14 @@ function asRender() {
     return;
   }
   if (!root.firstChild) {
-    root.innerHTML = `<div class="asst${AS.arriving ? '' : ' enter'} m-${AS.mood}" id="asst"><div class="as-slot"></div><button type="button" class="as-bot" data-act="as-bot" aria-label="${esc(t('as.name'))}" title="${esc(t('as.name'))}">${asSvg()}</button></div>`;
+    const chute = !AS.greeted && !AS.arriving && !asReduced();
+    AS.pre = chute;
+    root.innerHTML = `<div class="asst${AS.arriving || chute ? '' : ' enter'}${chute ? ' pre' : ''} m-${AS.mood}" id="asst"><div class="as-slot"></div><button type="button" class="as-bot" data-act="as-bot" aria-label="${esc(t('as.name'))}" title="${esc(t('as.name'))}">${asSvg()}</button></div>`;
     setTimeout(() => $('#asst')?.classList.remove('enter'), 700);
     if (!AS.greeted) {
       AS.greeted = true;
-      setTimeout(asGreet, 1400);
+      if (chute) setTimeout(() => asChute(() => setTimeout(asGreet, 250)), 350);
+      else setTimeout(asGreet, 1400);
     }
   }
   const bot = root.querySelector('.as-bot');
@@ -20225,7 +20335,8 @@ const asCls = () =>
   (AS.drag?.moved ? ' dragging' : '') +
   (AW.face ? ' face-l' : '') +
   (AS.door ? ' as-dooring' : '') +
-  (AS.tool ? ' t-' + AS.tool : '');
+  (AS.tool ? ' t-' + AS.tool : '') +
+  (AS.pre ? ' pre' : '');
 const awClear = () => {
   AW.t.forEach(clearTimeout);
   AW.t = [];
@@ -20318,6 +20429,22 @@ function asWander() {
       asMood('look');
       awLater(awHome, 1800 + Math.random() * 1800);
     });
+  } else if (roll >= 0.93) {
+    /* jump up out of the screen and come back down by parachute */
+    const el = $('#asst');
+    AW.act = 'sky';
+    asMood('hop');
+    awLater(() => {
+      const r = el.querySelector('.as-bot').getBoundingClientRect(),
+        up = `translate(0px,${-(r.top + r.height + 160).toFixed(0)}px)`;
+      el.style.transition = 'transform .7s cubic-bezier(.5,0,.9,.6)';
+      el.style.transform = up;
+      asSnd('pick');
+      awLater(() => {
+        AW.act = null;
+        asChute(null, up);
+      }, 750);
+    }, 380);
   } else {
     /* a little fidget on the spot */
     const m = ['twirl', 'look', 'hop'][Math.floor(Math.random() * 3)];
@@ -20369,6 +20496,44 @@ document.addEventListener(
   { capture: true, passive: true }
 );
 addEventListener('resize', () => asWanderStop());
+
+/* ---------- parachute ----------
+   He drops in from above the top of the screen, drifting in from a little to one side, swaying under the
+   canopy and holding the lines; on touchdown he bounces once and the parachute folds away. */
+function asChute(then, from) {
+  const el = $('#asst');
+  if (!el || asReduced()) {
+    AS.pre = false;
+    if (el) el.className = asCls();
+    return then?.();
+  }
+  AS.busy = true;
+  AW.face = false;
+  clearTimeout(AS.closeT);
+  AS.open = false;
+  asRender();
+  const r = el.querySelector('.as-bot').getBoundingClientRect(),
+    dx = (Math.random() * 2 - 1) * Math.min(90, innerWidth * 0.12);
+  el.style.transition = 'none';
+  el.style.transform = from || `translate(${dx.toFixed(0)}px,${-(r.top + r.height + 160).toFixed(0)}px)`;
+  AS.pre = false;
+  asMood('chute');
+  void el.offsetWidth;
+  el.style.transition = 'transform 3.4s cubic-bezier(.22,.55,.35,1)';
+  el.style.transform = '';
+  asSnd('chute');
+  setTimeout(() => {
+    asMood('land');
+    asSnd('land');
+  }, 3400);
+  setTimeout(() => {
+    el.style.transition = '';
+    el.style.transform = '';
+    AS.busy = false;
+    asMood('idle');
+    then?.();
+  }, 4250);
+}
 
 /* ---------- the right tool for the job ----------
    Opening a work order makes Eddy work on it for a few seconds with the tool of its crew or discipline:
@@ -20430,9 +20595,27 @@ function asDoorPlace(g) {
   d.style.top = bot.offsetTop + bot.offsetHeight - d.offsetHeight - 4 + 'px';
   d.style.left = (right ? bot.offsetLeft + bot.offsetWidth + 4 : bot.offsetLeft - d.offsetWidth - 4) + 'px';
 }
-function asLeave() {
+/* Timing: the door opens over 1.4 s, the length of the creak; it closes in 0.42 s and the slam lands as it shuts.
+   Visual steps start after the sound is scheduled plus the device's audio output delay, so eye and ear agree. */
+const AS_OPEN_MS = 1400,
+  AS_SHUT_MS = 420;
+const asLat = () => {
+  const c = SIG.ctx;
+  return c ? Math.min(300, Math.round(((c.outputLatency || 0) + (c.baseLatency || 0)) * 1000)) + 20 : 20;
+};
+function asDoorOpen(d) {
+  asSnd('creak');
+  setTimeout(() => d.classList.add('open'), asLat());
+}
+function asDoorShut(d) {
+  asSnd('shut');
+  setTimeout(() => d.classList.remove('open'), asLat());
+}
+/* wait (briefly) for the creak recording so the first open is not silent */
+const asCreakReady = () =>
+  Promise.race([asCreakLoad() || Promise.resolve(), new Promise(r => setTimeout(r, 500))]);
+async function asLeave() {
   if (!AS.on || AS.door) return;
-  asCreakLoad();
   asWanderStop();
   clearTimeout(AS.closeT);
   AS.open = false;
@@ -20449,18 +20632,22 @@ function asLeave() {
     toast(t('as.byeToast'), 4200);
     if ($('#sheetRoot [data-act=as-set]')) settingsSheet();
   };
-  const g = asReduced() ? null : asDoor();
-  if (!g) {
+  if (asReduced()) {
     asSpeak('as.byeN', 'as.bye');
     return bye();
   }
+  await asCreakReady();
+  const g = asDoor();
+  if (!g) return bye();
   const { d, bot, dx } = g,
-    later = (fn, ms) => setTimeout(fn, ms);
+    at = [];
+  const later = (fn, ms) => at.push(setTimeout(fn, ms));
+  const T_OPEN = 420,
+    T_BYE = T_OPEN + AS_OPEN_MS,
+    T_WALK = T_BYE + 1500,
+    T_SHUT = T_WALK + 950;
   later(() => d.classList.add('in'), 20);
-  later(() => {
-    d.classList.add('open');
-    asSnd('creak');
-  }, 450);
+  later(() => asDoorOpen(d), T_OPEN);
   later(() => {
     AW.face = dx < 0;
     asSay(
@@ -20474,9 +20661,8 @@ function asLeave() {
     AS.busy = true;
     asMood('wave');
     asDoorPlace(g);
-    asSnd('bye');
     asSpeak('as.byeN', 'as.bye');
-  }, 950);
+  }, T_BYE);
   later(() => {
     AS.open = false;
     asRender();
@@ -20487,21 +20673,20 @@ function asLeave() {
     bot.style.transition = 'transform .9s ease-in, opacity .9s ease-in';
     bot.style.transform = `translate(${dx.toFixed(1)}px,-3px) scale(.5)`;
     bot.style.opacity = '0';
-  }, 2500);
-  later(() => {
-    d.classList.remove('open');
-    asSnd('shut');
-  }, 3450);
-  later(() => d.classList.remove('in'), 3950);
-  later(() => {
-    d.remove();
-    bot.style.cssText = '';
-    bye();
-  }, 4350);
+  }, T_WALK);
+  later(() => asDoorShut(d), T_SHUT);
+  later(() => d.classList.remove('in'), T_SHUT + AS_SHUT_MS + 450);
+  later(
+    () => {
+      d.remove();
+      bot.style.cssText = '';
+      bye();
+    },
+    T_SHUT + AS_SHUT_MS + 850
+  );
 }
-function asArrive() {
+async function asArrive() {
   if (AS.on) return;
-  asCreakLoad();
   AS.on = true;
   asSave();
   AS.busy = true;
@@ -20519,77 +20704,115 @@ function asArrive() {
     asSnd('hello');
     if ($('#sheetRoot [data-act=as-set]')) settingsSheet();
   };
-  const g = asReduced() ? null : asDoor();
-  if (!g) return done();
-  const { d, bot, dx } = g,
+  if (asReduced()) return done();
+  const g0 = asDoor();
+  if (!g0) return done();
+  /* hidden inside the doorway while the recording loads */
+  g0.bot.style.transition = 'none';
+  g0.bot.style.transformOrigin = '50% 100%';
+  g0.bot.style.transform = `translate(${g0.dx.toFixed(1)}px,-3px) scale(.5)`;
+  g0.bot.style.opacity = '0';
+  await asCreakReady();
+  const { d, bot, dx } = g0,
     later = (fn, ms) => setTimeout(fn, ms);
-  bot.style.transition = 'none';
-  bot.style.transformOrigin = '50% 100%';
-  bot.style.transform = `translate(${dx.toFixed(1)}px,-3px) scale(.5)`;
-  bot.style.opacity = '0';
+  const T_OPEN = 420,
+    T_OUT = T_OPEN + AS_OPEN_MS - 300,
+    T_SHUT = T_OUT + 1050;
   later(() => d.classList.add('in'), 20);
-  later(() => {
-    d.classList.add('open');
-    asSnd('creak');
-  }, 450);
+  later(() => asDoorOpen(d), T_OPEN);
   later(() => {
     AW.face = dx > 0;
     asMood('walk');
     bot.style.transition = 'transform .9s ease-out, opacity .5s ease-out';
     bot.style.transform = '';
     bot.style.opacity = '1';
-  }, 950);
+  }, T_OUT);
   later(() => {
     AW.face = false;
     asMood('idle');
-    d.classList.remove('open');
-    asSnd('shut');
-  }, 2000);
-  later(() => d.classList.remove('in'), 2500);
-  later(() => {
-    d.remove();
-    bot.style.cssText = '';
-    done();
-  }, 2900);
+    asDoorShut(d);
+  }, T_SHUT);
+  later(() => d.classList.remove('in'), T_SHUT + AS_SHUT_MS + 450);
+  later(
+    () => {
+      d.remove();
+      bot.style.cssText = '';
+      done();
+    },
+    T_SHUT + AS_SHUT_MS + 850
+  );
 }
 
 /* ---------- his voice: on a knock he calls the user by first name (Web Speech, the device's own voices) ---------- */
 const asFirstName = () => (meInfo()?.name || '').split(/[\s@]+/)[0];
-/* Eddy speaks with a man's voice. Browsers do not say which voices are male, so the voice names decide:
-   known male voices (Windows, Edge, Chrome, macOS / iOS, Android) score up, known female ones down,
-   and Edge's natural "Online" voices are preferred because they sound best. */
+/* Eddy speaks with a man's voice. Browsers do not say which voices are male, so the voice names decide.
+   Best first: natural "Online" / enhanced voices, then known male voices of Windows, Edge, Chrome, macOS / iOS
+   and Android. Apple's novelty and old-style voices (Fred, Albert, Ralph, Grandpa, Rocko…) sound robotic and
+   are never chosen automatically. In Settings the user can pick any voice of the device instead. */
 const AS_MALE =
-  /\b(male|man|david|mark|guy|george|james|richard|ryan|andrew|brian|christopher|eric|roger|steffan|thomas|william|liam|tony|davis|jason|daniel|alex|fred|aaron|arthur|gordon|oliver|rishi|reed|ralph|albert|bruce|lee|tom|nathan|evan|dmitry|dmitri|pavel|yuri|maxim|ivan|andrei|giorgi|nick|matthew|joey|justin|kevin|eddy|grandpa|rocko|jacques|luca|diego|jorge|carlos)\b/i;
+  /\b(male|man|david|mark|guy|george|james|richard|ryan|andrew|brian|christopher|eric|roger|steffan|thomas|william|liam|tony|davis|jason|daniel|alex|aaron|arthur|gordon|oliver|rishi|lee|tom|nathan|evan|dmitry|dmitri|pavel|yuri|maxim|ivan|andrei|giorgi|nick|matthew|joey|justin|kevin|jacques|luca|diego|jorge|carlos)\b/i;
 const AS_FEMALE =
   /\b(female|woman|zira|susan|hazel|samantha|victoria|karen|moira|tessa|fiona|veena|kate|serena|allison|ava|emma|jenny|aria|michelle|sonia|libby|natasha|clara|irina|milena|katya|svetlana|dariya|eka|salli|joanna|kendra|kimberly|ivy|amy|olivia|elena|anna|alice|monica|paulina|sara|nora|zoe|catherine|linda|heera|kalpana|neerja|flo|sandy|shelley|grandma|martha|ellen|nicky|mónica)\b/i;
-const asVoice = lang => {
+const AS_NOVELTY =
+  /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|eddy|grandpa|grandma|reed|rocko|sandy|shelley|flo)\b/i;
+const asVoices = () => {
   try {
-    const score = v =>
-      (AS_MALE.test(v.name) ? 10 : 0) -
-      (AS_FEMALE.test(v.name) ? 10 : 0) +
-      (/online|natural|neural|enhanced|premium/i.test(v.name) ? 3 : 0) +
-      (v.localService ? 0 : 1);
-    const vs = speechSynthesis
-      .getVoices()
-      .filter(v => v.lang.toLowerCase().replace('_', '-').startsWith(lang))
-      .sort((a, b) => score(b) - score(a));
-    return vs[0] || null;
+    return speechSynthesis.getVoices();
   } catch {
-    return null;
+    return [];
   }
 };
+const asVLang = v => v.lang.toLowerCase().replace('_', '-');
+const asVScore = v =>
+  (AS_NOVELTY.test(v.name) ? -100 : 0) +
+  (AS_MALE.test(v.name) ? 10 : 0) -
+  (AS_FEMALE.test(v.name) ? 10 : 0) +
+  (/online|natural|neural|enhanced|premium/i.test(v.name) ? 6 : 0) +
+  (/google/i.test(v.name) ? 2 : 0) +
+  (v.localService ? 0 : 1);
+const asVoice = lang =>
+  asVoices()
+    .filter(v => asVLang(v).startsWith(lang) && !AS_NOVELTY.test(v.name))
+    .sort((a, b) => asVScore(b) - asVScore(a))[0] || null;
 const asIsMale = v => !!v && AS_MALE.test(v.name) && !AS_FEMALE.test(v.name);
+/* the voice picked in Settings, if this device still has it */
+const asPicked = () => (AS.vname ? asVoices().find(v => v.name === AS.vname) || null : null);
+function asVoiceOptions() {
+  const vs = asVoices()
+    .filter(v => asVLang(v).startsWith(LANG) || asVLang(v).startsWith('en'))
+    .sort((a, b) => asVLang(b).startsWith(LANG) - asVLang(a).startsWith(LANG) || asVScore(b) - asVScore(a));
+  return (
+    `<option value="">${esc(t('as.vauto'))}</option>` +
+    vs
+      .map(
+        v =>
+          `<option value="${esc(v.name)}"${v.name === AS.vname ? ' selected' : ''}>${esc(v.name)} · ${esc(v.lang)}${asIsMale(v) ? ' · ♂' : ''}</option>`
+      )
+      .join('')
+  );
+}
 try {
   speechSynthesis.getVoices();
-  speechSynthesis.addEventListener?.('voiceschanged', () => speechSynthesis.getVoices());
+  speechSynthesis.addEventListener?.('voiceschanged', () => {
+    speechSynthesis.getVoices();
+    /* the list arrives late in some browsers: refresh the picker if Settings is open */
+    if ($('#asVoiceSel') && !$('#asVoiceSel').matches(':focus')) settingsSheet();
+  });
 } catch {}
+document.addEventListener('change', ev => {
+  if (ev.target.id !== 'asVoiceSel') return;
+  AS.vname = ev.target.value;
+  asSave();
+  asCallName();
+});
 const asCallName = () => asSpeak('as.sayKnock', 'as.sayKnockAnon');
 /* say a phrase in the app language; the named variant is used when the user's first name can be read aloud */
 function asSpeak(named, anon) {
   if (!AS.on || !AS.snd || !AS.voice || !('speechSynthesis' in window)) return;
   const name = asFirstName();
   let lang = LANG,
-    v = asVoice(lang);
+    v = asPicked() || asVoice(lang);
+  if (v && !asVLang(v).startsWith(LANG)) lang = asVLang(v).startsWith('en') ? 'en' : LANG;
   if (!v && lang !== 'en') {
     /* no voice for this language on the device: English, keeping the name only if English can read it */
     lang = 'en';
@@ -20602,9 +20825,10 @@ function asSpeak(named, anon) {
     const u = new SpeechSynthesisUtterance(text);
     if (v) u.voice = v;
     u.lang = v?.lang || { en: 'en-US', ka: 'ka-GE', ru: 'ru-RU' }[lang];
-    /* a real male voice keeps close to its own pitch; any other voice is pulled down so it sounds like a man */
-    u.rate = 0.98;
-    u.pitch = asIsMale(v) ? 0.9 : 0.55;
+    /* natural pitch keeps the voice clear; a voice that is not a man's is lowered only gently */
+    u.rate = 0.95;
+    u.pitch = asIsMale(v) || asPicked() ? 1 : 0.82;
+    u.volume = 1;
     speechSynthesis.speak(u);
   } catch {}
 }
@@ -21175,6 +21399,9 @@ document.addEventListener('click', async ev => {
         if (id === 'on') asArrive();
         else asLeave();
         settingsSheet();
+        break;
+      case 'as-vtest':
+        asCallName();
         break;
       case 'as-voice':
         AS.voice = id === 'on';
