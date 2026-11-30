@@ -5561,6 +5561,110 @@
       transform: rotate(-30deg) scale(1.12);
     }
   }
+  /* the little door */
+  .asst.as-dooring {
+    z-index: 60;
+  }
+  .as-bot {
+    position: relative;
+    z-index: 1;
+  }
+  .as-door {
+    position: absolute;
+    z-index: 0;
+    width: 60px;
+    height: 90px;
+    padding: 4px;
+    border-radius: 9px 9px 2px 2px;
+    background: #15232d;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    perspective: 240px;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.5) translateY(10px);
+    transform-origin: 50% 100%;
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  @media (max-width: 899px) {
+    .as-door {
+      width: 46px;
+      height: 68px;
+      padding: 3px;
+    }
+  }
+  .as-door.in {
+    opacity: 1;
+    transform: none;
+  }
+  .as-door::after {
+    content: '';
+    position: absolute;
+    left: -8px;
+    right: -8px;
+    bottom: -5px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.2);
+  }
+  .as-dglow,
+  .as-dpanel {
+    position: absolute;
+    inset: 4px 4px 0;
+    border-radius: 6px 6px 0 0;
+  }
+  .as-dglow {
+    background: radial-gradient(circle at 50% 75%, #fff3c4, #ffd25c 45%, #c98500);
+  }
+  .as-dpanel {
+    background: #245a7c;
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.18);
+    transform-origin: 100% 50%;
+    transition: transform 0.45s ease-in-out;
+    backface-visibility: visible;
+  }
+  .as-door.to-l .as-dpanel {
+    transform-origin: 0 50%;
+  }
+  .as-door.open .as-dpanel {
+    transform: rotateY(-108deg);
+  }
+  .as-door.to-l.open .as-dpanel {
+    transform: rotateY(108deg);
+  }
+  .as-dpanel i {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    height: 30%;
+    top: 9%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+  }
+  .as-dpanel i + i {
+    top: 52%;
+  }
+  .as-dpanel b {
+    position: absolute;
+    left: 9%;
+    top: 47%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f2a900;
+  }
+  .as-door.to-l .as-dpanel b {
+    left: auto;
+    right: 9%;
+  }
+  .as-bubble.nofoot .as-foot,
+  .as-bubble.nofoot .as-x {
+    display: none;
+  }
+  .as-bubble.nofoot .as-t {
+    margin: 0;
+  }
 </style>
 
 <div class="app">
@@ -5623,6 +5727,9 @@ const I18N = {
     'f.done': 'Done',
     'f.all': 'All',
     'nav.chat': 'Chat',
+    'as.bye': 'See you next time!',
+    'as.byeN': 'See you next time, {n}!',
+    'as.byeToast': 'See you next time! You can bring Bolt back in Settings.',
     'as.knockN': 'Knock knock, {n}! Here is what needs doing.',
     'as.sayKnock': '{n}! Knock knock! You have tasks waiting.',
     'as.sayKnockAnon': 'Knock knock! You have tasks waiting.',
@@ -6915,6 +7022,9 @@ const I18N = {
     'f.done': 'დასრულებული',
     'f.all': 'ყველა',
     'nav.chat': 'ჩატი',
+    'as.bye': 'შემდეგ შეხვედრამდე!',
+    'as.byeN': 'შემდეგ შეხვედრამდე, {n}!',
+    'as.byeToast': 'შემდეგ შეხვედრამდე! ბოლტის დაბრუნება პარამეტრებში შეგიძლიათ.',
     'as.knockN': 'კაკ-კაკ, {n}! აი, რა არის გასაკეთებელი.',
     'as.sayKnock': '{n}! კაკ-კაკ! დავალებები გელოდებათ.',
     'as.sayKnockAnon': 'კაკ-კაკ! დავალებები გელოდებათ.',
@@ -8206,6 +8316,9 @@ const I18N = {
     'f.done': 'Выполненные',
     'f.all': 'Все',
     'nav.chat': 'Чат',
+    'as.bye': 'До встречи!',
+    'as.byeN': 'До встречи, {n}!',
+    'as.byeToast': 'До встречи! Вернуть Болта можно в настройках.',
     'as.knockN': 'Тук-тук, {n}! Вот что нужно сделать.',
     'as.sayKnock': '{n}! Тук-тук! Вас ждут задачи.',
     'as.sayKnockAnon': 'Тук-тук! Вас ждут задачи.',
@@ -13457,7 +13570,7 @@ function settingsSheet() {
     ${S.canWrite && isAdmin() ? listEditor('zones') + listEditor('crews') : ''}
     ${isDev() ? row('iv.title', esc(t('iv.setP')), `<button type="button" class="btn sm" data-act="view" data-id="invoices">${ico('inv')}${esc(t('iv.open'))}</button>`) : ''}
     ${row('sg.title', esc(t('sg.p')) + (sigPerm() === 'denied' ? '<br><b>' + esc(t('sg.blocked')) + '</b>' : sigPerm() === 'na' ? '<br>' + esc(t('sg.na')) : ''), `<div class="row-actions"><div class="opt-row"><button type="button" data-act="sg-sound" data-id="on" aria-pressed="${SIG.on}">${esc(t('sg.soundOn'))}</button><button type="button" data-act="sg-sound" data-id="off" aria-pressed="${!SIG.on}">${esc(t('sg.soundOff'))}</button></div>${sigPerm() === 'default' ? `<button type="button" class="btn sm primary" data-act="sg-allow">${ico('bell')}${esc(t('sg.allow'))}</button>` : sigPerm() === 'granted' ? `<span class="ro-note">${esc(t('sg.allowed'))}</span>` : ''}<button type="button" class="btn sm" data-act="sg-test">${esc(t('sg.test'))}</button></div>`)}
-    ${row('as.set', esc(t('as.setP')), `<div class="row-actions as-setrow"><div class="opt-row"><button type="button" data-act="as-set" data-id="on" aria-pressed="${AS.on}">${esc(t('as.on'))}</button><button type="button" data-act="as-set" data-id="off" aria-pressed="${!AS.on}">${esc(t('as.off'))}</button></div>${AS.on ? `<div class="as-grp"><span class="as-sl">${esc(t('as.rem'))}</span><div class="opt-row">${AS_REM.map(m => `<button type="button" data-act="as-rem" data-id="${m}" aria-pressed="${AS.rem === m}">${esc(t(m ? 'as.rem' + m : 'as.remOff'))}</button>`).join('')}</div></div><div class="as-grp"><span class="as-sl">${esc(t('as.snd'))}</span><div class="opt-row"><button type="button" data-act="as-snd" data-id="on" aria-pressed="${AS.snd}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-snd" data-id="off" aria-pressed="${!AS.snd}">${esc(t('as.sndOff'))}</button></div></div>${'speechSynthesis' in window ? `<div class="as-grp"><span class="as-sl">${esc(t('as.voice'))}</span><div class="opt-row"><button type="button" data-act="as-voice" data-id="on" aria-pressed="${AS.voice}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-voice" data-id="off" aria-pressed="${!AS.voice}">${esc(t('as.sndOff'))}</button></div></div>` : ''}<button type="button" class="btn sm" data-act="as-test">${esc(t('as.test'))}</button>${AS.pos ? `<button type="button" class="btn sm" data-act="as-reset">${esc(t('as.resetPos'))}</button>` : ''}` : ''}</div>`)}
+    ${row('as.set', esc(t('as.setP')), `<div class="row-actions as-setrow"><div class="opt-row"><button type="button" data-act="as-set" data-id="on" aria-pressed="${AS.on && !AS.door}">${esc(t('as.on'))}</button><button type="button" data-act="as-set" data-id="off" aria-pressed="${!AS.on || AS.door}">${esc(t('as.off'))}</button></div>${AS.on ? `<div class="as-grp"><span class="as-sl">${esc(t('as.rem'))}</span><div class="opt-row">${AS_REM.map(m => `<button type="button" data-act="as-rem" data-id="${m}" aria-pressed="${AS.rem === m}">${esc(t(m ? 'as.rem' + m : 'as.remOff'))}</button>`).join('')}</div></div><div class="as-grp"><span class="as-sl">${esc(t('as.snd'))}</span><div class="opt-row"><button type="button" data-act="as-snd" data-id="on" aria-pressed="${AS.snd}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-snd" data-id="off" aria-pressed="${!AS.snd}">${esc(t('as.sndOff'))}</button></div></div>${'speechSynthesis' in window ? `<div class="as-grp"><span class="as-sl">${esc(t('as.voice'))}</span><div class="opt-row"><button type="button" data-act="as-voice" data-id="on" aria-pressed="${AS.voice}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-voice" data-id="off" aria-pressed="${!AS.voice}">${esc(t('as.sndOff'))}</button></div></div>` : ''}<button type="button" class="btn sm" data-act="as-test">${esc(t('as.test'))}</button>${AS.pos ? `<button type="button" class="btn sm" data-act="as-reset">${esc(t('as.resetPos'))}</button>` : ''}` : ''}</div>`)}
     ${row('s.people', esc(t('s.peopleP')), `<button type="button" class="btn sm" data-act="view" data-id="people">${ico('users')}${esc(t('s.peopleOpen'))}</button>`)}
     ${row('s.demo', esc(demo ? t('s.demoOn') : t('s.demoOff')), S.canWrite ? (demo && canDel() ? `<button type="button" class="btn sm danger" data-act="demo-clear">${esc(S.confirmDel ? t('s.demoRmC') : t('s.demoRm'))}</button>` : `<button type="button" class="btn sm" data-act="demo-load">${esc(t('s.demoLoad'))}</button>`) : '')}
     ${row('s.export', esc(t('s.exportP')), `<div class="row-actions"><button type="button" class="btn sm" data-act="export">${ico('dl')}${esc(t('s.exOrders'))}</button><button type="button" class="btn sm" data-act="export" data-id="labour">${esc(t('s.exMh'))}</button><button type="button" class="btn sm" data-act="export" data-id="materials">${esc(t('s.exMat'))}</button></div>`)}
@@ -19256,6 +19369,17 @@ function asSnd(name) {
       case 'wake':
         tone(330, 0, 0.16, { vol: 0.1, to: 660 });
         break;
+      case 'creak':
+        tone(170, 0, 0.55, { type: 'sawtooth', vol: 0.03, to: 235 });
+        tone(178, 0.05, 0.5, { type: 'sawtooth', vol: 0.025, to: 255 });
+        break;
+      case 'shut':
+        knock(0);
+        tone(95, 0, 0.2, { vol: 0.45, to: 55 });
+        break;
+      case 'bye':
+        [N.G5, N.E5, N.C5].forEach((f, k) => tone(f, k * 0.11, 0.2, { type: 'triangle', vol: 0.15 }));
+        break;
       case 'pick':
         tone(420, 0, 0.13, { vol: 0.12, to: 760 });
         break;
@@ -19522,7 +19646,7 @@ function asCheck() {
   AS.noteN = n;
 }
 const asBubble = m =>
-  `<div class="as-bubble" role="status" aria-live="polite"><button type="button" class="as-x" data-act="as-close" aria-label="${esc(t('as.close'))}" title="${esc(t('as.close'))}">×</button>${m.kicker ? `<div class="as-k">${esc(m.kicker)}</div>` : ''}${m.title ? `<b class="as-t">${esc(m.title)}</b>` : ''}${(m.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}${m.list?.length ? `<div class="as-list">${m.list.map(([id, no, ti, over]) => `<button type="button" class="as-tk${over ? ' over' : ''}" data-act="open-tk" data-id="${esc(id)}"><code>${esc(no)}</code><span>${esc(ti)}</span></button>`).join('')}${m.more ? `<small>${esc(t('as.more', { n: m.more }))}</small>` : ''}</div>` : ''}${m.acts?.length ? `<div class="as-acts">${m.acts.map(([l, a, id], i) => `<button type="button" class="btn sm${i ? '' : ' primary'}" data-act="${a}" data-id="${esc(id)}">${esc(l)}</button>`).join('')}</div>` : ''}<div class="as-foot"><button type="button" class="as-link" data-act="as-next">${esc(t('as.next'))} →</button><button type="button" class="as-link muted" data-act="as-hide">${esc(t('as.hide'))}</button></div></div>`;
+  `<div class="as-bubble${m.noFoot ? ' nofoot' : ''}" role="status" aria-live="polite"><button type="button" class="as-x" data-act="as-close" aria-label="${esc(t('as.close'))}" title="${esc(t('as.close'))}">×</button>${m.kicker ? `<div class="as-k">${esc(m.kicker)}</div>` : ''}${m.title ? `<b class="as-t">${esc(m.title)}</b>` : ''}${(m.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}${m.list?.length ? `<div class="as-list">${m.list.map(([id, no, ti, over]) => `<button type="button" class="as-tk${over ? ' over' : ''}" data-act="open-tk" data-id="${esc(id)}"><code>${esc(no)}</code><span>${esc(ti)}</span></button>`).join('')}${m.more ? `<small>${esc(t('as.more', { n: m.more }))}</small>` : ''}</div>` : ''}${m.acts?.length ? `<div class="as-acts">${m.acts.map(([l, a, id], i) => `<button type="button" class="btn sm${i ? '' : ' primary'}" data-act="${a}" data-id="${esc(id)}">${esc(l)}</button>`).join('')}</div>` : ''}<div class="as-foot"><button type="button" class="as-link" data-act="as-next">${esc(t('as.next'))} →</button><button type="button" class="as-link muted" data-act="as-hide">${esc(t('as.hide'))}</button></div></div>`;
 function asRender() {
   let root = $('#asstRoot');
   if (!root) {
@@ -19535,7 +19659,7 @@ function asRender() {
     return;
   }
   if (!root.firstChild) {
-    root.innerHTML = `<div class="asst enter m-${AS.mood}" id="asst"><div class="as-slot"></div><button type="button" class="as-bot" data-act="as-bot" aria-label="${esc(t('as.name'))}" title="${esc(t('as.name'))}">${asSvg()}</button></div>`;
+    root.innerHTML = `<div class="asst${AS.arriving ? '' : ' enter'} m-${AS.mood}" id="asst"><div class="as-slot"></div><button type="button" class="as-bot" data-act="as-bot" aria-label="${esc(t('as.name'))}" title="${esc(t('as.name'))}">${asSvg()}</button></div>`;
     setTimeout(() => $('#asst')?.classList.remove('enter'), 700);
     if (!AS.greeted) {
       AS.greeted = true;
@@ -19637,7 +19761,12 @@ addEventListener('resize', () => asPlace());
    order, form or drawing is open, or when the device asks for reduced motion. */
 const AW = { act: null, x: 0, y: 0, face: false, t: [], tk: null };
 const asCls = () =>
-  'asst m-' + AS.mood + AS.place + (AS.drag?.moved ? ' dragging' : '') + (AW.face ? ' face-l' : '');
+  'asst m-' +
+  AS.mood +
+  AS.place +
+  (AS.drag?.moved ? ' dragging' : '') +
+  (AW.face ? ' face-l' : '') +
+  (AS.door ? ' as-dooring' : '');
 const awClear = () => {
   AW.t.forEach(clearTimeout);
   AW.t = [];
@@ -19780,6 +19909,154 @@ document.addEventListener(
 );
 addEventListener('resize', () => asWanderStop());
 
+/* ---------- leaving and coming back through a little door ----------
+   Hide: a door pops up beside him on the side towards the middle of the screen and creaks open, Bolt turns,
+   waves and says "See you next time!", walks into the light, and the door shuts and vanishes.
+   Show: the same door opens and he walks back out. Plain show/hide when the device asks for reduced motion. */
+const asReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function asDoor() {
+  const el = $('#asst');
+  if (!el) return null;
+  el.querySelector('.as-door')?.remove();
+  el.insertAdjacentHTML(
+    'afterbegin',
+    '<div class="as-door" aria-hidden="true"><div class="as-dglow"></div><div class="as-dpanel"><i></i><i></i><b></b></div></div>'
+  );
+  const d = el.querySelector('.as-door'),
+    bot = el.querySelector('.as-bot'),
+    right = !AS.place.includes('as-r');
+  d.classList.toggle('to-l', !right);
+  const g = { d, bot, right, dx: (right ? 1 : -1) * (bot.offsetWidth / 2 + 4 + d.offsetWidth / 2) };
+  asDoorPlace(g);
+  return g;
+}
+/* keep the door standing next to his feet (the bubble above him moves him down inside the box) */
+function asDoorPlace(g) {
+  const { d, bot, right } = g;
+  d.style.top = bot.offsetTop + bot.offsetHeight - d.offsetHeight - 4 + 'px';
+  d.style.left = (right ? bot.offsetLeft + bot.offsetWidth + 4 : bot.offsetLeft - d.offsetWidth - 4) + 'px';
+}
+function asLeave() {
+  if (!AS.on || AS.door) return;
+  asWanderStop();
+  clearTimeout(AS.closeT);
+  AS.open = false;
+  AS.busy = true;
+  AS.door = true;
+  asRender();
+  const bye = () => {
+    AS.on = false;
+    AS.busy = false;
+    AS.door = false;
+    AW.face = false;
+    asSave();
+    asRender();
+    toast(t('as.byeToast'), 4200);
+    if ($('#sheetRoot [data-act=as-set]')) settingsSheet();
+  };
+  const g = asReduced() ? null : asDoor();
+  if (!g) {
+    asSpeak('as.byeN', 'as.bye');
+    return bye();
+  }
+  const { d, bot, dx } = g,
+    later = (fn, ms) => setTimeout(fn, ms);
+  later(() => d.classList.add('in'), 20);
+  later(() => {
+    d.classList.add('open');
+    asSnd('creak');
+  }, 450);
+  later(() => {
+    AW.face = dx < 0;
+    asSay(
+      () => ({
+        title: asFirstName() ? t('as.byeN', { n: asFirstName() }) : t('as.bye'),
+        lines: [],
+        noFoot: true,
+      }),
+      'bye'
+    );
+    AS.busy = true;
+    asMood('wave');
+    asDoorPlace(g);
+    asSnd('bye');
+    asSpeak('as.byeN', 'as.bye');
+  }, 950);
+  later(() => {
+    AS.open = false;
+    asRender();
+    asDoorPlace(g);
+    AW.face = dx < 0;
+    asMood('walk');
+    bot.style.transformOrigin = '50% 100%';
+    bot.style.transition = 'transform .9s ease-in, opacity .9s ease-in';
+    bot.style.transform = `translate(${dx.toFixed(1)}px,-3px) scale(.5)`;
+    bot.style.opacity = '0';
+  }, 2500);
+  later(() => {
+    d.classList.remove('open');
+    asSnd('shut');
+  }, 3450);
+  later(() => d.classList.remove('in'), 3950);
+  later(() => {
+    d.remove();
+    bot.style.cssText = '';
+    bye();
+  }, 4350);
+}
+function asArrive() {
+  if (AS.on) return;
+  AS.on = true;
+  asSave();
+  AS.busy = true;
+  AS.door = true;
+  AS.arriving = true;
+  AS.open = false;
+  asRender();
+  AS.arriving = false;
+  const done = () => {
+    AS.busy = false;
+    AS.door = false;
+    AW.face = false;
+    asRender();
+    asMood('wave', 2000);
+    asSnd('hello');
+    if ($('#sheetRoot [data-act=as-set]')) settingsSheet();
+  };
+  const g = asReduced() ? null : asDoor();
+  if (!g) return done();
+  const { d, bot, dx } = g,
+    later = (fn, ms) => setTimeout(fn, ms);
+  bot.style.transition = 'none';
+  bot.style.transformOrigin = '50% 100%';
+  bot.style.transform = `translate(${dx.toFixed(1)}px,-3px) scale(.5)`;
+  bot.style.opacity = '0';
+  later(() => d.classList.add('in'), 20);
+  later(() => {
+    d.classList.add('open');
+    asSnd('creak');
+  }, 450);
+  later(() => {
+    AW.face = dx > 0;
+    asMood('walk');
+    bot.style.transition = 'transform .9s ease-out, opacity .5s ease-out';
+    bot.style.transform = '';
+    bot.style.opacity = '1';
+  }, 950);
+  later(() => {
+    AW.face = false;
+    asMood('idle');
+    d.classList.remove('open');
+    asSnd('shut');
+  }, 2000);
+  later(() => d.classList.remove('in'), 2500);
+  later(() => {
+    d.remove();
+    bot.style.cssText = '';
+    done();
+  }, 2900);
+}
+
 /* ---------- his voice: on a knock he calls the user by first name (Web Speech, the device's own voices) ---------- */
 const asFirstName = () => (meInfo()?.name || '').split(/[\s@]+/)[0];
 const asVoice = lang => {
@@ -19793,7 +20070,9 @@ try {
   speechSynthesis.getVoices();
   speechSynthesis.addEventListener?.('voiceschanged', () => speechSynthesis.getVoices());
 } catch {}
-function asCallName() {
+const asCallName = () => asSpeak('as.sayKnock', 'as.sayKnockAnon');
+/* say a phrase in the app language; the named variant is used when the user's first name can be read aloud */
+function asSpeak(named, anon) {
   if (!AS.on || !AS.snd || !AS.voice || !('speechSynthesis' in window)) return;
   const name = asFirstName();
   let lang = LANG,
@@ -19804,9 +20083,7 @@ function asCallName() {
     v = asVoice('en');
   }
   const useName = name && (lang === LANG || !/[^\u0000-ɏ]/.test(name));
-  const text = (I18N[lang][useName ? 'as.sayKnock' : 'as.sayKnockAnon'] || I18N.en['as.sayKnockAnon'])
-    .split('{n}')
-    .join(name);
+  const text = (I18N[lang][useName ? named : anon] || I18N.en[anon]).split('{n}').join(name);
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -20377,22 +20654,13 @@ document.addEventListener('click', async ev => {
         asSnd('close');
         break;
       case 'as-hide':
-        asSnd('close');
-        AS.on = false;
-        AS.open = false;
-        asSave();
-        asRender();
-        toast(t('as.hidden'), 4200);
+        asSnd('tick');
+        asLeave();
         break;
       case 'as-set':
-        AS.on = id === 'on';
-        asSave();
-        asRender();
+        if (id === 'on') asArrive();
+        else asLeave();
         settingsSheet();
-        if (AS.on) {
-          asMood('wave', 2200);
-          asSnd('hello');
-        }
         break;
       case 'as-voice':
         AS.voice = id === 'on';
