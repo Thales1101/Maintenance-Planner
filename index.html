@@ -5362,6 +5362,205 @@
     color: var(--muted);
     min-width: 92px;
   }
+  /* dragging Bolt */
+  .as-bot {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .asst.dragging .as-bot {
+    cursor: grabbing;
+    transition: none;
+  }
+  .asst.dragging .as-bubble {
+    pointer-events: none;
+  }
+  .m-drag .a-body {
+    transform-origin: 50px 24px;
+    animation: asDangle 0.45s ease-in-out infinite alternate;
+  }
+  .m-drag .a-shadow {
+    animation: none;
+    opacity: 0.35;
+    transform: scaleX(0.55);
+  }
+  .m-drag .a-mouth {
+    opacity: 0;
+  }
+  .m-drag .a-mouthO {
+    opacity: 1;
+  }
+  .m-drag .a-armL {
+    transform: rotate(55deg);
+  }
+  @keyframes asDangle {
+    from {
+      transform: translateY(-5px) rotate(-7deg);
+    }
+    to {
+      transform: translateY(-5px) rotate(7deg);
+    }
+  }
+  /* on the right half the bubble opens to the left; near the top it opens below him */
+  .asst.as-r {
+    align-items: flex-end;
+  }
+  .asst.as-r .as-bubble {
+    margin-left: 0;
+    margin-right: 22px;
+  }
+  .asst.as-r .as-bubble::after {
+    left: auto;
+    right: 22px;
+  }
+  .asst.as-b {
+    flex-direction: column-reverse;
+  }
+  .asst.as-b .as-bubble::after {
+    bottom: auto;
+    top: -8px;
+    transform: rotate(225deg);
+  }
+  .asst.as-r .as-bot {
+    transform-origin: 80% 100%;
+  }
+  .asst.as-b .as-bot {
+    transform-origin: 20% 0;
+  }
+  .asst.as-r.as-b .as-bot {
+    transform-origin: 80% 0;
+  }
+  .asst.as-r.m-knock .as-bot {
+    transform: scale(2.5) translate(-8px, -6px);
+  }
+  .asst.as-b.m-knock .as-bot {
+    transform: scale(2.5) translate(8px, 6px);
+  }
+  .asst.as-r.as-b.m-knock .as-bot {
+    transform: scale(2.5) translate(-8px, 6px);
+  }
+  /* Bolt's idle life */
+  .a-footL {
+    transform-origin: 41px 84px;
+  }
+  .a-footR {
+    transform-origin: 59px 84px;
+  }
+  .a-wr {
+    transform-origin: 87px 51px;
+  }
+  .asst.face-l .as-bot svg {
+    transform: scaleX(-1);
+  }
+  .m-walk .a-body {
+    animation: asWalk 0.34s ease-in-out infinite alternate;
+  }
+  .m-walk .a-footL {
+    animation: asStep 0.34s ease-in-out infinite alternate;
+  }
+  .m-walk .a-footR {
+    animation: asStep 0.34s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes asWalk {
+    from {
+      transform: translateY(0) rotate(-3deg);
+    }
+    to {
+      transform: translateY(-3px) rotate(3deg);
+    }
+  }
+  @keyframes asStep {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-5px);
+    }
+  }
+  /* sitting on a card: legs hang over the edge and swing, eyes on the task */
+  .m-sit .a-body {
+    animation: none;
+  }
+  .m-sit .a-shadow {
+    opacity: 0;
+    animation: none;
+  }
+  .m-sit .a-footL {
+    animation: asKick 0.7s ease-in-out infinite alternate;
+  }
+  .m-sit .a-footR {
+    animation: asKick 0.7s ease-in-out infinite alternate-reverse;
+  }
+  .m-sit .a-pup {
+    transform: translate(0, 2.2px) !important;
+  }
+  .m-sit .a-armL {
+    transform: rotate(-35deg);
+  }
+  @keyframes asKick {
+    from {
+      transform: translateY(8px) rotate(22deg);
+    }
+    to {
+      transform: translateY(8px) rotate(-16deg);
+    }
+  }
+  .m-look .a-pup {
+    animation: asLook 2.4s ease-in-out;
+  }
+  .m-look .a-body {
+    transform-origin: 50px 100px;
+    animation: asTilt 2.4s ease-in-out;
+  }
+  @keyframes asLook {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    25%,
+    40% {
+      transform: translate(-2.6px, 0);
+    }
+    65%,
+    80% {
+      transform: translate(2.6px, 0);
+    }
+  }
+  @keyframes asTilt {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    30% {
+      transform: rotate(-5deg);
+    }
+    70% {
+      transform: rotate(5deg);
+    }
+  }
+  .m-twirl .a-wr {
+    animation: asSpin 0.6s ease-in-out 4 reverse;
+  }
+  .m-twirl .a-armR {
+    transform: rotate(-12deg);
+  }
+  .m-hop .a-body {
+    animation: asJump 0.55s ease-out 2;
+  }
+  /* the knock: the wrench taps the glass together with the fist */
+  .m-knock .a-armR {
+    animation: asWrKnock 0.24s ease-in 0.5s 3;
+  }
+  @keyframes asWrKnock {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    55% {
+      transform: rotate(-30deg) scale(1.12);
+    }
+  }
 </style>
 
 <div class="app">
@@ -5424,6 +5623,14 @@ const I18N = {
     'f.done': 'Done',
     'f.all': 'All',
     'nav.chat': 'Chat',
+    'as.knockN': 'Knock knock, {n}! Here is what needs doing.',
+    'as.sayKnock': '{n}! Knock knock! You have tasks waiting.',
+    'as.sayKnockAnon': 'Knock knock! You have tasks waiting.',
+    'as.sitOn': 'I am sitting on this one',
+    'as.openWo': 'Open it',
+    'as.voice': 'Voice',
+    'as.drag': 'You can drag me anywhere on the screen.',
+    'as.resetPos': 'Move back to the corner',
     'as.knock': 'Knock knock! Here is what needs doing.',
     'as.mine': 'Assigned to you, open: {n}',
     'as.today': 'Due today: {n}',
@@ -6708,6 +6915,14 @@ const I18N = {
     'f.done': 'დასრულებული',
     'f.all': 'ყველა',
     'nav.chat': 'ჩატი',
+    'as.knockN': 'კაკ-კაკ, {n}! აი, რა არის გასაკეთებელი.',
+    'as.sayKnock': '{n}! კაკ-კაკ! დავალებები გელოდებათ.',
+    'as.sayKnockAnon': 'კაკ-კაკ! დავალებები გელოდებათ.',
+    'as.sitOn': 'ამ დავალებაზე ვზივარ',
+    'as.openWo': 'გახსნა',
+    'as.voice': 'მეტყველება',
+    'as.drag': 'შეგიძლიათ ეკრანზე ნებისმიერ ადგილას გადამიტანოთ.',
+    'as.resetPos': 'კუთხეში დაბრუნება',
     'as.knock': 'კაკ-კაკ! აი, რა არის გასაკეთებელი.',
     'as.mine': 'თქვენზე მიწერილი ღია დავალებები: {n}',
     'as.today': 'დღეს შესასრულებელი: {n}',
@@ -7991,6 +8206,14 @@ const I18N = {
     'f.done': 'Выполненные',
     'f.all': 'Все',
     'nav.chat': 'Чат',
+    'as.knockN': 'Тук-тук, {n}! Вот что нужно сделать.',
+    'as.sayKnock': '{n}! Тук-тук! Вас ждут задачи.',
+    'as.sayKnockAnon': 'Тук-тук! Вас ждут задачи.',
+    'as.sitOn': 'Я сижу на этом наряде',
+    'as.openWo': 'Открыть',
+    'as.voice': 'Голос',
+    'as.drag': 'Меня можно перетащить в любое место экрана.',
+    'as.resetPos': 'Вернуть в угол',
     'as.knock': 'Тук-тук! Вот что нужно сделать.',
     'as.mine': 'Назначены вам, открыты: {n}',
     'as.today': 'Срок сегодня: {n}',
@@ -13234,7 +13457,7 @@ function settingsSheet() {
     ${S.canWrite && isAdmin() ? listEditor('zones') + listEditor('crews') : ''}
     ${isDev() ? row('iv.title', esc(t('iv.setP')), `<button type="button" class="btn sm" data-act="view" data-id="invoices">${ico('inv')}${esc(t('iv.open'))}</button>`) : ''}
     ${row('sg.title', esc(t('sg.p')) + (sigPerm() === 'denied' ? '<br><b>' + esc(t('sg.blocked')) + '</b>' : sigPerm() === 'na' ? '<br>' + esc(t('sg.na')) : ''), `<div class="row-actions"><div class="opt-row"><button type="button" data-act="sg-sound" data-id="on" aria-pressed="${SIG.on}">${esc(t('sg.soundOn'))}</button><button type="button" data-act="sg-sound" data-id="off" aria-pressed="${!SIG.on}">${esc(t('sg.soundOff'))}</button></div>${sigPerm() === 'default' ? `<button type="button" class="btn sm primary" data-act="sg-allow">${ico('bell')}${esc(t('sg.allow'))}</button>` : sigPerm() === 'granted' ? `<span class="ro-note">${esc(t('sg.allowed'))}</span>` : ''}<button type="button" class="btn sm" data-act="sg-test">${esc(t('sg.test'))}</button></div>`)}
-    ${row('as.set', esc(t('as.setP')), `<div class="row-actions as-setrow"><div class="opt-row"><button type="button" data-act="as-set" data-id="on" aria-pressed="${AS.on}">${esc(t('as.on'))}</button><button type="button" data-act="as-set" data-id="off" aria-pressed="${!AS.on}">${esc(t('as.off'))}</button></div>${AS.on ? `<div class="as-grp"><span class="as-sl">${esc(t('as.rem'))}</span><div class="opt-row">${AS_REM.map(m => `<button type="button" data-act="as-rem" data-id="${m}" aria-pressed="${AS.rem === m}">${esc(t(m ? 'as.rem' + m : 'as.remOff'))}</button>`).join('')}</div></div><div class="as-grp"><span class="as-sl">${esc(t('as.snd'))}</span><div class="opt-row"><button type="button" data-act="as-snd" data-id="on" aria-pressed="${AS.snd}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-snd" data-id="off" aria-pressed="${!AS.snd}">${esc(t('as.sndOff'))}</button></div></div><button type="button" class="btn sm" data-act="as-test">${esc(t('as.test'))}</button>` : ''}</div>`)}
+    ${row('as.set', esc(t('as.setP')), `<div class="row-actions as-setrow"><div class="opt-row"><button type="button" data-act="as-set" data-id="on" aria-pressed="${AS.on}">${esc(t('as.on'))}</button><button type="button" data-act="as-set" data-id="off" aria-pressed="${!AS.on}">${esc(t('as.off'))}</button></div>${AS.on ? `<div class="as-grp"><span class="as-sl">${esc(t('as.rem'))}</span><div class="opt-row">${AS_REM.map(m => `<button type="button" data-act="as-rem" data-id="${m}" aria-pressed="${AS.rem === m}">${esc(t(m ? 'as.rem' + m : 'as.remOff'))}</button>`).join('')}</div></div><div class="as-grp"><span class="as-sl">${esc(t('as.snd'))}</span><div class="opt-row"><button type="button" data-act="as-snd" data-id="on" aria-pressed="${AS.snd}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-snd" data-id="off" aria-pressed="${!AS.snd}">${esc(t('as.sndOff'))}</button></div></div>${'speechSynthesis' in window ? `<div class="as-grp"><span class="as-sl">${esc(t('as.voice'))}</span><div class="opt-row"><button type="button" data-act="as-voice" data-id="on" aria-pressed="${AS.voice}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-voice" data-id="off" aria-pressed="${!AS.voice}">${esc(t('as.sndOff'))}</button></div></div>` : ''}<button type="button" class="btn sm" data-act="as-test">${esc(t('as.test'))}</button>${AS.pos ? `<button type="button" class="btn sm" data-act="as-reset">${esc(t('as.resetPos'))}</button>` : ''}` : ''}</div>`)}
     ${row('s.people', esc(t('s.peopleP')), `<button type="button" class="btn sm" data-act="view" data-id="people">${ico('users')}${esc(t('s.peopleOpen'))}</button>`)}
     ${row('s.demo', esc(demo ? t('s.demoOn') : t('s.demoOff')), S.canWrite ? (demo && canDel() ? `<button type="button" class="btn sm danger" data-act="demo-clear">${esc(S.confirmDel ? t('s.demoRmC') : t('s.demoRm'))}</button>` : `<button type="button" class="btn sm" data-act="demo-load">${esc(t('s.demoLoad'))}</button>`) : '')}
     ${row('s.export', esc(t('s.exportP')), `<div class="row-actions"><button type="button" class="btn sm" data-act="export">${ico('dl')}${esc(t('s.exOrders'))}</button><button type="button" class="btn sm" data-act="export" data-id="labour">${esc(t('s.exMh'))}</button><button type="button" class="btn sm" data-act="export" data-id="materials">${esc(t('s.exMat'))}</button></div>`)}
@@ -18928,6 +19151,7 @@ const asSet = (k, v) => {
 const AS = {
   on: asLS('mp-asst', '1') !== '0',
   snd: asLS('mp-asst-snd', '1') !== '0',
+  voice: asLS('mp-asst-voice', '1') !== '0',
   rem: +asLS('mp-asst-rem', '60') || 0,
   open: false,
   msg: null,
@@ -18940,6 +19164,17 @@ const AS = {
   noteN: -1,
   knockDue: false,
   busy: false,
+  pos: (() => {
+    try {
+      const v = JSON.parse(asLS('mp-asst-pos', 'null'));
+      return v && isFinite(v.x) && isFinite(v.y) ? v : null;
+    } catch {
+      return null;
+    }
+  })(),
+  place: '',
+  drag: null,
+  justDragged: false,
 };
 const AS_TIPS = { plan: 3, tickets: 3, schedule: 3, equipment: 3, people: 1, dashboard: 2, chat: 1 };
 const AS_REM = [0, 30, 60, 120];
@@ -19021,6 +19256,13 @@ function asSnd(name) {
       case 'wake':
         tone(330, 0, 0.16, { vol: 0.1, to: 660 });
         break;
+      case 'pick':
+        tone(420, 0, 0.13, { vol: 0.12, to: 760 });
+        break;
+      case 'drop':
+        tone(200, 0, 0.12, { vol: 0.3, to: 110 });
+        tone(1400, 0.02, 0.03, { type: 'square', vol: 0.04 });
+        break;
     }
   } catch {}
 }
@@ -19046,11 +19288,12 @@ const asSvg = () => `<svg viewBox="0 0 100 110" aria-hidden="true" focusable="fa
   <defs><mask id="asWr"><rect x="0" y="0" width="100" height="110" fill="#fff"/><rect x="92.2" y="14" width="5.6" height="9" rx="1" fill="#000" transform="rotate(20 95 23)"/></mask></defs>
   <ellipse class="a-shadow" cx="50" cy="104" rx="22" ry="4" fill="rgba(0,0,0,.18)"/>
   <g class="a-body">
-    <ellipse cx="40" cy="96" rx="7.5" ry="4.2" fill="#15232D"/><ellipse cx="60" cy="96" rx="7.5" ry="4.2" fill="#15232D"/>
+    <g class="a-footL"><path d="M41 84 V94" stroke="#15232D" stroke-width="4" stroke-linecap="round"/><ellipse cx="40" cy="96" rx="7.5" ry="4.2" fill="#15232D"/></g>
+    <g class="a-footR"><path d="M59 84 V94" stroke="#15232D" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="96" rx="7.5" ry="4.2" fill="#15232D"/></g>
     <g class="a-armL"><path d="M27 63 L15 74" stroke="#15232D" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="14" cy="75" r="4" fill="#15232D"/></g>
     <g class="a-armR">
       <path d="M73 63 L86 52" stroke="#15232D" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <g mask="url(#asWr)"><path d="M88 50 L94.5 28" stroke="#8D9CA7" stroke-width="4.5" stroke-linecap="round"/><circle cx="95" cy="23" r="6.2" fill="#8D9CA7"/></g>
+      <g class="a-wr" mask="url(#asWr)"><path d="M88 50 L94.5 28" stroke="#8D9CA7" stroke-width="4.5" stroke-linecap="round"/><circle cx="95" cy="23" r="6.2" fill="#8D9CA7"/></g>
       <circle cx="87" cy="51" r="4.2" fill="#15232D"/>
     </g>
     <g class="a-ring"><path d="${asGear}" fill="#F2A900" stroke="#1A1400" stroke-width="2" stroke-linejoin="round"/></g>
@@ -19080,6 +19323,7 @@ const asSvg = () => `<svg viewBox="0 0 100 110" aria-hidden="true" focusable="fa
 function asSave() {
   asSet('mp-asst', AS.on ? '1' : '0');
   asSet('mp-asst-snd', AS.snd ? '1' : '0');
+  asSet('mp-asst-voice', AS.voice ? '1' : '0');
   asSet('mp-asst-rem', AS.rem);
 }
 function asMood(m, ms) {
@@ -19087,12 +19331,13 @@ function asMood(m, ms) {
   const was = AS.mood;
   AS.mood = m;
   const el = $('#asst');
-  if (el) el.className = 'asst m-' + m;
+  if (el) el.className = asCls();
   if (m === 'sleep' && was !== 'sleep') asSnd('sleep');
   if (ms) AS.moodT = setTimeout(() => asMood('idle'), ms);
 }
 const AS_SND = { wave: 'hello', talk: 'pop', cheer: 'cheer', notify: 'notify', knock: null };
 function asSay(build, mood = 'talk', ms = 2200, autoClose = 0) {
+  asWanderStop();
   AS.msg = build;
   AS.open = true;
   clearTimeout(AS.closeT);
@@ -19144,7 +19389,7 @@ function asGreet() {
       const c = asCounts(),
         name = (meInfo()?.name || '').split(/[\s@]+/)[0];
       const lines = [];
-      if (!met) lines.push(t('as.me'));
+      if (!met) lines.push(t('as.me'), t('as.drag'));
       if (c.over) lines.push(t('as.over', { n: c.over }));
       if (c.crit) lines.push(t('as.crit', { n: c.crit }));
       if (c.pm) lines.push(t('as.pm', { n: c.pm }));
@@ -19171,7 +19416,21 @@ function asTip() {
   );
 }
 function asToggle() {
+  if (AS.justDragged) return;
+  const sat = AW.act === 'sit' ? S.tk.find(r => r.id === AW.tk) : null;
+  asWanderStop();
   asSnd('tick');
+  if (sat)
+    return asSay(
+      () => ({
+        kicker: t('as.sitOn'),
+        title: sat.no + ' · ' + trT(sat),
+        lines: [stL(sat.status) + ' · ' + dueInfo(sat).txt],
+        acts: [[t('as.openWo'), 'open-tk', sat.id]],
+      }),
+      'talk',
+      1500
+    );
   if (AS.open) {
     AS.open = false;
     asRender();
@@ -19196,7 +19455,7 @@ const asReminder = () => {
   else if (k.over) acts.push([t('as.showOver'), 'go-filter', 'overdue']);
   acts.push([t('as.snooze'), 'as-snooze', '']);
   return {
-    title: t('as.knock'),
+    title: asFirstName() ? t('as.knockN', { n: asFirstName() }) : t('as.knock'),
     lines,
     list: k.list.slice(0, 3).map(x => [x.id, x.no, trT(x), isOverdue(x)]),
     more: Math.max(0, k.list.length - 3),
@@ -19206,11 +19465,13 @@ const asReminder = () => {
 function asKnock(manual) {
   if (!AS.on || AS.busy || !S.ready) return;
   if (!asTasks().list.length && !manual) return;
+  asWanderStop();
   AS.busy = true;
   AS.open = false;
   asRender();
   asMood('knock');
   setTimeout(() => asSnd('knock'), 520);
+  setTimeout(asCallName, 1250);
   document.querySelector('.app')?.classList.add('as-thud');
   setTimeout(() => document.querySelector('.app')?.classList.remove('as-thud'), 1400);
   setTimeout(() => {
@@ -19290,14 +19551,280 @@ function asRender() {
     slot.innerHTML = html;
     slot.dataset.h = html;
   }
+  asPlace();
   asCheck();
 }
+/* ---------- moving Bolt: drag with the mouse or a finger ----------
+   He is anchored by the corner nearest to him, so the speech bubble always opens towards the middle of the
+   screen: on the right half it opens to the left, near the top it opens below him. */
+function asPlace() {
+  const el = $('#asst');
+  if (!el) return;
+  const bot = el.querySelector('.as-bot'),
+    bw = bot.offsetWidth || 84,
+    bh = bot.offsetHeight || 92;
+  let place = '';
+  if (AS.pos) {
+    const minB = isPhone() ? 64 : 4,
+      x = Math.min(innerWidth - bw - 4, Math.max(4, AS.pos.x * innerWidth)),
+      y = Math.min(innerHeight - bh - 4, Math.max(minB, AS.pos.y * innerHeight)),
+      right = x + bw / 2 > innerWidth / 2,
+      below = innerHeight - y - bh < 300;
+    el.style.left = right ? 'auto' : x + 'px';
+    el.style.right = right ? innerWidth - x - bw + 'px' : 'auto';
+    el.style.bottom = below ? 'auto' : y + 'px';
+    el.style.top = below ? innerHeight - y - bh + 'px' : 'auto';
+    place = (right ? ' as-r' : '') + (below ? ' as-b' : '');
+  } else el.style.left = el.style.right = el.style.top = el.style.bottom = '';
+  AS.place = place;
+  el.className = asCls();
+}
+document.addEventListener('pointerdown', ev => {
+  const bot = ev.target.closest?.('#asst .as-bot');
+  if (!bot || ev.button > 0 || AS.busy) return;
+  const r = bot.getBoundingClientRect();
+  AS.drag = {
+    id: ev.pointerId,
+    dx: ev.clientX - r.left,
+    dy: ev.clientY - r.top,
+    sx: ev.clientX,
+    sy: ev.clientY,
+    moved: false,
+  };
+  try {
+    bot.setPointerCapture(ev.pointerId);
+  } catch {}
+});
+document.addEventListener(
+  'pointermove',
+  ev => {
+    const d = AS.drag;
+    if (!d || ev.pointerId !== d.id) return;
+    if (!d.moved && Math.hypot(ev.clientX - d.sx, ev.clientY - d.sy) < 6) return;
+    if (!d.moved) {
+      d.moved = true;
+      asWanderStop(true);
+      asMood('drag');
+      asSnd('pick');
+    }
+    const bot = $('#asst .as-bot');
+    if (!bot) return;
+    const left = ev.clientX - d.dx,
+      top = ev.clientY - d.dy;
+    AS.pos = { x: left / innerWidth, y: (innerHeight - top - bot.offsetHeight) / innerHeight };
+    asPlace();
+  },
+  { passive: true }
+);
+const asDrop = ev => {
+  const d = AS.drag;
+  if (!d || ev.pointerId !== d.id) return;
+  AS.drag = null;
+  if (!d.moved) return;
+  AS.justDragged = true;
+  setTimeout(() => (AS.justDragged = false), 60);
+  asSet('mp-asst-pos', JSON.stringify(AS.pos));
+  asMood('idle');
+  asSnd('drop');
+};
+document.addEventListener('pointerup', asDrop);
+document.addEventListener('pointercancel', asDrop);
+addEventListener('resize', () => asPlace());
+/* ---------- idle life ----------
+   After 15 quiet seconds Bolt sometimes walks to a spot, climbs onto a work-order card and sits on it swinging
+   his legs, twirls his wrench, looks around or hops. He always walks back to his place afterwards. A tap on
+   him, a click anywhere else, a scroll or any message brings him straight home. No wandering while a work
+   order, form or drawing is open, or when the device asks for reduced motion. */
+const AW = { act: null, x: 0, y: 0, face: false, t: [], tk: null };
+const asCls = () =>
+  'asst m-' + AS.mood + AS.place + (AS.drag?.moved ? ' dragging' : '') + (AW.face ? ' face-l' : '');
+const awClear = () => {
+  AW.t.forEach(clearTimeout);
+  AW.t = [];
+};
+const awLater = (fn, ms) => AW.t.push(setTimeout(fn, ms));
+function asCanWander() {
+  return (
+    AS.on &&
+    S.ready &&
+    !AS.open &&
+    !AS.busy &&
+    !AS.drag &&
+    AS.mood === 'idle' &&
+    !AW.act &&
+    !!$('#asst') &&
+    document.visibilityState === 'visible' &&
+    !S.drawer &&
+    !S.viewer &&
+    !$('#sheetRoot')?.innerHTML &&
+    !(S.view === 'chat' && isPhone()) &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    Date.now() - AS.last > 15e3
+  );
+}
+/* where his place is, without the walk offset */
+const awHomeBox = () => {
+  const r = $('#asst .as-bot').getBoundingClientRect();
+  return { l: r.left - AW.x, t: r.top - AW.y, w: r.width, h: r.height };
+};
+function awMove(x, y, then) {
+  const el = $('#asst');
+  if (!el) return;
+  const d = Math.hypot(x - AW.x, y - AW.y),
+    dur = Math.min(7, Math.max(0.5, d / (isPhone() ? 70 : 95)));
+  if (Math.abs(x - AW.x) > 4) AW.face = x < AW.x;
+  AW.x = x;
+  AW.y = y;
+  asMood('walk');
+  el.style.transition = `transform ${dur.toFixed(2)}s linear`;
+  el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+  awLater(then, dur * 1000 + 60);
+}
+function awHome() {
+  awMove(0, 0, () => {
+    const el = $('#asst');
+    if (el) {
+      el.style.transition = '';
+      el.style.transform = '';
+    }
+    AW.act = null;
+    AW.face = false;
+    AW.tk = null;
+    asMood('idle');
+  });
+}
+function asWander() {
+  if (!asCanWander()) return;
+  const hb = awHomeBox(),
+    roll = Math.random(),
+    minL = isPhone() ? 6 : 244;
+  const cards = [...document.querySelectorAll('#main .wo, #main .pm, #main .kpi, #main .eq')].filter(c => {
+    const b = c.getBoundingClientRect();
+    return (
+      b.width > 120 && b.top > 90 && b.top < innerHeight - 70 && b.left >= minL - 12 && b.right <= innerWidth
+    );
+  });
+  if (roll < 0.45 && cards.length) {
+    /* climb onto a task and sit on it */
+    const wos = cards.filter(c => c.classList.contains('wo')),
+      pool = wos.length ? wos : cards,
+      c = pool[Math.floor(Math.random() * pool.length)],
+      b = c.getBoundingClientRect(),
+      tx = b.left + b.width * (0.2 + Math.random() * 0.6) - hb.w / 2,
+      ty = Math.max(4, b.top - hb.h * 0.86 + 3);
+    AW.act = 'sit';
+    awMove(tx - hb.l, ty - hb.t, () => {
+      AW.tk = c.dataset.act === 'open-tk' ? c.dataset.id : null;
+      asMood('sit');
+      asSnd('tick');
+      awLater(awHome, 7000 + Math.random() * 6000);
+    });
+  } else if (roll < 0.75) {
+    /* take a stroll and look around */
+    const tx = minL + Math.random() * Math.max(0, innerWidth - minL - hb.w - 6),
+      ty = 90 + Math.random() * Math.max(0, innerHeight - 90 - hb.h - (isPhone() ? 72 : 10));
+    AW.act = 'walk';
+    awMove(tx - hb.l, ty - hb.t, () => {
+      asMood('look');
+      awLater(awHome, 1800 + Math.random() * 1800);
+    });
+  } else {
+    /* a little fidget on the spot */
+    const m = ['twirl', 'look', 'hop'][Math.floor(Math.random() * 3)];
+    AW.act = m;
+    asMood(m);
+    awLater(
+      () => {
+        AW.act = null;
+        asMood('idle');
+      },
+      m === 'hop' ? 1300 : 2600
+    );
+  }
+}
+/* stop whatever he is doing: slide home, or (abs) stay where he is and make that his new place */
+function asWanderStop(abs) {
+  if (!AW.act) return;
+  awClear();
+  const el = $('#asst');
+  if (el) {
+    if (abs && (AW.x || AW.y)) {
+      const r = el.querySelector('.as-bot').getBoundingClientRect();
+      el.style.transition = 'none';
+      el.style.transform = '';
+      AS.pos = { x: r.left / innerWidth, y: (innerHeight - r.bottom) / innerHeight };
+    } else {
+      el.style.transition = 'transform .3s ease-out';
+      el.style.transform = '';
+      setTimeout(() => {
+        if (!AW.act && el.style.transition.startsWith('transform .3s')) el.style.transition = '';
+      }, 350);
+    }
+  }
+  AW.act = null;
+  AW.x = AW.y = 0;
+  AW.face = false;
+  AW.tk = null;
+  if (['walk', 'sit', 'look', 'twirl', 'hop'].includes(AS.mood)) asMood('idle');
+  asPlace();
+}
+setInterval(() => {
+  if (Math.random() < 0.6) asWander();
+}, 10e3);
+document.addEventListener(
+  'scroll',
+  () => {
+    if (AW.act === 'sit') asWanderStop();
+  },
+  { capture: true, passive: true }
+);
+addEventListener('resize', () => asWanderStop());
+
+/* ---------- his voice: on a knock he calls the user by first name (Web Speech, the device's own voices) ---------- */
+const asFirstName = () => (meInfo()?.name || '').split(/[\s@]+/)[0];
+const asVoice = lang => {
+  try {
+    return speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith(lang)) || null;
+  } catch {
+    return null;
+  }
+};
+try {
+  speechSynthesis.getVoices();
+  speechSynthesis.addEventListener?.('voiceschanged', () => speechSynthesis.getVoices());
+} catch {}
+function asCallName() {
+  if (!AS.on || !AS.snd || !AS.voice || !('speechSynthesis' in window)) return;
+  const name = asFirstName();
+  let lang = LANG,
+    v = asVoice(lang);
+  if (!v && lang !== 'en') {
+    /* no voice for this language on the device: English, keeping the name only if English can read it */
+    lang = 'en';
+    v = asVoice('en');
+  }
+  const useName = name && (lang === LANG || !/[^\u0000-ɏ]/.test(name));
+  const text = (I18N[lang][useName ? 'as.sayKnock' : 'as.sayKnockAnon'] || I18N.en['as.sayKnockAnon'])
+    .split('{n}')
+    .join(name);
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    if (v) u.voice = v;
+    u.lang = v?.lang || { en: 'en-US', ka: 'ka-GE', ru: 'ru-RU' }[lang];
+    u.rate = 1.05;
+    u.pitch = 1.45;
+    speechSynthesis.speak(u);
+  } catch {}
+}
+
 /* any activity wakes Bolt; two quiet minutes and he dozes off */
 ['pointerdown', 'keydown'].forEach(ev =>
   document.addEventListener(
     ev,
-    () => {
+    ev => {
       AS.last = Date.now();
+      if (AW.act && !ev.target.closest?.('#asst')) asWanderStop();
       if (AS.mood === 'sleep') {
         asMood('wave', 1600);
         setTimeout(() => asSnd('wake'), 30);
@@ -19307,7 +19834,8 @@ function asRender() {
   )
 );
 setInterval(() => {
-  if (AS.on && !AS.open && !AS.busy && AS.mood === 'idle' && Date.now() - AS.last > 120e3) asMood('sleep');
+  if (AS.on && !AS.open && !AS.busy && !AW.act && AS.mood === 'idle' && Date.now() - AS.last > 120e3)
+    asMood('sleep');
 }, 15e3);
 /* an action button in the bubble closes the bubble after it runs */
 document.addEventListener(
@@ -19866,6 +20394,12 @@ document.addEventListener('click', async ev => {
           asSnd('hello');
         }
         break;
+      case 'as-voice':
+        AS.voice = id === 'on';
+        asSave();
+        settingsSheet();
+        if (AS.voice) asCallName();
+        break;
       case 'as-snd':
         AS.snd = id === 'on';
         asSave();
@@ -19881,6 +20415,14 @@ document.addEventListener('click', async ev => {
       case 'as-test':
         closeSheet();
         setTimeout(() => asKnock(true), 300);
+        break;
+      case 'as-reset':
+        AS.pos = null;
+        asSet('mp-asst-pos', '');
+        asPlace();
+        settingsSheet();
+        asMood('wave', 1600);
+        asSnd('drop');
         break;
       case 'as-snooze':
         asSet('mp-asst-next', Date.now() + 15 * 60e3);
