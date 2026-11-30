@@ -4878,6 +4878,490 @@
     font-size: 12px;
     color: var(--muted);
   }
+  /* ---------- assistant (Bolt) ---------- */
+  .asst {
+    position: fixed;
+    left: calc(232px + 20px);
+    bottom: 18px;
+    z-index: 34;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    pointer-events: none;
+  }
+  .asst > * {
+    pointer-events: auto;
+  }
+  @media (max-width: 899px) {
+    .asst {
+      left: 8px;
+      bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  @media print {
+    .asst {
+      display: none;
+    }
+  }
+  .as-bot {
+    width: 84px;
+    height: 92px;
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  @media (max-width: 899px) {
+    .as-bot {
+      width: 62px;
+      height: 68px;
+    }
+  }
+  .as-bot svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    display: block;
+  }
+  .as-bot:focus-visible {
+    outline: 2px solid var(--steel);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+  .asst svg g,
+  .asst svg ellipse,
+  .asst svg path {
+    transform-box: view-box;
+  }
+  .a-body {
+    animation: asBob 2.8s ease-in-out infinite;
+  }
+  .a-shadow {
+    transform-origin: 50px 104px;
+    animation: asShadow 2.8s ease-in-out infinite;
+  }
+  .a-eyes {
+    transform-origin: 50px 58px;
+    animation: asBlink 5.2s infinite;
+  }
+  .a-pup {
+    transition: transform 0.18s ease-out;
+  }
+  .a-armR {
+    transform-origin: 73px 63px;
+  }
+  .a-armL {
+    transform-origin: 27px 63px;
+    transition: transform 0.25s ease;
+  }
+  .a-ring {
+    transform-origin: 50px 62px;
+  }
+  .a-mouth {
+    transform-origin: 50px 71px;
+  }
+  .a-lids,
+  .a-zzz,
+  .a-mouthO {
+    opacity: 0;
+  }
+  .as-bot:hover .a-body {
+    animation-duration: 1.3s;
+  }
+  .m-wave .a-armR {
+    animation: asWave 0.42s ease-in-out 5 alternate;
+  }
+  .m-talk .a-mouth {
+    animation: asTalk 0.2s ease-in-out 10 alternate;
+  }
+  .m-think .a-ring {
+    animation: asSpin 2.2s linear infinite;
+  }
+  .m-cheer .a-body {
+    animation: asJump 0.55s ease-out 3;
+  }
+  .m-cheer .a-armL {
+    transform: rotate(75deg);
+  }
+  .m-cheer .a-armR {
+    animation: asWave 0.28s ease-in-out 6 alternate;
+  }
+  .m-cheer .a-mouth {
+    opacity: 0;
+  }
+  .m-cheer .a-mouthO {
+    opacity: 1;
+  }
+  .m-sleep .a-body {
+    animation-duration: 5s;
+  }
+  .m-sleep .a-eyes {
+    opacity: 0;
+    animation: none;
+  }
+  .m-sleep .a-lids {
+    opacity: 1;
+  }
+  .m-sleep .a-zzz {
+    opacity: 1;
+    animation: asZzz 2.4s ease-in-out infinite;
+  }
+  .asst.enter .as-bot {
+    animation: asPop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  @keyframes asBob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+  @keyframes asShadow {
+    0%,
+    100% {
+      transform: scaleX(1);
+    }
+    50% {
+      transform: scaleX(0.86);
+    }
+  }
+  @keyframes asBlink {
+    0%,
+    93%,
+    100% {
+      transform: scaleY(1);
+    }
+    96% {
+      transform: scaleY(0.08);
+    }
+  }
+  @keyframes asWave {
+    from {
+      transform: rotate(-18deg);
+    }
+    to {
+      transform: rotate(22deg);
+    }
+  }
+  @keyframes asTalk {
+    from {
+      transform: scaleY(1);
+    }
+    to {
+      transform: scaleY(1.9);
+    }
+  }
+  @keyframes asSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes asJump {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes asZzz {
+    0% {
+      transform: translate(0, 4px);
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(6px, -10px);
+      opacity: 0;
+    }
+  }
+  @keyframes asPop {
+    from {
+      transform: scale(0.2) translateY(30px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes asIn {
+    from {
+      transform: translateY(8px) scale(0.96);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  .as-bubble {
+    position: relative;
+    width: min(310px, calc(100vw - 24px));
+    margin-left: 22px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 12px 14px 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    animation: asIn 0.22s ease-out;
+    transform-origin: 20px 100%;
+  }
+  @media (max-width: 899px) {
+    .as-bubble {
+      margin-left: 14px;
+    }
+  }
+  .as-bubble::after {
+    content: '';
+    position: absolute;
+    left: 22px;
+    bottom: -8px;
+    width: 14px;
+    height: 14px;
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transform: rotate(45deg);
+  }
+  .as-k {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin: 0 24px 4px 0;
+  }
+  .as-t {
+    display: block;
+    font-family: var(--f-display);
+    font-size: 17px;
+    margin: 0 24px 4px 0;
+  }
+  .as-bubble p {
+    margin: 0 0 6px;
+  }
+  .as-x {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+  }
+  .as-x:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .as-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 4px;
+  }
+  .as-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 6px;
+    padding-top: 7px;
+    border-top: 1px solid var(--line);
+  }
+  .as-link {
+    border: 0;
+    background: none;
+    padding: 2px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--steel);
+  }
+  .as-link.muted {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .as-link:hover {
+    text-decoration: underline;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .asst *,
+    .asst,
+    .as-thud {
+      animation: none !important;
+      transition: none !important;
+    }
+    .m-knock .as-bot {
+      transform: none;
+    }
+  }
+  /* Bolt knocks: he grows toward the viewer, the fist taps the glass three times, ripples spread */
+  .a-fist,
+  .a-rips {
+    opacity: 0;
+  }
+  .a-fist {
+    transform-origin: 38px 78px;
+  }
+  .a-rip {
+    transform-origin: 38px 78px;
+  }
+  .as-bot {
+    transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+    transform-origin: 20% 100%;
+  }
+  .asst.m-knock {
+    z-index: 60;
+  }
+  .m-knock .as-bot {
+    transform: scale(2.5) translate(8px, -6px);
+  }
+  @media (max-width: 899px) {
+    .m-knock .as-bot {
+      transform: scale(2.6) translate(10px, -10px);
+    }
+  }
+  .m-knock .a-armL {
+    opacity: 0;
+  }
+  .m-knock .a-fist {
+    opacity: 1;
+    animation: asKnock 0.24s ease-in 0.5s 3;
+  }
+  .m-knock .a-rips {
+    opacity: 1;
+  }
+  .m-knock .a-rip {
+    opacity: 0;
+    animation: asRip 0.6s ease-out 0.62s;
+  }
+  .m-knock .a-rip.r2 {
+    animation-delay: 0.86s;
+  }
+  .m-knock .a-rip.r3 {
+    animation-delay: 1.1s;
+  }
+  .m-knock .a-mouth {
+    opacity: 0;
+  }
+  .m-knock .a-mouthO {
+    opacity: 1;
+  }
+  .m-knock .a-body {
+    animation: none;
+  }
+  @keyframes asKnock {
+    0% {
+      transform: scale(1);
+    }
+    55% {
+      transform: scale(1.45) translate(-1px, -1px);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes asRip {
+    0% {
+      opacity: 0.95;
+      transform: scale(0.6);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.4);
+    }
+  }
+  .as-thud {
+    animation: asThud 0.24s ease-out 0.62s 3;
+  }
+  @keyframes asThud {
+    0%,
+    100% {
+      transform: none;
+    }
+    30% {
+      transform: translate(1.5px, 1px);
+    }
+    60% {
+      transform: translate(-1px, 0);
+    }
+  }
+  .as-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 6px 0 2px;
+  }
+  .as-list small {
+    color: var(--muted);
+    font-size: 12px;
+    padding-left: 2px;
+  }
+  .as-tk {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--warn);
+    border-radius: 8px;
+    background: var(--bg);
+    padding: 5px 8px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .as-tk.over {
+    border-left-color: var(--crit);
+  }
+  .as-tk code {
+    flex: none;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .as-tk span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .as-tk:hover {
+    border-color: var(--muted);
+  }
+  .as-setrow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .as-grp {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .as-sl {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    min-width: 92px;
+  }
 </style>
 
 <div class="app">
@@ -4940,6 +5424,72 @@ const I18N = {
     'f.done': 'Done',
     'f.all': 'All',
     'nav.chat': 'Chat',
+    'as.knock': 'Knock knock! Here is what needs doing.',
+    'as.mine': 'Assigned to you, open: {n}',
+    'as.today': 'Due today: {n}',
+    'as.myTasks': 'Show my tasks',
+    'as.snooze': 'Remind me in 15 min',
+    'as.snoozed': 'Bolt will knock again in 15 minutes.',
+    'as.rem': 'Reminders',
+    'as.remOff': 'Off',
+    'as.rem30': 'Every 30 min',
+    'as.rem60': 'Every hour',
+    'as.rem120': 'Every 2 hours',
+    'as.snd': 'Sounds',
+    'as.sndOn': 'On',
+    'as.sndOff': 'Off',
+    'as.test': 'Knock now',
+    'as.notifyT': 'Bolt: tasks are waiting',
+    'as.more': '+{n} more',
+    'as.name': 'Bolt, your helper',
+    'as.hi': 'Hi, {n}!',
+    'as.hiAnon': 'Hi there!',
+    'as.me': "I'm Bolt, your maintenance helper. Tap me any time for a tip about the screen you are on.",
+    'as.over': 'Overdue work orders: {n}',
+    'as.crit': 'Open critical work orders: {n}',
+    'as.pm': 'Maintenance plans due soon: {n}',
+    'as.allGood': 'Nothing overdue and nothing critical — the site is in good shape.',
+    'as.showOver': 'Show overdue',
+    'as.showCrit': 'Show critical',
+    'as.openSch': 'Open schedule',
+    'as.openNotes': 'Open notifications',
+    'as.notes': 'New notifications: {n}',
+    'as.done': 'Work order {no} closed. Nice work!',
+    'as.next': 'Next tip',
+    'as.hide': 'Hide assistant',
+    'as.close': 'Close',
+    'as.hidden': 'Assistant hidden. You can bring Bolt back in Settings.',
+    'as.set': 'Assistant',
+    'as.setP':
+      'Bolt, the little helper in the corner, gives a tip for each screen. He knocks on the screen to remind you about overdue work, work due today and your own open orders, and he plays small sounds. These settings are for this device only.',
+    'as.on': 'Show',
+    'as.off': 'Hide',
+    'as.tip': 'Tip',
+    'as.t.plan.1': 'Press “New work order” and tap the spot on the plan to report a fault right where it is.',
+    'as.t.plan.2':
+      'Zoom with the + and − buttons, or pinch on a phone. Pin colour shows the status, pin shape shows the crew.',
+    'as.t.plan.3':
+      'A pulsing ring marks a critical job. A numbered bubble groups several jobs in one spot — tap it to see them.',
+    'as.t.tickets.1': 'Use the filters at the top to find work by status, priority, zone or person.',
+    'as.t.tickets.2': 'Open a work order to log man-hours, materials and photos as the work goes.',
+    'as.t.tickets.3': 'When a job is done, sign it on screen — the PDF report is then one click away.',
+    'as.t.schedule.1':
+      'Each maintenance plan creates its work orders automatically a few days before they are due. You set how many days in Settings.',
+    'as.t.schedule.2':
+      'The year plan shows every planned date of the year. Export it as CSV for Excel or as PDF.',
+    'as.t.schedule.3':
+      'Paste a checklist into a plan, one item per line. Every work order the plan creates carries it.',
+    'as.t.equipment.1':
+      'Add child parts under a machine — motor, gearbox, bearings — to build its structure tree.',
+    'as.t.equipment.2': 'Upload a drawing for each machine, then pin work orders on the exact spot.',
+    'as.t.equipment.3': 'Open a machine to see its full history: work orders, man-hours and material cost.',
+    'as.t.people.1':
+      'Add your team with crew and position. Admins decide who can edit and who can only view.',
+    'as.t.dashboard.1':
+      'Switch between week, month, quarter and year, and use the arrows to compare with earlier periods.',
+    'as.t.dashboard.2':
+      'Tap a highlighted figure, such as overdue or critical, to open the matching work orders.',
+    'as.t.chat.1': 'Attach a work order, a photo or a voice message to keep the talk right next to the work.',
     'd.byStatus': 'Open work by status',
     'd.byPrio': 'Open work by priority',
     'd.openN': 'open',
@@ -6158,6 +6708,75 @@ const I18N = {
     'f.done': 'დასრულებული',
     'f.all': 'ყველა',
     'nav.chat': 'ჩატი',
+    'as.knock': 'კაკ-კაკ! აი, რა არის გასაკეთებელი.',
+    'as.mine': 'თქვენზე მიწერილი ღია დავალებები: {n}',
+    'as.today': 'დღეს შესასრულებელი: {n}',
+    'as.myTasks': 'ჩემი დავალებები',
+    'as.snooze': 'შემახსენე 15 წუთში',
+    'as.snoozed': 'ბოლტი 15 წუთში ისევ დააკაკუნებს.',
+    'as.rem': 'შეხსენებები',
+    'as.remOff': 'გამორთული',
+    'as.rem30': 'ყოველ 30 წუთში',
+    'as.rem60': 'ყოველ საათში',
+    'as.rem120': 'ყოველ 2 საათში',
+    'as.snd': 'ხმები',
+    'as.sndOn': 'ჩართული',
+    'as.sndOff': 'გამორთული',
+    'as.test': 'ახლავე დააკაკუნოს',
+    'as.notifyT': 'ბოლტი: დავალებები გელოდებათ',
+    'as.more': 'და კიდევ {n}',
+    'as.name': 'ბოლტი, თქვენი დამხმარე',
+    'as.hi': 'გამარჯობა, {n}!',
+    'as.hiAnon': 'გამარჯობა!',
+    'as.me':
+      'მე ბოლტი ვარ, თქვენი ტექმომსახურების დამხმარე. დამაჭირეთ ნებისმიერ დროს და მიმდინარე ეკრანზე რჩევას მოგცემთ.',
+    'as.over': 'ვადაგადაცილებული დავალებები: {n}',
+    'as.crit': 'ღია კრიტიკული დავალებები: {n}',
+    'as.pm': 'მალე შესასრულებელი გეგმები: {n}',
+    'as.allGood': 'ვადაგადაცილებული და კრიტიკული არაფერია — ობიექტი კარგ მდგომარეობაშია.',
+    'as.showOver': 'ვადაგადაცილებულები',
+    'as.showCrit': 'კრიტიკულები',
+    'as.openSch': 'განრიგის გახსნა',
+    'as.openNotes': 'შეტყობინებების გახსნა',
+    'as.notes': 'ახალი შეტყობინებები: {n}',
+    'as.done': 'დავალება {no} დახურულია. კარგი სამუშაოა!',
+    'as.next': 'შემდეგი რჩევა',
+    'as.hide': 'დამხმარის დამალვა',
+    'as.close': 'დახურვა',
+    'as.hidden': 'დამხმარე დამალულია. ბოლტის დაბრუნება პარამეტრებში შეგიძლიათ.',
+    'as.set': 'დამხმარე',
+    'as.setP':
+      'ბოლტი, პატარა დამხმარე კუთხეში, თითოეულ ეკრანზე რჩევას გაძლევთ. ის ეკრანზე აკაკუნებს და შეგახსენებთ ვადაგადაცილებულ სამუშაოებს, დღევანდელ ვადებს და თქვენს ღია დავალებებს, თან პატარა ხმებს გამოსცემს. ეს პარამეტრები მხოლოდ ამ მოწყობილობისთვისაა.',
+    'as.on': 'ჩვენება',
+    'as.off': 'დამალვა',
+    'as.tip': 'რჩევა',
+    'as.t.plan.1':
+      'დააჭირეთ „ახალ დავალებას“ და მონიშნეთ ადგილი გეგმაზე, რომ დაზიანება ზუსტად იქ დააფიქსიროთ, სადაც არის.',
+    'as.t.plan.2':
+      'გაადიდეთ + და − ღილაკებით, ტელეფონზე კი ორი თითით. ნიშნულის ფერი სტატუსს აჩვენებს, ფორმა — ბრიგადას.',
+    'as.t.plan.3':
+      'მფეთქავი რგოლი კრიტიკულ სამუშაოს აღნიშნავს. ნომრიანი წრე ერთ ადგილზე რამდენიმე სამუშაოს აერთიანებს — დააჭირეთ, რომ ნახოთ.',
+    'as.t.tickets.1':
+      'ზემოთ მოცემული ფილტრებით მოძებნეთ სამუშაო სტატუსის, პრიორიტეტის, ზონის ან პასუხისმგებელი პირის მიხედვით.',
+    'as.t.tickets.2': 'გახსენით დავალება და სამუშაოს მსვლელობისას ჩაწერეთ კაც-საათები, მასალები და ფოტოები.',
+    'as.t.tickets.3': 'სამუშაოს დასრულებისას ხელი მოაწერეთ ეკრანზე — PDF ანგარიში ერთ დაჭერაზეა.',
+    'as.t.schedule.1':
+      'თითოეული გეგმა დავალებებს ავტომატურად ქმნის ვადამდე რამდენიმე დღით ადრე. დღეების რაოდენობას პარამეტრებში ადგენთ.',
+    'as.t.schedule.2':
+      'წლიური გეგმა წლის ყველა დაგეგმილ თარიღს აჩვენებს. გადმოწერეთ CSV ფორმატში Excel-ისთვის ან PDF-ად.',
+    'as.t.schedule.3':
+      'ჩასვით საკონტროლო სია გეგმაში, თითო პუნქტი თითო ხაზზე. გეგმის მიერ შექმნილი ყველა დავალება მას შეიცავს.',
+    'as.t.equipment.1':
+      'დაამატეთ შვილობილი ნაწილები მანქანის ქვეშ — ძრავა, რედუქტორი, საკისრები — და ააგეთ მისი სტრუქტურის ხე.',
+    'as.t.equipment.2': 'ატვირთეთ ნახაზი თითოეული მანქანისთვის და დავალებები ზუსტ ადგილზე მონიშნეთ.',
+    'as.t.equipment.3':
+      'გახსენით მანქანა და ნახეთ მისი სრული ისტორია: დავალებები, კაც-საათები და მასალების ღირებულება.',
+    'as.t.people.1':
+      'დაამატეთ თქვენი გუნდი ბრიგადითა და თანამდებობით. ადმინისტრატორი წყვეტს, ვის შეუძლია რედაქტირება და ვის — მხოლოდ ნახვა.',
+    'as.t.dashboard.1': 'გადართეთ კვირაზე, თვეზე, კვარტალსა და წელზე, ისრებით კი წინა პერიოდებს შეადარეთ.',
+    'as.t.dashboard.2':
+      'დააჭირეთ გამოკვეთილ მაჩვენებელს, მაგალითად ვადაგადაცილებულს ან კრიტიკულს, რომ შესაბამისი დავალებები გახსნათ.',
+    'as.t.chat.1': 'მიამაგრეთ დავალება, ფოტო ან ხმოვანი შეტყობინება, რომ საუბარი სამუშაოს გვერდით დარჩეს.',
     'd.byStatus': 'ღია სამუშაოები სტატუსით',
     'd.byPrio': 'ღია სამუშაოები პრიორიტეტით',
     'd.openN': 'ღია',
@@ -7372,6 +7991,76 @@ const I18N = {
     'f.done': 'Выполненные',
     'f.all': 'Все',
     'nav.chat': 'Чат',
+    'as.knock': 'Тук-тук! Вот что нужно сделать.',
+    'as.mine': 'Назначены вам, открыты: {n}',
+    'as.today': 'Срок сегодня: {n}',
+    'as.myTasks': 'Мои задачи',
+    'as.snooze': 'Напомнить через 15 мин',
+    'as.snoozed': 'Болт постучит снова через 15 минут.',
+    'as.rem': 'Напоминания',
+    'as.remOff': 'Выкл.',
+    'as.rem30': 'Каждые 30 мин',
+    'as.rem60': 'Каждый час',
+    'as.rem120': 'Каждые 2 часа',
+    'as.snd': 'Звуки',
+    'as.sndOn': 'Вкл.',
+    'as.sndOff': 'Выкл.',
+    'as.test': 'Постучать сейчас',
+    'as.notifyT': 'Болт: задачи ждут',
+    'as.more': 'и ещё {n}',
+    'as.name': 'Болт, ваш помощник',
+    'as.hi': 'Привет, {n}!',
+    'as.hiAnon': 'Привет!',
+    'as.me':
+      'Я Болт, ваш помощник по ТО. Нажмите на меня в любой момент — подскажу что-нибудь про этот экран.',
+    'as.over': 'Просроченные наряды: {n}',
+    'as.crit': 'Открытые критичные наряды: {n}',
+    'as.pm': 'Планы ТО, срок которых скоро: {n}',
+    'as.allGood': 'Ни просроченных, ни критичных — на объекте всё в порядке.',
+    'as.showOver': 'Просроченные',
+    'as.showCrit': 'Критичные',
+    'as.openSch': 'Открыть график',
+    'as.openNotes': 'Открыть уведомления',
+    'as.notes': 'Новые уведомления: {n}',
+    'as.done': 'Наряд {no} закрыт. Отличная работа!',
+    'as.next': 'Следующий совет',
+    'as.hide': 'Скрыть помощника',
+    'as.close': 'Закрыть',
+    'as.hidden': 'Помощник скрыт. Вернуть Болта можно в настройках.',
+    'as.set': 'Помощник',
+    'as.setP':
+      'Болт, маленький помощник в углу, даёт совет для каждого экрана. Он стучит по экрану, чтобы напомнить о просроченных работах, работах на сегодня и ваших открытых нарядах, и издаёт короткие звуки. Настройки действуют только на этом устройстве.',
+    'as.on': 'Показать',
+    'as.off': 'Скрыть',
+    'as.tip': 'Совет',
+    'as.t.plan.1':
+      'Нажмите «Новый наряд» и укажите место на плане, чтобы сообщить о неисправности точно там, где она есть.',
+    'as.t.plan.2':
+      'Масштабируйте кнопками + и −, а на телефоне — двумя пальцами. Цвет метки показывает статус, форма — бригаду.',
+    'as.t.plan.3':
+      'Пульсирующее кольцо отмечает критичную работу. Кружок с числом объединяет несколько работ в одном месте — нажмите, чтобы их увидеть.',
+    'as.t.tickets.1': 'Фильтры вверху помогают найти работы по статусу, приоритету, зоне или ответственному.',
+    'as.t.tickets.2': 'Откройте наряд, чтобы по ходу работы записывать чел.-часы, материалы и фото.',
+    'as.t.tickets.3':
+      'Когда работа выполнена, подпишите её на экране — PDF-отчёт формируется одним нажатием.',
+    'as.t.schedule.1':
+      'Каждый план ТО сам создаёт наряды за несколько дней до срока. Сколько именно дней — задаётся в настройках.',
+    'as.t.schedule.2':
+      'Годовой план показывает все запланированные даты года. Его можно выгрузить в CSV для Excel или в PDF.',
+    'as.t.schedule.3':
+      'Вставьте чек-лист в план, по одному пункту на строку. Каждый наряд из этого плана получит его.',
+    'as.t.equipment.1':
+      'Добавьте дочерние узлы к машине — двигатель, редуктор, подшипники, — чтобы построить дерево её структуры.',
+    'as.t.equipment.2': 'Загрузите чертёж для каждой машины и отмечайте наряды в точном месте.',
+    'as.t.equipment.3':
+      'Откройте машину, чтобы увидеть всю её историю: наряды, чел.-часы и стоимость материалов.',
+    'as.t.people.1':
+      'Добавьте команду с бригадой и должностью. Администратор решает, кто может редактировать, а кто только смотреть.',
+    'as.t.dashboard.1':
+      'Переключайтесь между неделей, месяцем, кварталом и годом, а стрелками сравнивайте с прошлыми периодами.',
+    'as.t.dashboard.2':
+      'Нажмите на выделенный показатель, например просроченные или критичные, чтобы открыть соответствующие наряды.',
+    'as.t.chat.1': 'Прикрепите наряд, фото или голосовое сообщение, чтобы разговор был рядом с работой.',
     'd.byStatus': 'Открытые работы по статусу',
     'd.byPrio': 'Открытые работы по приоритету',
     'd.openN': 'открыто',
@@ -12545,6 +13234,7 @@ function settingsSheet() {
     ${S.canWrite && isAdmin() ? listEditor('zones') + listEditor('crews') : ''}
     ${isDev() ? row('iv.title', esc(t('iv.setP')), `<button type="button" class="btn sm" data-act="view" data-id="invoices">${ico('inv')}${esc(t('iv.open'))}</button>`) : ''}
     ${row('sg.title', esc(t('sg.p')) + (sigPerm() === 'denied' ? '<br><b>' + esc(t('sg.blocked')) + '</b>' : sigPerm() === 'na' ? '<br>' + esc(t('sg.na')) : ''), `<div class="row-actions"><div class="opt-row"><button type="button" data-act="sg-sound" data-id="on" aria-pressed="${SIG.on}">${esc(t('sg.soundOn'))}</button><button type="button" data-act="sg-sound" data-id="off" aria-pressed="${!SIG.on}">${esc(t('sg.soundOff'))}</button></div>${sigPerm() === 'default' ? `<button type="button" class="btn sm primary" data-act="sg-allow">${ico('bell')}${esc(t('sg.allow'))}</button>` : sigPerm() === 'granted' ? `<span class="ro-note">${esc(t('sg.allowed'))}</span>` : ''}<button type="button" class="btn sm" data-act="sg-test">${esc(t('sg.test'))}</button></div>`)}
+    ${row('as.set', esc(t('as.setP')), `<div class="row-actions as-setrow"><div class="opt-row"><button type="button" data-act="as-set" data-id="on" aria-pressed="${AS.on}">${esc(t('as.on'))}</button><button type="button" data-act="as-set" data-id="off" aria-pressed="${!AS.on}">${esc(t('as.off'))}</button></div>${AS.on ? `<div class="as-grp"><span class="as-sl">${esc(t('as.rem'))}</span><div class="opt-row">${AS_REM.map(m => `<button type="button" data-act="as-rem" data-id="${m}" aria-pressed="${AS.rem === m}">${esc(t(m ? 'as.rem' + m : 'as.remOff'))}</button>`).join('')}</div></div><div class="as-grp"><span class="as-sl">${esc(t('as.snd'))}</span><div class="opt-row"><button type="button" data-act="as-snd" data-id="on" aria-pressed="${AS.snd}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-snd" data-id="off" aria-pressed="${!AS.snd}">${esc(t('as.sndOff'))}</button></div></div><button type="button" class="btn sm" data-act="as-test">${esc(t('as.test'))}</button>` : ''}</div>`)}
     ${row('s.people', esc(t('s.peopleP')), `<button type="button" class="btn sm" data-act="view" data-id="people">${ico('users')}${esc(t('s.peopleOpen'))}</button>`)}
     ${row('s.demo', esc(demo ? t('s.demoOn') : t('s.demoOff')), S.canWrite ? (demo && canDel() ? `<button type="button" class="btn sm danger" data-act="demo-clear">${esc(S.confirmDel ? t('s.demoRmC') : t('s.demoRm'))}</button>` : `<button type="button" class="btn sm" data-act="demo-load">${esc(t('s.demoLoad'))}</button>`) : '')}
     ${row('s.export', esc(t('s.exportP')), `<div class="row-actions"><button type="button" class="btn sm" data-act="export">${ico('dl')}${esc(t('s.exOrders'))}</button><button type="button" class="btn sm" data-act="export" data-id="labour">${esc(t('s.exMh'))}</button><button type="button" class="btn sm" data-act="export" data-id="materials">${esc(t('s.exMat'))}</button></div>`)}
@@ -18211,7 +18901,448 @@ function renderAll() {
   renderDrawer();
   renderViewer();
   if (TR.on && S.ready && !TR.busy) queueTr();
+  asRender();
 }
+
+/* ---------- assistant: Bolt, the little helper in the corner ----------
+   An original character (a gear in a hard hat holding a wrench). He greets the user once a day with a
+   summary, gives a tip for the screen in use when tapped, cheers when a work order is closed, mentions new
+   notifications and dozes off after two quiet minutes.
+   Reminders: every 30 min / 1 h / 2 h (default 1 h) he walks up to the screen and knocks three times, then
+   lists overdue work, work due today and the user's own open orders. When the app is in the background the
+   reminder goes out as a system notification instead, and he knocks when the user comes back.
+   Every action has a short sound made with the Web Audio API (no sound files).
+   All of it is set per device in Settings (localStorage 'mp-asst', 'mp-asst-rem', 'mp-asst-snd'). */
+const asLS = (k, d) => {
+  try {
+    return localStorage.getItem(k) ?? d;
+  } catch {
+    return d;
+  }
+};
+const asSet = (k, v) => {
+  try {
+    localStorage.setItem(k, String(v));
+  } catch {}
+};
+const AS = {
+  on: asLS('mp-asst', '1') !== '0',
+  snd: asLS('mp-asst-snd', '1') !== '0',
+  rem: +asLS('mp-asst-rem', '60') || 0,
+  open: false,
+  msg: null,
+  tipI: {},
+  mood: 'idle',
+  moodT: null,
+  closeT: null,
+  last: Date.now(),
+  greeted: false,
+  noteN: -1,
+  knockDue: false,
+  busy: false,
+};
+const AS_TIPS = { plan: 3, tickets: 3, schedule: 3, equipment: 3, people: 1, dashboard: 2, chat: 1 };
+const AS_REM = [0, 30, 60, 120];
+
+/* ---------- sounds ---------- */
+function asSnd(name) {
+  if (!AS.on || !AS.snd) return;
+  sigUnlock();
+  const c = SIG.ctx;
+  if (!c || c.state === 'suspended') return;
+  try {
+    const t0 = c.currentTime + 0.02,
+      out = c.createGain();
+    out.gain.value = 0.9;
+    out.connect(c.destination);
+    const tone = (f, at, dur, { type = 'sine', vol = 0.18, to = null } = {}) => {
+      const o = c.createOscillator(),
+        g = c.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f, t0 + at);
+      if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + at + dur);
+      g.gain.setValueAtTime(0.0001, t0 + at);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + at + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
+      o.connect(g);
+      g.connect(out);
+      o.start(t0 + at);
+      o.stop(t0 + at + dur + 0.02);
+    };
+    const knock = at => {
+      /* a knuckle on glass: a short filtered noise burst over a low thump */
+      const len = Math.floor(c.sampleRate * 0.05),
+        buf = c.createBuffer(1, len, c.sampleRate),
+        d = buf.getChannelData(0);
+      for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 3);
+      const n = c.createBufferSource(),
+        f = c.createBiquadFilter(),
+        g = c.createGain();
+      n.buffer = buf;
+      f.type = 'bandpass';
+      f.frequency.value = 1700;
+      f.Q.value = 1.4;
+      g.gain.value = 0.9;
+      n.connect(f);
+      f.connect(g);
+      g.connect(out);
+      n.start(t0 + at);
+      tone(150, at, 0.09, { vol: 0.55, to: 90 });
+    };
+    const N = { C5: 523.3, E5: 659.3, G5: 784, C6: 1046.5, E6: 1318.5, G6: 1568 };
+    switch (name) {
+      case 'knock':
+        [0, 0.24, 0.48].forEach(knock);
+        break;
+      case 'hello':
+        [N.C5, N.E5, N.G5].forEach((f, k) => tone(f, k * 0.09, 0.16, { type: 'triangle', vol: 0.16 }));
+        break;
+      case 'pop':
+        tone(520, 0, 0.1, { vol: 0.14, to: 820 });
+        break;
+      case 'close':
+        tone(620, 0, 0.09, { vol: 0.1, to: 360 });
+        break;
+      case 'tick':
+        tone(1500, 0, 0.03, { type: 'square', vol: 0.05 });
+        break;
+      case 'cheer':
+        [N.C5, N.E5, N.G5, N.C6].forEach((f, k) => tone(f, k * 0.08, 0.2, { type: 'triangle', vol: 0.17 }));
+        tone(N.E6, 0.34, 0.25, { vol: 0.08 });
+        tone(N.G6, 0.4, 0.3, { vol: 0.07 });
+        break;
+      case 'notify':
+        tone(N.G5, 0, 0.18, { vol: 0.15 });
+        tone(N.C6, 0.13, 0.26, { vol: 0.15 });
+        break;
+      case 'sleep':
+        tone(440, 0, 0.7, { vol: 0.07, to: 220 });
+        break;
+      case 'wake':
+        tone(330, 0, 0.16, { vol: 0.1, to: 660 });
+        break;
+    }
+  } catch {}
+}
+
+/* ---------- the character ---------- */
+const asGear = (() => {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const a = (i * 36 - 90) * (Math.PI / 180);
+    for (const [d, r] of [
+      [-13, 27.5],
+      [-8, 33],
+      [8, 33],
+      [13, 27.5],
+    ]) {
+      const b = a + (d * Math.PI) / 180;
+      pts.push((50 + r * Math.cos(b)).toFixed(1) + ' ' + (62 + r * Math.sin(b)).toFixed(1));
+    }
+  }
+  return 'M' + pts.join(' L') + 'Z';
+})();
+const asSvg = () => `<svg viewBox="0 0 100 110" aria-hidden="true" focusable="false">
+  <defs><mask id="asWr"><rect x="0" y="0" width="100" height="110" fill="#fff"/><rect x="92.2" y="14" width="5.6" height="9" rx="1" fill="#000" transform="rotate(20 95 23)"/></mask></defs>
+  <ellipse class="a-shadow" cx="50" cy="104" rx="22" ry="4" fill="rgba(0,0,0,.18)"/>
+  <g class="a-body">
+    <ellipse cx="40" cy="96" rx="7.5" ry="4.2" fill="#15232D"/><ellipse cx="60" cy="96" rx="7.5" ry="4.2" fill="#15232D"/>
+    <g class="a-armL"><path d="M27 63 L15 74" stroke="#15232D" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="14" cy="75" r="4" fill="#15232D"/></g>
+    <g class="a-armR">
+      <path d="M73 63 L86 52" stroke="#15232D" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <g mask="url(#asWr)"><path d="M88 50 L94.5 28" stroke="#8D9CA7" stroke-width="4.5" stroke-linecap="round"/><circle cx="95" cy="23" r="6.2" fill="#8D9CA7"/></g>
+      <circle cx="87" cy="51" r="4.2" fill="#15232D"/>
+    </g>
+    <g class="a-ring"><path d="${asGear}" fill="#F2A900" stroke="#1A1400" stroke-width="2" stroke-linejoin="round"/></g>
+    <circle cx="50" cy="62" r="23" fill="#FFD25C"/>
+    <circle cx="35.5" cy="68" r="3.6" fill="#E8685D" opacity=".35"/><circle cx="64.5" cy="68" r="3.6" fill="#E8685D" opacity=".35"/>
+    <g class="a-eyes">
+      <ellipse cx="41.5" cy="58" rx="5.8" ry="6.8" fill="#fff" stroke="#15232D" stroke-width="1.5"/>
+      <ellipse cx="58.5" cy="58" rx="5.8" ry="6.8" fill="#fff" stroke="#15232D" stroke-width="1.5"/>
+      <g class="a-pup"><circle cx="42" cy="59" r="2.9" fill="#15232D"/><circle cx="59" cy="59" r="2.9" fill="#15232D"/><circle cx="43" cy="57.8" r=".9" fill="#fff"/><circle cx="60" cy="57.8" r=".9" fill="#fff"/></g>
+    </g>
+    <g class="a-lids" stroke="#15232D" stroke-width="2" stroke-linecap="round" fill="none"><path d="M36.5 59 Q41.5 62 46.5 59"/><path d="M53.5 59 Q58.5 62 63.5 59"/></g>
+    <path class="a-mouth" d="M44 70.5 Q50 75.5 56 70.5" stroke="#15232D" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <ellipse class="a-mouthO" cx="50" cy="72" rx="4" ry="4.6" fill="#15232D"/>
+    <g class="a-hat">
+      <path d="M29 44 Q29 24 50 22 Q71 24 71 44 Z" fill="#F7F9FA" stroke="#15232D" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M50 23 V43" stroke="#C3CDD4" stroke-width="3"/>
+      <rect x="23" y="41.5" width="54" height="6.5" rx="3.2" fill="#F7F9FA" stroke="#15232D" stroke-width="2"/>
+    </g>
+    <g class="a-zzz" fill="#566874" font-family="Arial,sans-serif" font-weight="700"><text x="76" y="30" font-size="11">z</text><text x="84" y="20" font-size="8">z</text></g>
+    <g class="a-fist">
+      <circle cx="38" cy="78" r="9" fill="#15232D"/>
+      <path d="M33 74.5 h10 M32 78 h12 M33 81.5 h10" stroke="#3A4C58" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g class="a-rips" fill="none" stroke="#F7F9FA" stroke-width="2.2"><circle class="a-rip" cx="38" cy="78" r="10"/><circle class="a-rip r2" cx="38" cy="78" r="10"/><circle class="a-rip r3" cx="38" cy="78" r="10"/></g>
+</svg>`;
+function asSave() {
+  asSet('mp-asst', AS.on ? '1' : '0');
+  asSet('mp-asst-snd', AS.snd ? '1' : '0');
+  asSet('mp-asst-rem', AS.rem);
+}
+function asMood(m, ms) {
+  clearTimeout(AS.moodT);
+  const was = AS.mood;
+  AS.mood = m;
+  const el = $('#asst');
+  if (el) el.className = 'asst m-' + m;
+  if (m === 'sleep' && was !== 'sleep') asSnd('sleep');
+  if (ms) AS.moodT = setTimeout(() => asMood('idle'), ms);
+}
+const AS_SND = { wave: 'hello', talk: 'pop', cheer: 'cheer', notify: 'notify', knock: null };
+function asSay(build, mood = 'talk', ms = 2200, autoClose = 0) {
+  AS.msg = build;
+  AS.open = true;
+  clearTimeout(AS.closeT);
+  if (autoClose)
+    AS.closeT = setTimeout(() => {
+      if (AS.msg === build) {
+        AS.open = false;
+        asRender();
+      }
+    }, autoClose);
+  asRender();
+  asMood(mood === 'notify' ? 'wave' : mood, ms);
+  if (AS_SND[mood]) asSnd(AS_SND[mood]);
+}
+const asCounts = () => {
+  const open = S.tk.filter(x => !tkClosed(x));
+  return {
+    over: open.filter(x => isOverdue(x)).length,
+    crit: open.filter(x => x.priority === 'critical').length,
+    pm: S.pm.filter(p => pmState(p).k !== 'later').length,
+  };
+};
+/* what Bolt reminds about: overdue work, work due today and the user's own open orders (responsible or approver) */
+function asTasks() {
+  const me = myPerson(),
+    open = S.tk.filter(x => !tkClosed(x)),
+    mine = me ? open.filter(x => x.respId === me.id || x.apprId === me.id) : [],
+    over = open.filter(x => isOverdue(x)),
+    todayL = open.filter(x => x.due === today() && !isOverdue(x));
+  const rank = x =>
+    (isOverdue(x) ? 0 : x.due === today() ? 1 : 2) * 10 +
+    (['critical', 'high', 'medium', 'low'].indexOf(x.priority) + 1);
+  const list = [...new Set([...over, ...todayL, ...mine])].sort((a, b) => rank(a) - rank(b));
+  return { me, mine: mine.length, over: over.length, today: todayL.length, list };
+}
+function asGreet() {
+  if (!AS.on) return;
+  const day = asLS('mp-asst-day', null),
+    met = asLS('mp-asst-met', '0') === '1';
+  asSet('mp-asst-day', today());
+  asSet('mp-asst-met', '1');
+  if (day === today()) {
+    asMood('wave', 2200);
+    asSnd('hello');
+    return;
+  }
+  asSay(
+    () => {
+      const c = asCounts(),
+        name = (meInfo()?.name || '').split(/[\s@]+/)[0];
+      const lines = [];
+      if (!met) lines.push(t('as.me'));
+      if (c.over) lines.push(t('as.over', { n: c.over }));
+      if (c.crit) lines.push(t('as.crit', { n: c.crit }));
+      if (c.pm) lines.push(t('as.pm', { n: c.pm }));
+      if (!c.over && !c.crit) lines.push(t('as.allGood'));
+      const acts = [];
+      if (c.over) acts.push([t('as.showOver'), 'go-filter', 'overdue']);
+      if (c.crit) acts.push([t('as.showCrit'), 'go-filter', 'critical']);
+      if (c.pm) acts.push([t('as.openSch'), 'view', 'schedule']);
+      return { title: name ? t('as.hi', { n: name }) : t('as.hiAnon'), lines, acts };
+    },
+    'wave',
+    2400
+  );
+}
+function asTip() {
+  const v = AS_TIPS[S.view] ? S.view : 'plan',
+    n = AS_TIPS[v];
+  const i = ((AS.tipI[v] ?? -1) + 1) % n;
+  AS.tipI[v] = i;
+  asSay(
+    () => ({ kicker: t('as.tip') + ' · ' + t('nav.' + v), lines: [t(`as.t.${v}.${i + 1}`)] }),
+    'talk',
+    2000
+  );
+}
+function asToggle() {
+  asSnd('tick');
+  if (AS.open) {
+    AS.open = false;
+    asRender();
+    asMood('idle');
+    asSnd('close');
+  } else asTip();
+}
+function asCheer(no) {
+  if (!AS.on) return;
+  asSay(() => ({ title: t('as.done', { no }), lines: [] }), 'cheer', 1800, 9000);
+}
+
+/* ---------- knock knock: the reminder ---------- */
+const asReminder = () => {
+  const k = asTasks(),
+    lines = [];
+  if (k.me && k.mine) lines.push(t('as.mine', { n: k.mine }));
+  if (k.over) lines.push(t('as.over', { n: k.over }));
+  if (k.today) lines.push(t('as.today', { n: k.today }));
+  const acts = [];
+  if (k.me && k.mine) acts.push([t('as.myTasks'), 'as-mine', '']);
+  else if (k.over) acts.push([t('as.showOver'), 'go-filter', 'overdue']);
+  acts.push([t('as.snooze'), 'as-snooze', '']);
+  return {
+    title: t('as.knock'),
+    lines,
+    list: k.list.slice(0, 3).map(x => [x.id, x.no, trT(x), isOverdue(x)]),
+    more: Math.max(0, k.list.length - 3),
+    acts,
+  };
+};
+function asKnock(manual) {
+  if (!AS.on || AS.busy || !S.ready) return;
+  if (!asTasks().list.length && !manual) return;
+  AS.busy = true;
+  AS.open = false;
+  asRender();
+  asMood('knock');
+  setTimeout(() => asSnd('knock'), 520);
+  document.querySelector('.app')?.classList.add('as-thud');
+  setTimeout(() => document.querySelector('.app')?.classList.remove('as-thud'), 1400);
+  setTimeout(() => {
+    AS.busy = false;
+    asSay(asReminder, 'talk', 1800);
+  }, 1650);
+}
+function asKnockCheck() {
+  if (!AS.on || !AS.rem || !S.ready || AS.busy) return;
+  const now = Date.now(),
+    next = +asLS('mp-asst-next', 0);
+  if (!next) return asSet('mp-asst-next', now + AS.rem * 60e3);
+  if (now < next) return;
+  asSet('mp-asst-next', now + AS.rem * 60e3);
+  const k = asTasks();
+  if (!k.list.length) return;
+  if (document.visibilityState !== 'visible') {
+    /* app in the background: a system notification now, the knock when the user comes back */
+    AS.knockDue = true;
+    const r = asReminder();
+    sysNotify(t('as.notifyT'), [...r.lines, ...r.list.map(([, no, ti]) => no + ' · ' + ti)].join('\n'), null);
+    return;
+  }
+  asKnock();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && AS.knockDue) {
+    AS.knockDue = false;
+    setTimeout(() => asKnock(), 800);
+  }
+});
+setInterval(asKnockCheck, 30e3);
+
+function asCheck() {
+  if (!AS.greeted || !S.ready) return;
+  const n = myNotes().length;
+  if (AS.noteN >= 0 && n > AS.noteN && !AS.open && !AS.busy)
+    asSay(
+      () => ({
+        title: t('as.notes', { n: myNotes().length }),
+        lines: [],
+        acts: [[t('as.openNotes'), 'notes', '']],
+      }),
+      'notify',
+      1800,
+      12000
+    );
+  AS.noteN = n;
+}
+const asBubble = m =>
+  `<div class="as-bubble" role="status" aria-live="polite"><button type="button" class="as-x" data-act="as-close" aria-label="${esc(t('as.close'))}" title="${esc(t('as.close'))}">×</button>${m.kicker ? `<div class="as-k">${esc(m.kicker)}</div>` : ''}${m.title ? `<b class="as-t">${esc(m.title)}</b>` : ''}${(m.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}${m.list?.length ? `<div class="as-list">${m.list.map(([id, no, ti, over]) => `<button type="button" class="as-tk${over ? ' over' : ''}" data-act="open-tk" data-id="${esc(id)}"><code>${esc(no)}</code><span>${esc(ti)}</span></button>`).join('')}${m.more ? `<small>${esc(t('as.more', { n: m.more }))}</small>` : ''}</div>` : ''}${m.acts?.length ? `<div class="as-acts">${m.acts.map(([l, a, id], i) => `<button type="button" class="btn sm${i ? '' : ' primary'}" data-act="${a}" data-id="${esc(id)}">${esc(l)}</button>`).join('')}</div>` : ''}<div class="as-foot"><button type="button" class="as-link" data-act="as-next">${esc(t('as.next'))} →</button><button type="button" class="as-link muted" data-act="as-hide">${esc(t('as.hide'))}</button></div></div>`;
+function asRender() {
+  let root = $('#asstRoot');
+  if (!root) {
+    root = document.createElement('div');
+    root.id = 'asstRoot';
+    document.body.appendChild(root);
+  }
+  if (!AS.on || !S.ready || document.querySelector('.login')) {
+    root.innerHTML = '';
+    return;
+  }
+  if (!root.firstChild) {
+    root.innerHTML = `<div class="asst enter m-${AS.mood}" id="asst"><div class="as-slot"></div><button type="button" class="as-bot" data-act="as-bot" aria-label="${esc(t('as.name'))}" title="${esc(t('as.name'))}">${asSvg()}</button></div>`;
+    setTimeout(() => $('#asst')?.classList.remove('enter'), 700);
+    if (!AS.greeted) {
+      AS.greeted = true;
+      setTimeout(asGreet, 1400);
+    }
+  }
+  const bot = root.querySelector('.as-bot');
+  bot.setAttribute('aria-label', t('as.name'));
+  bot.title = t('as.name');
+  const slot = root.querySelector('.as-slot'),
+    html = AS.open && AS.msg ? asBubble(AS.msg()) : '';
+  if (slot.dataset.h !== html) {
+    slot.innerHTML = html;
+    slot.dataset.h = html;
+  }
+  asCheck();
+}
+/* any activity wakes Bolt; two quiet minutes and he dozes off */
+['pointerdown', 'keydown'].forEach(ev =>
+  document.addEventListener(
+    ev,
+    () => {
+      AS.last = Date.now();
+      if (AS.mood === 'sleep') {
+        asMood('wave', 1600);
+        setTimeout(() => asSnd('wake'), 30);
+      }
+    },
+    { passive: true, capture: true }
+  )
+);
+setInterval(() => {
+  if (AS.on && !AS.open && !AS.busy && AS.mood === 'idle' && Date.now() - AS.last > 120e3) asMood('sleep');
+}, 15e3);
+/* an action button in the bubble closes the bubble after it runs */
+document.addEventListener(
+  'click',
+  ev => {
+    if (ev.target.closest?.('.as-acts [data-act], .as-list [data-act]')) {
+      asSnd('tick');
+      if (ev.target.closest('[data-act=as-snooze]')) return;
+      AS.open = false;
+      setTimeout(asRender);
+    }
+  },
+  true
+);
+/* the eyes follow the pointer */
+let asEyeRaf = 0;
+document.addEventListener(
+  'pointermove',
+  ev => {
+    if (asEyeRaf || !AS.on) return;
+    asEyeRaf = requestAnimationFrame(() => {
+      asEyeRaf = 0;
+      const b = $('#asst .as-bot'),
+        pu = b?.querySelector('.a-pup');
+      if (!pu) return;
+      const r = b.getBoundingClientRect(),
+        dx = ev.clientX - (r.left + r.width / 2),
+        dy = ev.clientY - (r.top + r.height * 0.5),
+        d = Math.hypot(dx, dy) || 1,
+        k = Math.min(1, d / 240);
+      pu.style.transform = `translate(${((dx / d) * 2.2 * k).toFixed(2)}px,${((dy / d) * 2.4 * k).toFixed(2)}px)`;
+    });
+  },
+  { passive: true }
+);
 
 /* ---------- events ---------- */
 document.addEventListener('click', async ev => {
@@ -18704,6 +19835,67 @@ document.addEventListener('click', async ev => {
       case 'vr-play':
         vrPlay(id);
         break;
+      case 'as-bot':
+        asToggle();
+        break;
+      case 'as-next':
+        asSnd('tick');
+        asTip();
+        break;
+      case 'as-close':
+        AS.open = false;
+        asRender();
+        asMood('idle');
+        asSnd('close');
+        break;
+      case 'as-hide':
+        asSnd('close');
+        AS.on = false;
+        AS.open = false;
+        asSave();
+        asRender();
+        toast(t('as.hidden'), 4200);
+        break;
+      case 'as-set':
+        AS.on = id === 'on';
+        asSave();
+        asRender();
+        settingsSheet();
+        if (AS.on) {
+          asMood('wave', 2200);
+          asSnd('hello');
+        }
+        break;
+      case 'as-snd':
+        AS.snd = id === 'on';
+        asSave();
+        settingsSheet();
+        if (AS.snd) asSnd('hello');
+        break;
+      case 'as-rem':
+        AS.rem = +id || 0;
+        asSave();
+        asSet('mp-asst-next', AS.rem ? Date.now() + AS.rem * 60e3 : 0);
+        settingsSheet();
+        break;
+      case 'as-test':
+        closeSheet();
+        setTimeout(() => asKnock(true), 300);
+        break;
+      case 'as-snooze':
+        asSet('mp-asst-next', Date.now() + 15 * 60e3);
+        AS.open = false;
+        asRender();
+        asMood('idle');
+        toast(t('as.snoozed'));
+        break;
+      case 'as-mine':
+        S.view = 'tickets';
+        S.drawer = null;
+        S.f = { status: 'active', prio: 'all', zone: 'all', kind: 'all', resp: 'me', q: '' };
+        renderAll();
+        scrollTo(0, 0);
+        break;
       case 'sg-sound':
         SIG.on = id === 'on';
         try {
@@ -18964,10 +20156,13 @@ document.addEventListener('click', async ev => {
         S.confirmDone = false;
         await setStatus(id);
         break;
-      case 'done-confirm':
+      case 'done-confirm': {
         S.confirmDone = false;
+        const x = S.tk.find(r => r.id === S.drawer?.id);
         await setStatus('done');
+        if (x && S.tk.find(r => r.id === x.id)?.status === 'done') asCheer(x.no);
         break;
+      }
       case 'done-cancel':
         S.confirmDone = false;
         renderDrawer();
