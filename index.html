@@ -6265,6 +6265,13 @@ const I18N = {
     'f.done': 'Done',
     'f.all': 'All',
     'nav.chat': 'Chat',
+    'ed.wait': 'One moment, I am still thinking…',
+    'ed.offline': 'I could not reach my server ({e}), so right now I only understand simple commands.',
+    'ed.name':
+      'I am Eddy, your maintenance helper. Ask me about orders, machines and plans, or tell me what to do.',
+    'ed.fine': 'All good, my gears are turning! What shall we do?',
+    'ed.thanks': 'You are welcome!',
+    'ed.hi': 'Hi{n}! How can I help?',
     'ed.ph': 'Tell Eddy what to do…',
     'ed.send': 'Send',
     'ed.chat': 'Chat with Eddy',
@@ -7588,6 +7595,13 @@ const I18N = {
     'f.done': 'დასრულებული',
     'f.all': 'ყველა',
     'nav.chat': 'ჩატი',
+    'ed.wait': 'ერთი წუთით, ჯერ კიდევ ვფიქრობ…',
+    'ed.offline': 'სერვერთან დაკავშირება ვერ მოვახერხე ({e}), ამიტომ ახლა მხოლოდ მარტივ ბრძანებებს ვიგებ.',
+    'ed.name':
+      'მე ედი ვარ, თქვენი ტექმომსახურების დამხმარე. მკითხეთ დავალებებზე, დანადგარებსა და გეგმებზე, ან მითხარით, რა გავაკეთო.',
+    'ed.fine': 'ყველაფერი კარგადაა, კბილანები ტრიალებს! რას ვაკეთებთ?',
+    'ed.thanks': 'არაფრის!',
+    'ed.hi': 'გამარჯობა{n}! რით დაგეხმაროთ?',
     'ed.ph': 'უთხარით ედის, რა გააკეთოს…',
     'ed.send': 'გაგზავნა',
     'ed.chat': 'ედისთან საუბარი',
@@ -8910,6 +8924,13 @@ const I18N = {
     'f.done': 'Выполненные',
     'f.all': 'Все',
     'nav.chat': 'Чат',
+    'ed.wait': 'Секунду, я ещё думаю…',
+    'ed.offline': 'Не удалось связаться с сервером ({e}), поэтому сейчас я понимаю только простые команды.',
+    'ed.name':
+      'Я Эдди, ваш помощник по ТО. Спрашивайте о нарядах, оборудовании и планах или скажите, что сделать.',
+    'ed.fine': 'Всё отлично, шестерёнки крутятся! Что делаем?',
+    'ed.thanks': 'Пожалуйста!',
+    'ed.hi': 'Привет{n}! Чем помочь?',
     'ed.ph': 'Скажите Эдди, что сделать…',
     'ed.send': 'Отправить',
     'ed.chat': 'Чат с Эдди',
@@ -20900,28 +20921,64 @@ const asHistory = () =>
     .slice(-7, -1)
     .map(c => (c.me ? 'USER: ' : 'EDDY: ') + c.text)
     .join('\n');
+/* Claude gets at most 20 seconds; a hanging request must never leave Eddy silent */
+const asTimeout = (p, ms) =>
+  Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('no answer in time')), ms))]);
 async function asAI(text) {
   const ctx = JSON.stringify(asContext()),
     history = asHistory();
   if (window.claude?.use) {
     AS.sampler ??= await window.claude.use('sample').catch(() => null);
     if (!AS.sampler) return null;
-    return await AS.sampler.json(
-      `${ED_RULES}\n${ctx}\n${history ? 'EARLIER:\n' + history + '\n' : ''}USER: ${text}`,
-      { modelTier: 'default' }
+    return await asTimeout(
+      AS.sampler.json(`${ED_RULES}\n${ctx}\n${history ? 'EARLIER:\n' + history + '\n' : ''}USER: ${text}`, {
+        modelTier: 'default',
+      }),
+      20000
     );
   }
   if (S.sb) {
-    const { data, error } = await S.sb.functions.invoke('eddy', {
-      body: { message: text, context: ctx, history },
-    });
-    if (error || !data?.result) return null;
+    const { data, error } = await asTimeout(
+      S.sb.functions.invoke('eddy', { body: { message: text, context: ctx, history } }),
+      20000
+    );
+    if (error || !data?.result) {
+      /* say why, so a missing or misconfigured "eddy" function is easy to spot */
+      let msg = error?.message || data?.error || 'no result';
+      try {
+        const b = await error?.context?.json?.();
+        if (b?.error) msg = b.error;
+      } catch {}
+      if (error?.context?.status === 404) msg = 'the "eddy" function is not deployed';
+      throw new Error(msg);
+    }
     return data.result;
   }
   return null;
 }
 /* the keyword parser: simple commands in English, Georgian and Russian */
 function asRules(text) {
+  const s0 = text.toLowerCase().trim();
+  if (
+    /your name|who are you|what are you|как тебя зовут|кто ты|тво[её] имя|რა გქვია|ვინ ხარ|შენი სახელი/.test(
+      s0
+    )
+  )
+    return { reply: t('ed.name'), actions: [] };
+  if (/how are you|how is it going|как дела|как ты|როგორ ხარ|როგორა ხარ/.test(s0))
+    return { reply: t('ed.fine'), actions: [] };
+  if (/thank|спасибо|благодар|მადლობ|გმადლობ/.test(s0)) return { reply: t('ed.thanks'), actions: [] };
+  if (/help|what can you do|помощь|помоги|что ты умеешь|დახმარება|დამეხმარე|რა შეგიძლია/.test(s0))
+    return { reply: t('ed.hello'), actions: [] };
+  if (
+    s0.length < 30 &&
+    /^(hi|hello|hey|good (morning|afternoon|evening)|привет|здравствуй|здравствуйте|добрый|გამარჯობა|სალამი|დილა მშვიდობისა)/.test(
+      s0
+    )
+  ) {
+    const n = asFirstName();
+    return { reply: t('ed.hi', { n: n ? ', ' + n : '' }), actions: [] };
+  }
   const s = text.toLowerCase(),
     has = re => re.test(s),
     wo = text.match(/\bWO-[\w-]+/i),
@@ -21164,7 +21221,12 @@ async function asAsk(text) {
   text = String(text || '')
     .trim()
     .slice(0, 300);
-  if (!text || AS.thinking || !AS.on) return;
+  if (!text || !AS.on) return;
+  if (AS.thinking) {
+    AS.chat.push({ text: t('ed.wait') });
+    asRender();
+    return;
+  }
   const typing = document.activeElement?.id === 'asIn';
   if (!AS.chat.length) AS.chat.push({ text: t('ed.hello') });
   AS.chat.push({ me: true, text });
@@ -21172,14 +21234,20 @@ async function asAsk(text) {
   asSay(asChatView, 'think', 0);
   asSnd('tick');
   if (typing) asFocusIn();
-  let res = null;
+  let res = null,
+    aiErr = null;
   try {
     res = await asAI(text);
   } catch (e) {
-    console.warn('eddy AI:', e?.message || e);
+    aiErr = String(e?.message || e).slice(0, 140);
+    console.warn('eddy AI:', aiErr);
   }
   if (!res || typeof res !== 'object' || (!res.reply && !res.actions)) res = asRules(text);
   AS.thinking = false;
+  if (aiErr && !AS.aiErrShown) {
+    AS.aiErrShown = true;
+    AS.chat.push({ text: t('ed.offline', { e: aiErr }) });
+  }
   const reply = String(res?.reply || '').slice(0, 700),
     extra = await asRunActions(res?.actions);
   if (reply) AS.chat.push({ text: reply });
