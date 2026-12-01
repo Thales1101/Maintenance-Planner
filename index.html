@@ -19,6 +19,9 @@
 <style>
   /* Layout: sidebar navigation on desktop, bottom tab bar on phones; the site plan is the home screen, work orders are pins on it. */
   :root {
+    --as-bg: #fff4cc;
+    --as-line: #e2b23f;
+    --as-tile: #fffbea;
     --bg: #e8ecef;
     --surface: #f7f9fa;
     --surface-2: #dee4e8;
@@ -58,6 +61,9 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) {
+      --as-bg: #2c2410;
+      --as-line: #7a5f1c;
+      --as-tile: #3a3018;
       --bg: #0f171d;
       --surface: #16212a;
       --surface-2: #1f2c36;
@@ -92,6 +98,9 @@
     }
   }
   :root[data-theme='dark'] {
+    --as-bg: #2c2410;
+    --as-line: #7a5f1c;
+    --as-tile: #3a3018;
     --bg: #0f171d;
     --surface: #16212a;
     --surface-2: #1f2c36;
@@ -5149,9 +5158,13 @@
     position: relative;
     width: min(310px, calc(100vw - 24px));
     margin-left: 22px;
-    background: var(--surface);
+    /* Eddy's own colour, so his messages stand apart from the rest of the app */
+    --bg: var(--as-tile);
+    --surface: var(--as-tile);
+    --line: color-mix(in srgb, var(--as-line) 55%, transparent);
+    background: var(--as-bg);
     color: var(--ink);
-    border: 1px solid var(--line);
+    border: 1.5px solid var(--as-line);
     border-radius: 14px;
     box-shadow: var(--shadow);
     padding: 12px 14px 10px;
@@ -5172,9 +5185,9 @@
     bottom: -8px;
     width: 14px;
     height: 14px;
-    background: var(--surface);
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    background: var(--as-bg);
+    border-right: 1.5px solid var(--as-line);
+    border-bottom: 1.5px solid var(--as-line);
     transform: rotate(45deg);
   }
   .as-k {
@@ -21787,7 +21800,7 @@ async function asAI(text) {
   return null;
 }
 /* commands about Eddy himself: done at once, with or without Claude */
-const AS_VER = '1.19 (1 Dec 2026)';
+const AS_VER = '1.20 (1 Dec 2026)';
 function asQuick(text) {
   const s = text.toLowerCase().trim(),
     w = re => new RegExp('(^|[\\s,.!?])(' + re + ')(?=$|[\\s,.!?])', 'i').test(s);
