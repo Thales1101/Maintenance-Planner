@@ -6265,6 +6265,17 @@ const I18N = {
     'f.done': 'Done',
     'f.all': 'All',
     'nav.chat': 'Chat',
+    'as.vcloud': 'Automatic (natural voice from the server)',
+    'as.vfail': 'Natural voice not available ({e}); the device voice is used.',
+    'ed.sleep': 'Good night! Tap me when you need me.',
+    'ed.wake': 'I am awake! What shall we do?',
+    'ed.jump': 'Wheee! Watch this!',
+    'ed.noAI': 'Claude is not connected in this copy of the app, so I understand only simple commands here.',
+    'ed.ver': 'I am Eddy, version {v}.',
+    'ed.autoOver': 'Here are your overdue work orders: {n}.',
+    'as.start': 'When the app opens',
+    'as.startOver': 'Show overdue orders',
+    'as.startPlan': 'Stay on the site plan',
     'ed.wait': 'One moment, I am still thinking…',
     'ed.offline': 'I could not reach my server ({e}), so right now I only understand simple commands.',
     'ed.name':
@@ -7595,6 +7606,17 @@ const I18N = {
     'f.done': 'დასრულებული',
     'f.all': 'ყველა',
     'nav.chat': 'ჩატი',
+    'as.vcloud': 'ავტომატური (ბუნებრივი ხმა სერვერიდან)',
+    'as.vfail': 'ბუნებრივი ხმა მიუწვდომელია ({e}); გამოიყენება მოწყობილობის ხმა.',
+    'ed.sleep': 'ღამე მშვიდობისა! დამაჭირეთ, როცა დაგჭირდებით.',
+    'ed.wake': 'გამოვიღვიძე! რას ვაკეთებთ?',
+    'ed.jump': 'ვაშაა! უყურეთ!',
+    'ed.noAI': 'აპის ამ ასლში Claude არ არის დაკავშირებული, ამიტომ აქ მხოლოდ მარტივ ბრძანებებს ვიგებ.',
+    'ed.ver': 'მე ვარ ედი, ვერსია {v}.',
+    'ed.autoOver': 'აი, ვადაგადაცილებული დავალებები: {n}.',
+    'as.start': 'აპის გახსნისას',
+    'as.startOver': 'ვადაგადაცილებულების ჩვენება',
+    'as.startPlan': 'ტერიტორიის გეგმაზე დარჩენა',
     'ed.wait': 'ერთი წუთით, ჯერ კიდევ ვფიქრობ…',
     'ed.offline': 'სერვერთან დაკავშირება ვერ მოვახერხე ({e}), ამიტომ ახლა მხოლოდ მარტივ ბრძანებებს ვიგებ.',
     'ed.name':
@@ -8924,6 +8946,17 @@ const I18N = {
     'f.done': 'Выполненные',
     'f.all': 'Все',
     'nav.chat': 'Чат',
+    'as.vcloud': 'Автоматически (естественный голос с сервера)',
+    'as.vfail': 'Естественный голос недоступен ({e}); используется голос устройства.',
+    'ed.sleep': 'Спокойной ночи! Нажмите на меня, когда понадоблюсь.',
+    'ed.wake': 'Я проснулся! Что делаем?',
+    'ed.jump': 'Уиии! Смотрите!',
+    'ed.noAI': 'В этой копии приложения Claude не подключён, поэтому здесь я понимаю только простые команды.',
+    'ed.ver': 'Я Эдди, версия {v}.',
+    'ed.autoOver': 'Вот просроченные наряды: {n}.',
+    'as.start': 'При открытии',
+    'as.startOver': 'Показать просроченные',
+    'as.startPlan': 'Остаться на плане',
     'ed.wait': 'Секунду, я ещё думаю…',
     'ed.offline': 'Не удалось связаться с сервером ({e}), поэтому сейчас я понимаю только простые команды.',
     'ed.name':
@@ -14214,7 +14247,7 @@ function settingsSheet() {
     ${S.canWrite && isAdmin() ? listEditor('zones') + listEditor('crews') : ''}
     ${isDev() ? row('iv.title', esc(t('iv.setP')), `<button type="button" class="btn sm" data-act="view" data-id="invoices">${ico('inv')}${esc(t('iv.open'))}</button>`) : ''}
     ${row('sg.title', esc(t('sg.p')) + (sigPerm() === 'denied' ? '<br><b>' + esc(t('sg.blocked')) + '</b>' : sigPerm() === 'na' ? '<br>' + esc(t('sg.na')) : ''), `<div class="row-actions"><div class="opt-row"><button type="button" data-act="sg-sound" data-id="on" aria-pressed="${SIG.on}">${esc(t('sg.soundOn'))}</button><button type="button" data-act="sg-sound" data-id="off" aria-pressed="${!SIG.on}">${esc(t('sg.soundOff'))}</button></div>${sigPerm() === 'default' ? `<button type="button" class="btn sm primary" data-act="sg-allow">${ico('bell')}${esc(t('sg.allow'))}</button>` : sigPerm() === 'granted' ? `<span class="ro-note">${esc(t('sg.allowed'))}</span>` : ''}<button type="button" class="btn sm" data-act="sg-test">${esc(t('sg.test'))}</button></div>`)}
-    ${row('as.set', esc(t('as.setP')), `<div class="row-actions as-setrow"><div class="opt-row"><button type="button" data-act="as-set" data-id="on" aria-pressed="${AS.on && !AS.door}">${esc(t('as.on'))}</button><button type="button" data-act="as-set" data-id="off" aria-pressed="${!AS.on || AS.door}">${esc(t('as.off'))}</button></div>${AS.on ? `<div class="as-grp"><span class="as-sl">${esc(t('as.rem'))}</span><div class="opt-row">${AS_REM.map(m => `<button type="button" data-act="as-rem" data-id="${m}" aria-pressed="${AS.rem === m}">${esc(t(m ? 'as.rem' + m : 'as.remOff'))}</button>`).join('')}</div></div><div class="as-grp"><span class="as-sl">${esc(t('as.snd'))}</span><div class="opt-row"><button type="button" data-act="as-snd" data-id="on" aria-pressed="${AS.snd}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-snd" data-id="off" aria-pressed="${!AS.snd}">${esc(t('as.sndOff'))}</button></div></div>${'speechSynthesis' in window ? `<div class="as-grp"><span class="as-sl">${esc(t('as.voice'))}</span><div class="opt-row"><button type="button" data-act="as-voice" data-id="on" aria-pressed="${AS.voice}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-voice" data-id="off" aria-pressed="${!AS.voice}">${esc(t('as.sndOff'))}</button></div></div>${AS.voice ? `<div class="as-grp"><span class="as-sl">${esc(t('as.vpick'))}</span><select class="sel as-vsel" id="asVoiceSel" aria-label="${esc(t('as.vpick'))}">${asVoiceOptions()}</select><button type="button" class="btn sm" data-act="as-vtest">${esc(t('as.vtest'))}</button></div>` : ''}` : ''}<button type="button" class="btn sm" data-act="as-test">${esc(t('as.test'))}</button>${AS.pos ? `<button type="button" class="btn sm" data-act="as-reset">${esc(t('as.resetPos'))}</button>` : ''}` : ''}</div>`)}
+    ${row('as.set', esc(t('as.setP')), `<div class="row-actions as-setrow"><div class="opt-row"><button type="button" data-act="as-set" data-id="on" aria-pressed="${AS.on && !AS.door}">${esc(t('as.on'))}</button><button type="button" data-act="as-set" data-id="off" aria-pressed="${!AS.on || AS.door}">${esc(t('as.off'))}</button></div>${AS.on ? `<div class="as-grp"><span class="as-sl">${esc(t('as.rem'))}</span><div class="opt-row">${AS_REM.map(m => `<button type="button" data-act="as-rem" data-id="${m}" aria-pressed="${AS.rem === m}">${esc(t(m ? 'as.rem' + m : 'as.remOff'))}</button>`).join('')}</div></div><div class="as-grp"><span class="as-sl">${esc(t('as.start'))}</span><div class="opt-row"><button type="button" data-act="as-over" data-id="on" aria-pressed="${AS.autoOver}">${esc(t('as.startOver'))}</button><button type="button" data-act="as-over" data-id="off" aria-pressed="${!AS.autoOver}">${esc(t('as.startPlan'))}</button></div></div><div class="as-grp"><span class="as-sl">${esc(t('as.snd'))}</span><div class="opt-row"><button type="button" data-act="as-snd" data-id="on" aria-pressed="${AS.snd}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-snd" data-id="off" aria-pressed="${!AS.snd}">${esc(t('as.sndOff'))}</button></div></div>${'speechSynthesis' in window ? `<div class="as-grp"><span class="as-sl">${esc(t('as.voice'))}</span><div class="opt-row"><button type="button" data-act="as-voice" data-id="on" aria-pressed="${AS.voice}">${esc(t('as.sndOn'))}</button><button type="button" data-act="as-voice" data-id="off" aria-pressed="${!AS.voice}">${esc(t('as.sndOff'))}</button></div></div>${AS.voice ? `<div class="as-grp"><span class="as-sl">${esc(t('as.vpick'))}</span><select class="sel as-vsel" id="asVoiceSel" aria-label="${esc(t('as.vpick'))}">${asVoiceOptions()}</select><button type="button" class="btn sm" data-act="as-vtest">${esc(t('as.vtest'))}</button></div>` : ''}` : ''}<button type="button" class="btn sm" data-act="as-test">${esc(t('as.test'))}</button>${AS.pos ? `<button type="button" class="btn sm" data-act="as-reset">${esc(t('as.resetPos'))}</button>` : ''}` : ''}</div>`)}
     ${row('s.people', esc(t('s.peopleP')), `<button type="button" class="btn sm" data-act="view" data-id="people">${ico('users')}${esc(t('s.peopleOpen'))}</button>`)}
     ${row('s.demo', esc(demo ? t('s.demoOn') : t('s.demoOff')), S.canWrite ? (demo && canDel() ? `<button type="button" class="btn sm danger" data-act="demo-clear">${esc(S.confirmDel ? t('s.demoRmC') : t('s.demoRm'))}</button>` : `<button type="button" class="btn sm" data-act="demo-load">${esc(t('s.demoLoad'))}</button>`) : '')}
     ${row('s.export', esc(t('s.exportP')), `<div class="row-actions"><button type="button" class="btn sm" data-act="export">${ico('dl')}${esc(t('s.exOrders'))}</button><button type="button" class="btn sm" data-act="export" data-id="labour">${esc(t('s.exMh'))}</button><button type="button" class="btn sm" data-act="export" data-id="materials">${esc(t('s.exMat'))}</button></div>`)}
@@ -19910,6 +19943,7 @@ const AS = {
   snd: asLS('mp-asst-snd', '1') !== '0',
   voice: asLS('mp-asst-voice', '1') !== '0',
   vname: asLS('mp-asst-vname', ''),
+  autoOver: asLS('mp-asst-over', '1') !== '0',
   rem: +asLS('mp-asst-rem', '60') || 0,
   open: false,
   msg: null,
@@ -20286,6 +20320,7 @@ function asSave() {
   asSet('mp-asst-snd', AS.snd ? '1' : '0');
   asSet('mp-asst-voice', AS.voice ? '1' : '0');
   asSet('mp-asst-vname', AS.vname || '');
+  asSet('mp-asst-over', AS.autoOver ? '1' : '0');
   asSet('mp-asst-rem', AS.rem);
 }
 function asMood(m, ms) {
@@ -20341,6 +20376,28 @@ function asGreet() {
     met = asLS('mp-asst-met', '0') === '1';
   asSet('mp-asst-day', today());
   asSet('mp-asst-met', '1');
+  /* every time the app opens: if work is overdue, Eddy shows it straight away (unless the user is already busy) */
+  const c0 = asCounts();
+  if (AS.autoOver && c0.over && S.view === 'plan' && !S.drawer && !S.viewer && !$('#sheetRoot')?.innerHTML) {
+    asAct({ type: 'filter', status: 'overdue' });
+    asSay(
+      () => {
+        const c = asCounts(),
+          name = asFirstName(),
+          lines = [t('ed.autoOver', { n: c.over })];
+        if (!met) lines.unshift(t('as.me'), t('as.drag'));
+        if (c.crit) lines.push(t('as.crit', { n: c.crit }));
+        return {
+          title: name ? t('as.hi', { n: name }) : t('as.hiAnon'),
+          lines,
+          acts: c.crit ? [[t('as.showCrit'), 'go-filter', 'critical']] : [],
+        };
+      },
+      'wave',
+      2400
+    );
+    return;
+  }
   if (day === today()) {
     asMood('wave', 2200);
     asSnd('hello');
@@ -20429,6 +20486,7 @@ const asReminder = () => {
 function asKnock(manual) {
   if (!AS.on || AS.busy || !S.ready) return;
   if (!asTasks().list.length && !manual) return;
+  AS.napping = false;
   asWanderStop();
   AS.busy = true;
   AS.open = false;
@@ -20956,6 +21014,65 @@ async function asAI(text) {
   }
   return null;
 }
+/* commands about Eddy himself: done at once, with or without Claude */
+const AS_VER = '1.13 (1 Dec 2026)';
+function asQuick(text) {
+  const s = text.toLowerCase().trim(),
+    w = re => new RegExp('(^|[\\s,.!?])(' + re + ')(?=$|[\\s,.!?])', 'i').test(s);
+  if (w('version|версия|ვერსია')) return { reply: t('ed.ver', { v: AS_VER }) };
+  if (w('wake up|wake|проснись|просыпайся|подъём|გაიღვიძე|ადექი'))
+    return {
+      reply: t('ed.wake'),
+      run: () => {
+        AS.napping = false;
+        asMood('wave', 1600);
+        asSnd('wake');
+      },
+    };
+  if (
+    w('go to sleep|sleep|take a nap|nap|go to bed|иди спать|спать|спи|засыпай|поспи|დაიძინე|დაწექი|დაისვენე')
+  )
+    return {
+      reply: t('ed.sleep'),
+      delay: 1800,
+      run: () => {
+        AS.open = false;
+        asRender();
+        asWanderStop();
+        AS.napping = true;
+        asMood('sleep');
+      },
+    };
+  if (w('jump|parachute|skydive|прыгни|прыжок|парашют|გადახტი|ხტომა|პარაშუტი|პარაშუტით'))
+    return { reply: t('ed.jump'), run: asJumpNow, delay: 1300 };
+  if (w('hide|go away|bye|goodbye|спрячься|спрячь|уйди|пока|до свидания|დაიმალე|დამალე|წადი|ნახვამდის'))
+    return { reply: t('as.bye'), run: asLeave, delay: 1400 };
+  if (/sounds? off|mute|без звука|выключи звук|ხმა გამორთე|ჩუმად/.test(s))
+    return { reply: t('ed.done'), run: () => ((AS.snd = false), asSave()) };
+  if (/sounds? on|включи звук|ხმა ჩართე/.test(s))
+    return { reply: t('ed.done'), run: () => ((AS.snd = true), asSave()) };
+  if (w('remind me|knock|напомни|постучи|შემახსენე|დააკაკუნე'))
+    return { reply: t('ed.ok'), run: () => asKnock(true), delay: 900 };
+  return null;
+}
+/* on request: jump up off the screen and parachute back down */
+function asJumpNow() {
+  const el = $('#asst');
+  if (!el || AS.busy || asReduced()) return;
+  AS.open = false;
+  asRender();
+  asWanderStop();
+  AS.napping = false;
+  asMood('hop');
+  setTimeout(() => {
+    const r = el.querySelector('.as-bot').getBoundingClientRect(),
+      up = `translate(0px,${-(r.top + r.height + 160).toFixed(0)}px)`;
+    el.style.transition = 'transform .7s cubic-bezier(.5,0,.9,.6)';
+    el.style.transform = up;
+    asSnd('pick');
+    setTimeout(() => asChute(null, up), 750);
+  }, 380);
+}
 /* the keyword parser: simple commands in English, Georgian and Russian */
 function asRules(text) {
   const s0 = text.toLowerCase().trim();
@@ -21230,6 +21347,18 @@ async function asAsk(text) {
   const typing = document.activeElement?.id === 'asIn';
   if (!AS.chat.length) AS.chat.push({ text: t('ed.hello') });
   AS.chat.push({ me: true, text });
+  const quick = asQuick(text);
+  if (quick) {
+    AS.chat.push({ text: quick.reply });
+    AS.msg = asChatView;
+    AS.open = true;
+    asRender();
+    asMood('talk', 1200);
+    asSnd('pop');
+    asSpeakText(quick.reply);
+    if (quick.run) setTimeout(quick.run, quick.delay || 0);
+    return;
+  }
   AS.thinking = true;
   asSay(asChatView, 'think', 0);
   asSnd('tick');
@@ -21241,6 +21370,11 @@ async function asAsk(text) {
   } catch (e) {
     aiErr = String(e?.message || e).slice(0, 140);
     console.warn('eddy AI:', aiErr);
+  }
+  if (!res && !aiErr && !window.claude?.use && !S.sb && !AS.noAIShown) {
+    /* no route to Claude in this copy of the app (no server configured): say so once */
+    AS.noAIShown = true;
+    AS.chat.push({ text: t('ed.noAI') });
   }
   if (!res || typeof res !== 'object' || (!res.reply && !res.actions)) res = asRules(text);
   AS.thinking = false;
@@ -21265,7 +21399,7 @@ async function asAsk(text) {
   if (reply) asSpeakText(reply);
 }
 /* Eddy reads short replies aloud with the same voice as his knock */
-function asSpeakText(text) {
+function asSpeakTextDevice(text) {
   if (!AS.on || !AS.snd || !AS.voice || !('speechSynthesis' in window) || text.length > 240) return;
   try {
     const v = asPicked() || asVoice(LANG) || asVoice('en');
@@ -21324,7 +21458,8 @@ function asToolKind(x) {
   return /maint|repair|paint|ტექმომს|შეკეთ|обслуж|ремонт|покрас/i.test(txt) ? 'paint' : null;
 }
 function asTool(x) {
-  if (!x || !AS.on || AS.busy || AS.door || AS.drag || asReduced() || !$('#asst')) return;
+  if (!x || !AS.on || AS.busy || AS.door || AS.drag || AS.mood === 'sleep' || asReduced() || !$('#asst'))
+    return;
   const k = asToolKind(x);
   if (!k) return;
   asWanderStop();
@@ -21584,7 +21719,7 @@ function asVoiceOptions() {
     .filter(v => asVLang(v).startsWith(LANG) || asVLang(v).startsWith('en'))
     .sort((a, b) => asVLang(b).startsWith(LANG) - asVLang(a).startsWith(LANG) || asVScore(b) - asVScore(a));
   return (
-    `<option value="">${esc(t('as.vauto'))}</option>` +
+    `<option value="">${esc(t(S.sb ? 'as.vcloud' : 'as.vauto'))}</option>` +
     vs
       .map(
         v =>
@@ -21609,7 +21744,7 @@ document.addEventListener('change', ev => {
 });
 const asCallName = () => asSpeak('as.sayKnock', 'as.sayKnockAnon');
 /* say a phrase in the app language; the named variant is used when the user's first name can be read aloud */
-function asSpeak(named, anon) {
+function asSpeakDevice(named, anon) {
   if (!AS.on || !AS.snd || !AS.voice || !('speechSynthesis' in window)) return;
   const name = asFirstName();
   let lang = LANG,
@@ -21635,6 +21770,82 @@ function asSpeak(named, anon) {
   } catch {}
 }
 
+/* ---------- Eddy's natural voice ----------
+   With a Supabase server, Eddy speaks with a Microsoft neural voice made by the "eddy-voice" Edge Function:
+   Andrew (English), Dmitry (Russian), Giorgi (Georgian) - the same natural voice on every phone and computer.
+   Phrases are cached for the session. If the function is missing or fails, the device's own voice is used
+   (and a voice picked in Settings always means the device voice). */
+const AS_TTS = new Map();
+const asCloudOk = () => !!S.sb && !AS.vname && !AS.cloudFail;
+const asTextLang = s => (/[Ⴀ-ჿ]/.test(s) ? 'ka' : /[Ѐ-ӿ]/.test(s) ? 'ru' : 'en');
+async function asCloudSay(text, lang) {
+  if (!asCloudOk() || !AS.on || !AS.snd || !AS.voice) return false;
+  try {
+    sigUnlock();
+    const c = SIG.ctx;
+    if (!c) return false;
+    const key = lang + '|' + text;
+    let buf = AS_TTS.get(key);
+    if (!buf) {
+      const { data, error } = await asTimeout(
+        S.sb.functions.invoke('eddy-voice', { body: { text, lang } }),
+        12000
+      );
+      if (error || !data || typeof data.arrayBuffer !== 'function') {
+        let msg = error?.message || data?.error || 'no audio';
+        try {
+          const b = await error?.context?.json?.();
+          if (b?.error) msg = b.error;
+        } catch {}
+        if (error?.context?.status === 404) msg = 'the "eddy-voice" function is not deployed';
+        throw new Error(msg);
+      }
+      const ab = await data.arrayBuffer();
+      buf = await new Promise((ok, no) => c.decodeAudioData(ab, ok, no));
+      if (AS_TTS.size > 40) AS_TTS.clear();
+      AS_TTS.set(key, buf);
+    }
+    if (!AS.on || !AS.snd || !AS.voice) return true;
+    try {
+      AS.ttsNode?.stop();
+      speechSynthesis?.cancel?.();
+    } catch {}
+    const n = c.createBufferSource(),
+      g = c.createGain();
+    n.buffer = buf;
+    g.gain.value = 1;
+    n.connect(g);
+    g.connect(c.destination);
+    AS.ttsNode = n;
+    n.start();
+    AS.cloudErr = null;
+    return true;
+  } catch (e) {
+    AS.cloudErr = String(e?.message || e).slice(0, 140);
+    console.warn('eddy voice:', AS.cloudErr);
+    AS.cloudFail = true; /* for this session: the device voice */
+    return false;
+  }
+}
+function asSpeak(named, anon) {
+  if (!AS.on || !AS.snd || !AS.voice) return;
+  if (asCloudOk()) {
+    const name = asFirstName(),
+      text = (I18N[LANG][name ? named : anon] || I18N.en[anon]).split('{n}').join(name);
+    asCloudSay(text, LANG).then(ok => ok || asSpeakDevice(named, anon));
+    return;
+  }
+  asSpeakDevice(named, anon);
+}
+function asSpeakText(text) {
+  if (!AS.on || !AS.snd || !AS.voice || !text || text.length > 400) return;
+  if (asCloudOk()) {
+    asCloudSay(text, asTextLang(text)).then(ok => ok || asSpeakTextDevice(text));
+    return;
+  }
+  asSpeakTextDevice(text);
+}
+
 /* any activity wakes Eddy; two quiet minutes and he dozes off */
 ['pointerdown', 'keydown'].forEach(ev =>
   document.addEventListener(
@@ -21642,7 +21853,9 @@ function asSpeak(named, anon) {
     ev => {
       AS.last = Date.now();
       if (AW.act && !ev.target.closest?.('#asst')) asWanderStop();
-      if (AS.mood === 'sleep') {
+      /* asked to sleep, he naps until he himself is tapped; a normal doze ends with any activity */
+      if (AS.mood === 'sleep' && (!AS.napping || ev.target.closest?.('#asst'))) {
+        AS.napping = false;
         asMood('wave', 1600);
         setTimeout(() => asSnd('wake'), 30);
       }
@@ -22231,8 +22444,17 @@ document.addEventListener('click', async ev => {
         AS.pend = {};
         asOpenChat();
         break;
+      case 'as-over':
+        AS.autoOver = id === 'on';
+        asSave();
+        settingsSheet();
+        break;
       case 'as-vtest':
+        AS.cloudFail = false;
         asCallName();
+        setTimeout(() => {
+          if (AS.cloudFail && AS.cloudErr) toast(t('as.vfail', { e: AS.cloudErr }), 6000);
+        }, 4000);
         break;
       case 'as-voice':
         AS.voice = id === 'on';
