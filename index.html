@@ -5836,7 +5836,7 @@
   .m-tool .a-body {
     animation: asBob 0.9s ease-in-out infinite;
   }
-  .m-tool .a-pup {
+  .m-tool:not(.t-insp) .a-pup {
     transform: translate(2.2px, -0.6px) !important;
   }
   .m-tool .a-mouth {
@@ -5917,6 +5917,315 @@
   }
   .t-mech .a-armR {
     animation: asTurn 0.9s ease-in-out 0.4s 4;
+  }
+  /* whatever he holds moves with his hand: held tools turn about the shoulder exactly like the arm */
+  .a-hold,
+  .a-brush,
+  .a-sign,
+  .a-glass,
+  .a-broom {
+    transform-origin: 73px 63px !important;
+  }
+  .t-elec .a-hold {
+    animation: asPoke 0.8s ease-in-out 0.4s 4;
+  }
+  .t-lube .a-hold {
+    animation: asPump 0.55s ease-in-out 0.3s 6 alternate;
+  }
+  .t-paint .a-brush {
+    animation: asBrush 0.6s ease-in-out 0.3s 6 alternate;
+  }
+  .t-weld .a-hold {
+    animation: asPoke 0.7s ease-in-out 0.5s 4;
+  }
+  .t-hydr .a-hold {
+    animation: asPump 0.5s ease-in-out 0.3s 5 alternate;
+  }
+  .t-safe .a-sign,
+  .t-safe .a-armR {
+    animation: asWave2 0.5s ease-in-out 0.3s 6 alternate;
+  }
+  .t-insp .a-glass,
+  .t-insp .a-armR {
+    animation: asScan 2.6s ease-in-out 0.2s both;
+  }
+  .t-clean .a-broom,
+  .t-clean .a-armR {
+    animation: asSweep 0.55s ease-in-out 0.2s 6 alternate;
+  }
+  @keyframes asWave2 {
+    from {
+      transform: rotate(-12deg);
+    }
+    to {
+      transform: rotate(8deg);
+    }
+  }
+  /* more kinds of work: safety, inspection, cleaning, welding, hydraulics, automation, contractors */
+  .t-safe .a-wr,
+  .t-insp .a-wr,
+  .t-clean .a-wr,
+  .t-weld .a-wr,
+  .t-hydr .a-wr,
+  .t-auto .a-wr,
+  .t-ext .a-wr {
+    opacity: 0;
+  }
+  .t-safe .a-safe,
+  .t-insp .a-insp,
+  .t-clean .a-clean,
+  .t-weld .a-weld,
+  .t-hydr .a-hydr,
+  .t-auto .a-auto,
+  .t-ext .a-note,
+  .t-ext .a-pen {
+    opacity: 1;
+    animation: asIn 0.25s ease-out;
+  }
+  .t-safe .a-cone {
+    animation: asDropIn 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+  .t-safe .a-beacon {
+    animation: asFlash 0.45s steps(1) infinite;
+  }
+  .t-insp .a-pup {
+    animation: asPeek 2.6s ease-in-out 0.2s both;
+  }
+  .a-ok {
+    opacity: 0;
+    transform-origin: 108px 12px;
+  }
+  .t-insp .a-ok {
+    animation: asTick 0.45s cubic-bezier(0.3, 1.7, 0.5, 1) 2.7s both;
+  }
+  .a-puff {
+    opacity: 0;
+  }
+  .t-clean .a-puff {
+    animation: asPuff 1.1s ease-out 0.5s 3;
+  }
+  .t-clean .a-puff.p2 {
+    animation-delay: 0.85s;
+  }
+  .t-clean .a-puff.p3 {
+    animation-delay: 1.2s;
+  }
+  .t-weld .a-mask {
+    transform-origin: 50px 44px;
+    animation: asVisor 0.35s ease-out both;
+  }
+  .t-weld .a-eyes,
+  .t-weld .a-mouth {
+    opacity: 0;
+  }
+  .a-arc,
+  .a-wsp path {
+    opacity: 0;
+  }
+  .t-weld .a-arc {
+    transform-origin: 103.5px 35px;
+    animation: asArc 0.18s steps(2) 0.5s 16;
+  }
+  .t-weld .a-wsp path {
+    transform-origin: 103.5px 35px;
+    animation: asSparkle 0.35s ease-out 0.5s 8;
+  }
+  .t-weld .a-wsp .s2 {
+    animation-delay: 0.62s;
+  }
+  .t-weld .a-wsp .s3 {
+    animation-delay: 0.74s;
+  }
+  .t-weld .a-armR {
+    animation: asPoke 0.7s ease-in-out 0.5s 4;
+  }
+  .a-needle {
+    transform-origin: 94px 31px;
+    transform: rotate(-120deg);
+  }
+  .t-hydr .a-needle {
+    animation: asNeedle 2.8s ease-in-out 0.3s both;
+  }
+  .t-hydr .a-armR {
+    animation: asPump 0.5s ease-in-out 0.3s 5 alternate;
+  }
+  .a-code {
+    stroke-dasharray: 14;
+    stroke-dashoffset: 14;
+  }
+  .t-auto .a-code {
+    animation: asPaintIn 0.6s steps(6) 0.4s forwards;
+  }
+  .t-auto .a-code.c2 {
+    animation-delay: 1.1s;
+  }
+  .t-auto .a-code.c3 {
+    animation-delay: 1.8s;
+  }
+  .t-auto .a-cur {
+    animation: asFlash 0.5s steps(1) infinite;
+  }
+  .t-auto .a-armR {
+    transform: rotate(78deg);
+    animation: asType 0.18s ease-in-out 0.3s 16 alternate;
+  }
+  .t-auto .a-pup {
+    transform: translate(2.4px, 2.2px) !important;
+  }
+  .t-ext .a-armR {
+    animation: asWriteArm 0.32s ease-in-out infinite alternate;
+  }
+  .t-ext .a-pen {
+    animation:
+      asIn 0.25s ease-out,
+      asWrite 0.32s ease-in-out infinite alternate;
+  }
+  .t-ext .a-scrib {
+    animation: asScribble 3s linear 0.2s both;
+  }
+  .t-ext .a-armL {
+    transform: rotate(-40deg);
+  }
+  .t-ext .a-pup {
+    transform: translate(0.6px, 2.4px) !important;
+  }
+  @keyframes asWig {
+    from {
+      transform: rotate(-10deg);
+    }
+    to {
+      transform: rotate(10deg);
+    }
+  }
+  @keyframes asDropIn {
+    from {
+      transform: translateY(-30px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes asFlash {
+    50% {
+      opacity: 0.15;
+    }
+  }
+  @keyframes asScan {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    22% {
+      transform: rotate(28deg);
+    }
+    48% {
+      transform: rotate(52deg);
+    }
+    74% {
+      transform: rotate(14deg);
+    }
+  }
+  @keyframes asPeek {
+    0%,
+    100% {
+      transform: translate(2px, -0.6px);
+    }
+    22% {
+      transform: translate(2.4px, 1.2px);
+    }
+    48% {
+      transform: translate(1.6px, 2.8px);
+    }
+    74% {
+      transform: translate(2.6px, 0.4px);
+    }
+  }
+  @keyframes asTick {
+    from {
+      opacity: 0;
+      transform: scale(0.2);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes asSweep {
+    from {
+      transform: rotate(-8deg);
+    }
+    to {
+      transform: rotate(16deg);
+    }
+  }
+  @keyframes asSweepArm {
+    from {
+      transform: rotate(4deg);
+    }
+    to {
+      transform: rotate(18deg);
+    }
+  }
+  @keyframes asPuff {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) scale(0.4);
+    }
+    25% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(6px, -8px) scale(1.5);
+    }
+  }
+  @keyframes asVisor {
+    from {
+      transform: translateY(-14px) scaleY(0.4);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes asArc {
+    0% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+    50% {
+      opacity: 0.55;
+      transform: scale(0.8);
+    }
+  }
+  @keyframes asNeedle {
+    0% {
+      transform: rotate(-120deg);
+    }
+    55% {
+      transform: rotate(70deg);
+    }
+    65% {
+      transform: rotate(48deg);
+    }
+    75% {
+      transform: rotate(60deg);
+    }
+    85%,
+    100% {
+      transform: rotate(54deg);
+    }
+  }
+  @keyframes asType {
+    from {
+      transform: rotate(74deg);
+    }
+    to {
+      transform: rotate(82deg);
+    }
   }
   @keyframes asPoke {
     0%,
@@ -20360,6 +20669,43 @@ function asSnd(name) {
           tone(180, at + 0.35, 0.08, { vol: 0.15, to: 120 });
         });
         break;
+      case 'tool-safe':
+        [0.4, 1.0, 1.6, 2.2].forEach(at => {
+          tone(N.A5 || 880, at, 0.16, { type: 'square', vol: 0.05 });
+          tone(N.E5 || 660, at + 0.2, 0.16, { type: 'square', vol: 0.05 });
+        });
+        break;
+      case 'tool-insp':
+        tone(330, 0.5, 0.35, { type: 'triangle', vol: 0.08, to: 300 });
+        tone(300, 1.3, 0.35, { type: 'triangle', vol: 0.08, to: 360 });
+        [2.75, 2.9].forEach((at, k) => tone(k ? 1320 : 990, at, 0.18, { type: 'triangle', vol: 0.14 }));
+        break;
+      case 'tool-clean':
+        [0.3, 0.85, 1.4, 1.95, 2.5, 3.05].forEach(at =>
+          hiss(at, 0.34, { f: 1600, f2: 4200, q: 0.7, vol: 0.18 })
+        );
+        break;
+      case 'tool-weld':
+        for (let k = 0; k < 26; k++)
+          hiss(0.5 + k * 0.1 + Math.random() * 0.05, 0.05, { f: 5200, q: 0.6, vol: 0.16 });
+        tone(120, 0.5, 2.6, { type: 'sawtooth', vol: 0.025 });
+        break;
+      case 'tool-hydr':
+        [0.3, 0.8, 1.3, 1.8, 2.3].forEach((at, i) =>
+          hiss(at, 0.22, { f: 300 + i * 160, f2: 500 + i * 160, q: 3, vol: 0.35, type: 'lowpass' })
+        );
+        tone(1500, 2.9, 0.05, { type: 'square', vol: 0.05 });
+        break;
+      case 'tool-auto':
+        for (let k = 0; k < 18; k++)
+          tone(1800 + Math.random() * 600, 0.35 + k * 0.17, 0.02, { type: 'square', vol: 0.04 });
+        tone(N.C6 || 1047, 3.4, 0.12, { type: 'triangle', vol: 0.1 });
+        break;
+      case 'tool-ext':
+        [0.3, 0.75, 1.2, 1.65, 2.1, 2.55].forEach(at =>
+          hiss(at, 0.25, { f: 3000, f2: 2000, q: 1.2, vol: 0.12 })
+        );
+        break;
       case 'pick':
         tone(420, 0, 0.13, { vol: 0.12, to: 760 });
         break;
@@ -20438,7 +20784,7 @@ const asSvg = () => `<svg viewBox="0 0 100 110" aria-hidden="true" focusable="fa
       <path d="M50 23 V43" stroke="#C3CDD4" stroke-width="3"/>
       <rect x="23" y="41.5" width="54" height="6.5" rx="3.2" fill="#F7F9FA" stroke="#15232D" stroke-width="2"/>
     </g>
-    <g class="a-tool a-tester">
+    <g class="a-tool a-tester"><g class="a-hold">
       <path class="a-probe" d="M88 57 C 92 66, 97 66, 99 72" stroke="#C3352B" stroke-width="1.6" fill="none"/>
       <path class="a-probe" d="M99 70 L103 79" stroke="#C3352B" stroke-width="3.2" stroke-linecap="round"/>
       <rect x="80" y="33" width="17" height="24" rx="3.5" fill="#2B3A44" stroke="#FFC93C" stroke-width="2.2"/>
@@ -20447,20 +20793,55 @@ const asSvg = () => `<svg viewBox="0 0 100 110" aria-hidden="true" focusable="fa
       <text class="a-rd2" x="88.5" y="42" font-size="4.6" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#15232D">230V</text>
       <circle cx="88.5" cy="50" r="3.2" fill="#566874" stroke="#93A4AF" stroke-width="1"/>
       <g class="a-spark" stroke="#FFC93C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M104 80 l4 -3 -1 4 5 -2"/><path d="M103 82 l-2 5"/><path d="M106 83 l4 3"/></g>
-    </g>
-    <g class="a-tool a-grease">
+    </g></g>
+    <g class="a-tool a-grease"><g class="a-hold">
       <path class="a-lever" d="M86 45 L82 58" stroke="#15232D" stroke-width="2.6" stroke-linecap="round"/>
       <rect x="79" y="35" width="22" height="10" rx="4.5" fill="#8D9CA7" stroke="#15232D" stroke-width="1.4"/>
       <path d="M83 35 v10 M88 35 v10" stroke="#566874" stroke-width="1"/>
       <path d="M101 40 L109 46" stroke="#15232D" stroke-width="2.4" stroke-linecap="round"/>
       <ellipse class="a-drip" cx="110" cy="49" rx="1.8" ry="2.4" fill="#E8A33D"/>
       <ellipse class="a-drip d2" cx="110" cy="49" rx="1.5" ry="2" fill="#E8A33D"/>
-    </g>
+    </g></g>
     <g class="a-tool a-paint">
       <path class="a-stroke" d="M100 46 C 104 38, 108 34, 112 26" stroke="#2A78D6" stroke-width="3.2" stroke-linecap="round" fill="none"/>
       <path class="a-stroke s2" d="M104 50 C 108 42, 112 38, 116 30" stroke="#2A78D6" stroke-width="3.2" stroke-linecap="round" fill="none"/>
       <g class="a-brush"><path d="M87 51 L91 33" stroke="#9A6A3A" stroke-width="3.2" stroke-linecap="round"/><rect x="88" y="27" width="6" height="5" rx="1" fill="#C3CDD4" stroke="#15232D" stroke-width="1" transform="rotate(13 91 29)"/><path d="M89 27 Q92 18 95 27 Z" fill="#2A78D6" stroke="#15232D" stroke-width="1" transform="rotate(13 92 24)"/></g>
       <g class="a-bucket"><path d="M84 90 Q91 82 98 90" stroke="#15232D" stroke-width="1.4" fill="none"/><path d="M82 90 L100 90 L98 104 L84 104 Z" fill="#C3CDD4" stroke="#15232D" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="91" cy="90" rx="9" ry="2.4" fill="#2A78D6" stroke="#15232D" stroke-width="1.2"/><path d="M86 91 v5" stroke="#2A78D6" stroke-width="2" stroke-linecap="round"/></g>
+    </g>
+    <g class="a-tool a-safe">
+      <g class="a-cone"><path d="M100 104 L104.5 86 h5 L114 104 Z" fill="#FF7A1A" stroke="#15232D" stroke-width="1.4" stroke-linejoin="round"/><path d="M102.3 95 h9.4" stroke="#F7F9FA" stroke-width="2.6"/><rect x="97" y="103" width="20" height="3" rx="1" fill="#15232D"/><circle class="a-beacon" cx="107" cy="84" r="2.6" fill="#FFC93C" stroke="#15232D" stroke-width="1"/></g>
+      <g class="a-sign"><path d="M87 51 L91 31" stroke="#566874" stroke-width="2.6" stroke-linecap="round"/><circle cx="92" cy="24" r="8.5" fill="#C3352B" stroke="#15232D" stroke-width="1.6"/><circle cx="92" cy="24" r="6.2" fill="none" stroke="#F7F9FA" stroke-width="1.2"/><path d="M92 19.5 v5.5" stroke="#F7F9FA" stroke-width="2.4" stroke-linecap="round"/><circle cx="92" cy="28.4" r="1.4" fill="#F7F9FA"/></g>
+    </g>
+    <g class="a-tool a-insp">
+      <g class="a-glass"><path d="M87 51 L92.5 40" stroke="#9A6A3A" stroke-width="3.6" stroke-linecap="round"/><circle cx="96" cy="32" r="8" fill="rgba(170,215,255,.45)" stroke="#566874" stroke-width="2.6"/><path d="M91.5 29 a5 5 0 0 1 4 -3.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+      <g class="a-ok"><circle cx="108" cy="12" r="6.5" fill="#2B8251" stroke="#15232D" stroke-width="1.3"/><path d="M104.8 12.2 l2.3 2.4 4.3 -4.8" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g>
+    <g class="a-tool a-clean">
+      <g class="a-broom"><path d="M84 38 L99 92" stroke="#9A6A3A" stroke-width="3" stroke-linecap="round"/><path d="M93 90 h12 l4 12 h-20 Z" fill="#E3B65C" stroke="#15232D" stroke-width="1.4" stroke-linejoin="round"/><path d="M93.5 96 l-1 6 M98 96 v6 M102 96 l1 6 M106 96 l2 6" stroke="#9A6A3A" stroke-width="1"/><rect x="92" y="88" width="14" height="4" rx="1.2" fill="#C3352B" stroke="#15232D" stroke-width="1"/></g>
+      <g class="a-dust" fill="#C3CDD4" stroke="#93A4AF" stroke-width=".8"><circle class="a-puff" cx="114" cy="100" r="3"/><circle class="a-puff p2" cx="118" cy="96" r="2.2"/><circle class="a-puff p3" cx="111" cy="95" r="1.8"/></g>
+    </g>
+    <g class="a-tool a-weld">
+      <g class="a-mask"><path d="M31 49 Q31 44 36 44 H64 Q69 44 69 49 V66 Q69 76 50 78 Q31 76 31 66 Z" fill="#2B3A44" stroke="#15232D" stroke-width="1.8"/><rect x="37" y="52" width="26" height="9" rx="2" fill="#3E7D3A" stroke="#15232D" stroke-width="1.2"/><path d="M39 54 h8" stroke="#9FE39A" stroke-width="1" opacity=".7"/></g>
+      <g class="a-hold"><g class="a-torch"><path d="M87 51 L96 41" stroke="#566874" stroke-width="4" stroke-linecap="round"/><path d="M96 41 L101 37" stroke="#C3CDD4" stroke-width="2.4" stroke-linecap="round"/><path d="M83 56 C 78 70, 90 80, 84 96" stroke="#15232D" stroke-width="1.6" fill="none"/></g>
+      <circle class="a-arc" cx="103.5" cy="35" r="5" fill="#E6F7FF" stroke="#6FE3FF" stroke-width="2"/>
+      <g class="a-wsp" stroke="#FFC93C" stroke-width="1.5" stroke-linecap="round"><path class="s1" d="M106 33 l5 -4"/><path class="s2" d="M107 37 l6 2"/><path class="s3" d="M104 39 l2 6"/><path class="s1" d="M101 31 l-2 -5"/><path class="s2" d="M108 35 l6 -1"/></g></g>
+    </g>
+    <g class="a-tool a-hydr"><g class="a-hold">
+      <path d="M85 56 C 80 74, 98 82, 92 100" stroke="#15232D" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M87 51 L91 42" stroke="#566874" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="94" cy="31" r="10" fill="#F7F9FA" stroke="#15232D" stroke-width="2"/>
+      <path d="M88 36 L89.6 35 M87 31 h2 M88.6 26 l1.6 1.1 M94 23.5 v2 M99.4 26 l-1.6 1.1 M101 31 h-2 M100 36 l-1.6 -1" stroke="#566874" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M96 26.6 a6 6 0 0 1 4.2 6" stroke="#C3352B" stroke-width="1.8" fill="none"/>
+      <g class="a-needle"><path d="M94 31 L94 24.5" stroke="#15232D" stroke-width="1.6" stroke-linecap="round"/><circle cx="94" cy="31" r="1.6" fill="#15232D"/></g>
+    </g></g>
+    <g class="a-tool a-auto">
+      <path d="M78 92 h32 l-3 -4 h-26 Z" fill="#8D9CA7" stroke="#15232D" stroke-width="1.4" stroke-linejoin="round"/>
+      <rect x="81" y="68" width="26" height="20" rx="2" fill="#2B3A44" stroke="#15232D" stroke-width="1.5"/>
+      <rect x="83.5" y="70.5" width="21" height="15" rx="1" fill="#15232D"/>
+      <path class="a-code c1" d="M85.5 73.5 h9" stroke="#5BD27A" stroke-width="1.4" stroke-linecap="round"/>
+      <path class="a-code c2" d="M87.5 77 h12" stroke="#6FE3FF" stroke-width="1.4" stroke-linecap="round"/>
+      <path class="a-code c3" d="M87.5 80.5 h7" stroke="#FFC93C" stroke-width="1.4" stroke-linecap="round"/>
+      <rect class="a-cur" x="85.5" y="82.6" width="3" height="1.6" fill="#F7F9FA"/>
     </g>
     <g class="a-tool a-nut"><path d="M95 16.5 l5.6 3.2 v6.5 l-5.6 3.2 -5.6 -3.2 v-6.5 Z" fill="#C3CDD4" stroke="#15232D" stroke-width="1.4"/><circle cx="95" cy="23" r="2.2" fill="#566874"/></g>
     <g class="a-zzz" fill="#566874" font-family="Arial,sans-serif" font-weight="700"><text x="76" y="30" font-size="11">z</text><text x="84" y="20" font-size="8">z</text></g>
@@ -21351,7 +21732,7 @@ async function asAI(text) {
   return null;
 }
 /* commands about Eddy himself: done at once, with or without Claude */
-const AS_VER = '1.16 (1 Dec 2026)';
+const AS_VER = '1.18 (1 Dec 2026)';
 function asQuick(text) {
   const s = text.toLowerCase().trim(),
     w = re => new RegExp('(^|[\\s,.!?])(' + re + ')(?=$|[\\s,.!?])', 'i').test(s);
@@ -21791,17 +22172,53 @@ const asUsePend = id =>
 /* ---------- the right tool for the job ----------
    Opening a work order makes Eddy work on it for a few seconds with the tool of its crew or discipline:
    electrical - a tester with probes and sparks; lubrication - a grease gun; mechanical - the wrench on a nut;
-   civil / construction and general maintenance - a brush and a bucket of paint.
-   The crew decides (same rule as the pin shapes on the plan); without a crew the category and title do. */
+   civil / construction and general maintenance - a brush and a bucket of paint; safety - a warning sign and a cone
+   with a beacon; inspection - a magnifying glass, then a green tick; cleaning - a broom and dust;
+   welding - a welding mask and a torch with an arc; hydraulics / pneumatics - a pressure gauge;
+   automation / instruments - a laptop with code; contractors - a clipboard he writes on.
+   Welding, hydraulics and automation are found from the title; otherwise the discipline (kind) decides,
+   then the crew, then the words of the title. Anything else gets the wrench. */
+const AS_JOBS = [
+  ['weld', /weld|შედუღ|свар/i],
+  ['hydr', /hydraul|pneum|pressure|compress|ჰიდრავ|პნევმ|წნევ|კომპრეს|гидрав|пневм|давлен|компрес/i],
+  [
+    'auto',
+    /automat|instrument|plc|scada|sensor|software|კიპ|ავტომატ|სენსორ|პროგრამ|автомат|кип|датчик|контролл|программ/i,
+  ],
+  ['clean', /clean|wash|sweep|დასუფთ|გაწმენდ|წმენდ|რეცხ|убор|очист|мойк|чистк/i],
+  ['insp', /inspect|check|survey|audit|test|შემოწმ|ინსპექ|დათვალ|ტესტ|осмотр|провер|инспек|диагност|испыт/i],
+  ['safe', /safety|fire|უსაფრთ|ხანძ|безопас|охран|пожар/i],
+  ['elec', /electr|ელექტრ|электр/i],
+  ['lube', /lubric|oil|grease|შეზეთ|ზეთ|смаз|масл/i],
+  ['mech', /mechan|bearing|gear|pump|მექანიკ|საკისარ|механ|подшип|редукт|насос/i],
+  [
+    'paint',
+    /civil|struct|construct|paint|maint|repair|სამშენ|კონსტრ|შეკეთ|ტექმომს|ღებვ|строит|конструк|ремонт|покрас|обслуж/i,
+  ],
+];
+const AS_CAT = {
+  Mechanical: 'mech',
+  Electrical: 'elec',
+  Structural: 'paint',
+  Lubrication: 'lube',
+  Safety: 'safe',
+  Inspection: 'insp',
+  Cleaning: 'clean',
+};
+const AS_CREW = { elec: 'elec', mech: 'mech', civil: 'paint', lube: 'lube', safe: 'safe', ext: 'ext' };
 function asToolKind(x) {
-  const st = crewStyle(x)?.k,
-    txt = [crewOf(x), x.category, x.title].filter(Boolean).join(' '),
-    has = k => CREW_STYLES.find(s => s.k === k)?.re.test(txt);
-  if (st === 'elec' || (!st && has('elec'))) return 'elec';
-  if (st === 'lube' || (!st && has('lube'))) return 'lube';
-  if (st === 'mech' || (!st && has('mech'))) return 'mech';
-  if (st === 'civil' || !st) return 'paint';
-  return /maint|repair|paint|ტექმომს|შეკეთ|обслуж|ремонт|покрас/i.test(txt) ? 'paint' : null;
+  const job = s => AS_JOBS.find(([, re]) => re.test(s || ''))?.[0];
+  /* 1. special trades named in the title or discipline: welding, hydraulics/pneumatics, automation */
+  const sp = job([x.title, trT(x), x.category].join(' '));
+  if (['weld', 'hydr', 'auto'].includes(sp)) return sp;
+  /* 2. the discipline (kind) of the order */
+  if (AS_CAT[x.category]) return AS_CAT[x.category];
+  if (x.category && job(x.category)) return job(x.category);
+  /* 3. the crew */
+  const st = crewStyle(x)?.k;
+  if (AS_CREW[st]) return AS_CREW[st];
+  /* 4. the words of the title and crew; anything else: the wrench */
+  return job([crewOf(x), tv(crewOf(x)), x.title, trT(x)].join(' ')) || 'mech';
 }
 function asTool(x) {
   if (!x || !AS.on || AS.busy || AS.door || AS.drag || AS.mood === 'sleep' || asReduced() || !$('#asst'))
@@ -21816,10 +22233,13 @@ function asTool(x) {
   AS.tool = k;
   asMood('tool');
   asSnd('tool-' + k);
-  AS.toolT = setTimeout(() => {
-    AS.tool = null;
-    if (AS.mood === 'tool') asMood('idle');
-  }, 3600);
+  AS.toolT = setTimeout(
+    () => {
+      AS.tool = null;
+      if (AS.mood === 'tool') asMood('idle');
+    },
+    AS.tool === 'insp' || AS.tool === 'auto' ? 3800 : 3600
+  );
 }
 
 /* ---------- leaving and coming back through a little door ----------
