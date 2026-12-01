@@ -21800,7 +21800,7 @@ async function asAI(text) {
   return null;
 }
 /* commands about Eddy himself: done at once, with or without Claude */
-const AS_VER = '1.20 (1 Dec 2026)';
+const AS_VER = '1.21 (1 Dec 2026)';
 function asQuick(text) {
   const s = text.toLowerCase().trim(),
     w = re => new RegExp('(^|[\\s,.!?])(' + re + ')(?=$|[\\s,.!?])', 'i').test(s);
@@ -22257,7 +22257,7 @@ const AS_JOBS = [
   ['insp', /inspect|check|survey|audit|test|შემოწმ|ინსპექ|დათვალ|ტესტ|осмотр|провер|инспек|диагност|испыт/i],
   ['safe', /safety|fire|უსაფრთ|ხანძ|безопас|охран|пожар/i],
   ['elec', /electr|ელექტრ|электр/i],
-  ['lube', /lubric|oil|grease|შეზეთ|ზეთ|смаз|масл/i],
+  ['lube', /lubric|lube|oil|greas|შეზეთ|ზეთ|ცხიმ|смаз|масл|солидол/i],
   ['mech', /mechan|bearing|gear|pump|მექანიკ|საკისარ|механ|подшип|редукт|насос/i],
   [
     'paint',
@@ -22279,13 +22279,17 @@ function asToolKind(x) {
   /* 1. special trades named in the title or discipline: welding, hydraulics/pneumatics, automation */
   const sp = job([x.title, trT(x), x.category].join(' '));
   if (['weld', 'hydr', 'auto'].includes(sp)) return sp;
-  /* 2. the discipline (kind) of the order */
-  if (AS_CAT[x.category]) return AS_CAT[x.category];
-  if (x.category && job(x.category)) return job(x.category);
-  /* 3. the crew */
+  /* 2. the discipline (kind) of the order, unless it is the form's default "Mechanical" */
+  const cat = AS_CAT[x.category] || (x.category ? job(x.category) : null);
+  if (cat && cat !== 'mech') return cat;
+  /* 3. what the title says (e.g. "bearing lubrication"), then the crew */
+  const tj = job([x.title, trT(x)].join(' '));
+  if (tj && tj !== 'paint') return tj;
   const st = crewStyle(x)?.k;
   if (AS_CREW[st]) return AS_CREW[st];
-  /* 4. the words of the title and crew; anything else: the wrench */
+  if (tj) return tj;
+  if (cat) return cat;
+  /* 4. the crew's words; anything else: the wrench */
   return job([crewOf(x), tv(crewOf(x)), x.title, trT(x)].join(' ')) || 'mech';
 }
 function asTool(x) {
