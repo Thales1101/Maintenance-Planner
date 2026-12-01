@@ -451,6 +451,29 @@
     place-items: center;
   }
 
+  .f-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 10px;
+    padding: 7px 8px 7px 12px;
+    border: 1px solid var(--warn);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .f-notice svg {
+    width: 16px;
+    height: 16px;
+    color: var(--warn);
+    flex: none;
+  }
+  .f-notice span {
+    flex: 1;
+    min-width: 160px;
+  }
   .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -6640,6 +6663,11 @@ const I18N = {
     'f.done': 'Done',
     'f.all': 'All',
     'nav.chat': 'Chat',
+    'fn.text': 'Filter on: {f} — showing {n} of {m} active work orders.',
+    'fn.all': 'Show all',
+    'fn.mine': 'my orders',
+    'fn.noResp': 'no responsible',
+    'fn.kind': 'type',
     'rep.kicker': 'Order report · {d}',
     'rep.morning': 'Good morning!',
     'rep.morningN': 'Good morning, {n}!',
@@ -8012,6 +8040,11 @@ const I18N = {
     'f.done': 'დასრულებული',
     'f.all': 'ყველა',
     'nav.chat': 'ჩატი',
+    'fn.text': 'ფილტრი: {f} — ნაჩვენებია {n} / {m} აქტიური დავალება.',
+    'fn.all': 'ყველას ჩვენება',
+    'fn.mine': 'ჩემი',
+    'fn.noResp': 'პასუხისმგებლის გარეშე',
+    'fn.kind': 'ტიპი',
     'rep.kicker': 'დავალებების ანგარიში · {d}',
     'rep.morning': 'დილა მშვიდობისა!',
     'rep.morningN': 'დილა მშვიდობისა, {n}!',
@@ -9383,6 +9416,11 @@ const I18N = {
     'f.done': 'Выполненные',
     'f.all': 'Все',
     'nav.chat': 'Чат',
+    'fn.text': 'Фильтр: {f} — показано {n} из {m} активных нарядов.',
+    'fn.all': 'Показать все',
+    'fn.mine': 'мои',
+    'fn.noResp': 'без ответственного',
+    'fn.kind': 'тип',
     'rep.kicker': 'Отчёт по нарядам · {d}',
     'rep.morning': 'Доброе утро!',
     'rep.morningN': 'Доброе утро, {n}!',
@@ -12405,6 +12443,24 @@ const newBtn = () =>
 const statusCount = k =>
   ['active', 'progress', 'overdue', 'done', 'rejected', 'unsigned'].includes(k) ? filtered(k).length : null; // counts follow the other filters (type, priority, zone, person, search)
 const isPhone = () => !matchMedia('(min-width:900px)').matches;
+/* "Only overdue are shown — 2 of 13 · Show all": so orders never seem to vanish behind a filter */
+function fNotice(list) {
+  const f = S.f,
+    parts = [];
+  if (['progress', 'overdue', 'unsigned'].includes(f.status)) parts.push(t('f.' + f.status));
+  if (f.prio !== 'all') parts.push(prL(f.prio));
+  if (f.zone !== 'all') parts.push(tv(f.zone) || f.zone);
+  if (f.resp === 'me') parts.push(t('fn.mine'));
+  else if (f.resp === 'none') parts.push(t('fn.noResp'));
+  else if (f.resp !== 'all') parts.push(pName(f.resp) || '');
+  if (f.kind !== 'all') parts.push(t('fn.kind'));
+  if (f.q.trim()) parts.push('"' + f.q.trim() + '"');
+  if (!parts.length) return '';
+  const active = S.tk.filter(x => !tkClosed(x)).length,
+    shown = list.filter(x => !tkClosed(x)).length;
+  if (shown >= active) return '';
+  return `<div class="f-notice" role="status">${ico('list')}<span>${esc(t('fn.text', { f: parts.filter(Boolean).join(' · '), n: shown, m: active }))}</span><button type="button" class="btn sm" data-act="f-all">${esc(t('fn.all'))}</button></div>`;
+}
 function filterBar(withSearch) {
   const f = S.f;
   const n = ['prio', 'zone', 'resp', 'kind'].filter(k => f[k] !== 'all').length + (f.q.trim() ? 1 : 0);
@@ -12855,6 +12911,7 @@ function vPlan() {
       ? `<div class="plan-card" style="margin-bottom:16px">${emptyAll()}</div>`
       : '') +
     filterBar(false) +
+    fNotice(list) +
     (planPortrait()
       ? `<div class="notice up-note">${ico('plan')}<div style="min-width:0"><b>${esc(t('rot.legacy'))}</b>${S.canWrite && (S.assets || !S.db) ? `<div class="up-list"><button class="btn sm" data-act="rot-layout" data-id="ccw">${esc(t('rot.left'))}</button><button class="btn sm" data-act="rot-layout" data-id="cw">${esc(t('rot.right'))}</button></div>` : ''}</div></div>`
       : '') +
@@ -12887,6 +12944,7 @@ function vTickets() {
         `<button class="btn" data-act="export">${ico('dl')}${esc(t('btn.export'))}</button>`
     ) +
     filterBar(true) +
+    fNotice(list) +
     (bulkOn('tk')
       ? bulkBar(
           'tk',
@@ -21016,15 +21074,6 @@ function asGreet() {
   asSet('mp-asst-day', today());
   asSet('mp-asst-met', '1');
   if (day !== today() && S.tk.length) {
-    if (
-      AS.autoOver &&
-      asCounts().over &&
-      S.view === 'plan' &&
-      !S.drawer &&
-      !S.viewer &&
-      !$('#sheetRoot')?.innerHTML
-    )
-      asAct({ type: 'filter', status: 'overdue' });
     if (!met) {
       asSay(() => ({ title: t('as.hiAnon'), lines: [t('as.me'), t('as.drag')], noFoot: true }), 'wave', 2400);
       setTimeout(asReport, 4500);
@@ -21034,7 +21083,6 @@ function asGreet() {
   /* every time the app opens: if work is overdue, Eddy shows it straight away (unless the user is already busy) */
   const c0 = asCounts();
   if (AS.autoOver && c0.over && S.view === 'plan' && !S.drawer && !S.viewer && !$('#sheetRoot')?.innerHTML) {
-    asAct({ type: 'filter', status: 'overdue' });
     asSay(
       () => {
         const c = asCounts(),
@@ -21042,10 +21090,17 @@ function asGreet() {
           lines = [t('ed.autoOver', { n: c.over })];
         if (!met) lines.unshift(t('as.me'), t('as.drag'));
         if (c.crit) lines.push(t('as.crit', { n: c.crit }));
+        const over = S.tk.filter(x => !tkClosed(x) && isOverdue(x)),
+          list = over.slice(0, 5).map(x => [x.id, x.no, trT(x), true]);
         return {
           title: name ? t('as.hi', { n: name }) : t('as.hiAnon'),
           lines,
-          acts: c.crit ? [[t('as.showCrit'), 'go-filter', 'critical']] : [],
+          list,
+          more: Math.max(0, over.length - list.length),
+          acts: [
+            [t('as.showOver'), 'go-filter', 'overdue'],
+            ...(c.crit ? [[t('as.showCrit'), 'go-filter', 'critical']] : []),
+          ],
         };
       },
       'wave',
@@ -21732,7 +21787,7 @@ async function asAI(text) {
   return null;
 }
 /* commands about Eddy himself: done at once, with or without Claude */
-const AS_VER = '1.18 (1 Dec 2026)';
+const AS_VER = '1.19 (1 Dec 2026)';
 function asQuick(text) {
   const s = text.toLowerCase().trim(),
     w = re => new RegExp('(^|[\\s,.!?])(' + re + ')(?=$|[\\s,.!?])', 'i').test(s);
@@ -23035,6 +23090,10 @@ document.addEventListener('click', async ev => {
         break;
       case 'settings':
         settingsSheet();
+        break;
+      case 'f-all':
+        S.f = { status: 'active', prio: 'all', zone: 'all', kind: 'all', resp: 'all', q: '' };
+        renderAll();
         break;
       case 'f-status':
         S.f.status = id;
