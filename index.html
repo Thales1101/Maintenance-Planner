@@ -4878,6 +4878,24 @@
     font-size: 12px;
     color: var(--muted);
   }
+  .upd-bar {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    top: 12px;
+    margin: 0 auto;
+    width: fit-content;
+    z-index: 95;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 8px 14px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--surface);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    font-size: 14px;
+  }
   /* ---------- assistant (Eddy) ---------- */
   .asst {
     position: fixed;
@@ -6265,6 +6283,8 @@ const I18N = {
     'f.done': 'Done',
     'f.all': 'All',
     'nav.chat': 'Chat',
+    'upd.new': 'A new version of the app is available ({v}).',
+    'upd.reload': 'Reload',
     'as.vcloud': 'Automatic (natural voice from the server)',
     'as.vfail': 'Natural voice not available ({e}); the device voice is used.',
     'ed.sleep': 'Good night! Tap me when you need me.',
@@ -6313,6 +6333,8 @@ const I18N = {
     'as.lieOn': 'I was thinking about this one',
     'as.bye': 'See you next time!',
     'as.byeN': 'See you next time, {n}!',
+    'as.back': 'Hello, I am back!',
+    'as.backN': 'Hello {n}, I am back!',
     'as.byeToast': 'See you next time! You can bring Eddy back in Settings.',
     'as.knockN': 'Knock knock, {n}! Here is what needs doing.',
     'as.sayKnock': '{n}! Knock knock! You have tasks waiting.',
@@ -7606,6 +7628,8 @@ const I18N = {
     'f.done': 'დასრულებული',
     'f.all': 'ყველა',
     'nav.chat': 'ჩატი',
+    'upd.new': 'ხელმისაწვდომია აპის ახალი ვერსია ({v}).',
+    'upd.reload': 'განახლება',
     'as.vcloud': 'ავტომატური (ბუნებრივი ხმა სერვერიდან)',
     'as.vfail': 'ბუნებრივი ხმა მიუწვდომელია ({e}); გამოიყენება მოწყობილობის ხმა.',
     'ed.sleep': 'ღამე მშვიდობისა! დამაჭირეთ, როცა დაგჭირდებით.',
@@ -7654,6 +7678,8 @@ const I18N = {
     'as.lieOn': 'ამ დავალებაზე ვფიქრობდი',
     'as.bye': 'შემდეგ შეხვედრამდე!',
     'as.byeN': 'შემდეგ შეხვედრამდე, {n}!',
+    'as.back': 'გამარჯობა, დავბრუნდი!',
+    'as.backN': 'გამარჯობა {n}, დავბრუნდი!',
     'as.byeToast': 'შემდეგ შეხვედრამდე! ედის დაბრუნება პარამეტრებში შეგიძლიათ.',
     'as.knockN': 'კაკ-კაკ, {n}! აი, რა არის გასაკეთებელი.',
     'as.sayKnock': '{n}! კაკ-კაკ! დავალებები გელოდებათ.',
@@ -8946,6 +8972,8 @@ const I18N = {
     'f.done': 'Выполненные',
     'f.all': 'Все',
     'nav.chat': 'Чат',
+    'upd.new': 'Доступна новая версия приложения ({v}).',
+    'upd.reload': 'Обновить',
     'as.vcloud': 'Автоматически (естественный голос с сервера)',
     'as.vfail': 'Естественный голос недоступен ({e}); используется голос устройства.',
     'ed.sleep': 'Спокойной ночи! Нажмите на меня, когда понадоблюсь.',
@@ -8994,6 +9022,8 @@ const I18N = {
     'as.lieOn': 'Я думал об этом наряде',
     'as.bye': 'До встречи!',
     'as.byeN': 'До встречи, {n}!',
+    'as.back': 'Привет, я вернулся!',
+    'as.backN': 'Привет, {n}, я вернулся!',
     'as.byeToast': 'До встречи! Вернуть Эдди можно в настройках.',
     'as.knockN': 'Тук-тук, {n}! Вот что нужно сделать.',
     'as.sayKnock': '{n}! Тук-тук! Вас ждут задачи.',
@@ -19862,6 +19892,17 @@ async function lsRename(kind, idx, text) {
   toast(t('ls.renamed'));
 }
 function renderAll() {
+  try {
+    renderMain();
+  } finally {
+    try {
+      asRender();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+}
+function renderMain() {
   if (S.sb) sbScan();
   const a = document.activeElement,
     id = a && a.id && $('#main').contains(a) ? a.id : null,
@@ -19914,7 +19955,6 @@ function renderAll() {
   renderDrawer();
   renderViewer();
   if (TR.on && S.ready && !TR.busy) queueTr();
-  asRender();
 }
 
 /* ---------- assistant: Eddy, the little helper in the corner ----------
@@ -20545,6 +20585,43 @@ function asCheck() {
 }
 const asBubble = m =>
   `<div class="as-bubble${m.noFoot ? ' nofoot' : ''}${m.chat ? ' as-talk' : ''}" role="status" aria-live="polite"><button type="button" class="as-x" data-act="as-close" aria-label="${esc(t('as.close'))}" title="${esc(t('as.close'))}">×</button>${m.kicker ? `<div class="as-k">${esc(m.kicker)}</div>` : ''}${m.title ? `<b class="as-t">${esc(m.title)}</b>` : ''}${(m.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}${m.chat ? asChatHtml() : ''}${m.list?.length ? `<div class="as-list">${m.list.map(([id, no, ti, over]) => `<button type="button" class="as-tk${over ? ' over' : ''}" data-act="open-tk" data-id="${esc(id)}"><code>${esc(no)}</code><span>${esc(ti)}</span></button>`).join('')}${m.more ? `<small>${esc(t('as.more', { n: m.more }))}</small>` : ''}</div>` : ''}${m.acts?.length ? `<div class="as-acts">${m.acts.map(([l, a, id], i) => `<button type="button" class="btn sm${i ? '' : ' primary'}" data-act="${a}" data-id="${esc(id)}">${esc(l)}</button>`).join('')}</div>` : ''}${m.noFoot ? '' : `<form class="as-ask" autocomplete="off"><input id="asIn" maxlength="300" enterkeyhint="send" placeholder="${esc(t('ed.ph'))}" aria-label="${esc(t('ed.ph'))}"><button type="submit" class="iconbtn sm as-send" aria-label="${esc(t('ed.send'))}" title="${esc(t('ed.send'))}">${ico('send')}</button></form>`}<div class="as-foot">${m.chat ? `<button type="button" class="as-link" data-act="as-clear">${esc(t('ed.clear'))}</button>` : `<button type="button" class="as-link" data-act="as-next">${esc(t('as.next'))} →</button>`}<button type="button" class="as-link muted" data-act="as-hide">${esc(t('as.hide'))}</button></div></div>`;
+/* safety net: if Eddy should be on screen but is not (e.g. a render was interrupted), put him back */
+setInterval(() => {
+  if (AS.on && S.ready && !AS.door && !$('#asst') && !document.querySelector('.login')) {
+    try {
+      asRender();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+}, 3000);
+/* new version check (hosted site only): every 10 minutes and when the tab comes back, the page is fetched
+   without cache; when its version differs, a bar offers to reload so every user gets the latest features */
+const UPD = { shown: false, last: 0 };
+async function updCheck() {
+  if (UPD.shown || window.claude?.use || !/^https?:$/.test(location.protocol)) return;
+  if (Date.now() - UPD.last < 60e3) return;
+  UPD.last = Date.now();
+  try {
+    const r = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const m = (await r.text()).match(/const AS_VER = '(\d[^']*)'/);
+    if (m && m[1] !== AS_VER) updShow(m[1]);
+  } catch {}
+}
+function updShow(v) {
+  UPD.shown = true;
+  const el = document.createElement('div');
+  el.className = 'upd-bar';
+  el.setAttribute('role', 'status');
+  el.innerHTML = `<span>${esc(t('upd.new', { v: String(v).split(' ')[0] }))}</span><button type="button" class="btn sm primary" data-act="upd-reload">${esc(t('upd.reload'))}</button>`;
+  document.body.appendChild(el);
+}
+setTimeout(updCheck, 15000);
+setInterval(updCheck, 10 * 60e3);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') updCheck();
+});
 function asRender() {
   let root = $('#asstRoot');
   if (!root) {
@@ -20982,8 +21059,33 @@ const asHistory = () =>
 /* Claude gets at most 20 seconds; a hanging request must never leave Eddy silent */
 const asTimeout = (p, ms) =>
   Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('no answer in time')), ms))]);
+/* Eddy answers in the language of the message (Cyrillic → Russian, Georgian script → Georgian, Latin → English),
+   whatever language the app itself is shown in */
+const AS_LNAME = { en: 'English', ka: 'Georgian', ru: 'Russian' };
+function asInLang(lang, fn) {
+  const keep = LANG;
+  LANG = I18N[lang] ? lang : keep;
+  try {
+    return fn();
+  } finally {
+    LANG = keep;
+  }
+}
+async function asInLangAsync(lang, fn) {
+  const keep = LANG;
+  LANG = I18N[lang] ? lang : keep;
+  try {
+    const p = fn();
+    LANG = keep;
+    return await p;
+  } finally {
+    LANG = keep;
+  }
+}
 async function asAI(text) {
-  const ctx = JSON.stringify(asContext()),
+  const rl = AS_LNAME[asTextLang(text)],
+    langNote = `\nREPLY LANGUAGE: the user wrote in ${rl}. Write "reply" in ${rl} only, even if DATA or EARLIER use other languages.`;
+  const ctx = JSON.stringify(asContext()) + langNote,
     history = asHistory();
   if (window.claude?.use) {
     AS.sampler ??= await window.claude.use('sample').catch(() => null);
@@ -21015,7 +21117,7 @@ async function asAI(text) {
   return null;
 }
 /* commands about Eddy himself: done at once, with or without Claude */
-const AS_VER = '1.13 (1 Dec 2026)';
+const AS_VER = '1.15 (1 Dec 2026)';
 function asQuick(text) {
   const s = text.toLowerCase().trim(),
     w = re => new RegExp('(^|[\\s,.!?])(' + re + ')(?=$|[\\s,.!?])', 'i').test(s);
@@ -21345,9 +21447,10 @@ async function asAsk(text) {
     return;
   }
   const typing = document.activeElement?.id === 'asIn';
-  if (!AS.chat.length) AS.chat.push({ text: t('ed.hello') });
+  if (!AS.chat.length) AS.chat.push({ text: asInLang(asTextLang(text), () => t('ed.hello')) });
   AS.chat.push({ me: true, text });
-  const quick = asQuick(text);
+  const ul = asTextLang(text),
+    quick = asInLang(ul, () => asQuick(text));
   if (quick) {
     AS.chat.push({ text: quick.reply });
     AS.msg = asChatView;
@@ -21376,18 +21479,19 @@ async function asAsk(text) {
     AS.noAIShown = true;
     AS.chat.push({ text: t('ed.noAI') });
   }
-  if (!res || typeof res !== 'object' || (!res.reply && !res.actions)) res = asRules(text);
+  if (!res || typeof res !== 'object' || (!res.reply && !res.actions))
+    res = asInLang(ul, () => asRules(text));
   AS.thinking = false;
   if (aiErr && !AS.aiErrShown) {
     AS.aiErrShown = true;
-    AS.chat.push({ text: t('ed.offline', { e: aiErr }) });
+    AS.chat.push({ text: asInLang(ul, () => t('ed.offline', { e: aiErr })) });
   }
   const reply = String(res?.reply || '').slice(0, 700),
-    extra = await asRunActions(res?.actions);
+    extra = await asInLangAsync(ul, () => asRunActions(res?.actions));
   if (reply) AS.chat.push({ text: reply });
   extra.forEach(m => AS.chat.push(m));
   if (!reply && !extra.length)
-    AS.chat.push({ text: t((res?.actions || []).length ? 'ed.here' : 'ed.unknown') });
+    AS.chat.push({ text: asInLang(ul, () => t((res?.actions || []).length ? 'ed.here' : 'ed.unknown')) });
   AS.chat = AS.chat.slice(-40);
   if (!AS.on) return;
   AS.msg = asChatView;
@@ -21402,11 +21506,13 @@ async function asAsk(text) {
 function asSpeakTextDevice(text) {
   if (!AS.on || !AS.snd || !AS.voice || !('speechSynthesis' in window) || text.length > 240) return;
   try {
-    const v = asPicked() || asVoice(LANG) || asVoice('en');
+    const L = asTextLang(text),
+      pk = asPicked(),
+      v = (pk && (pk.lang || '').slice(0, 2) === L ? pk : null) || asVoice(L) || pk || asVoice('en');
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     if (v) u.voice = v;
-    u.lang = v?.lang || { en: 'en-US', ka: 'ka-GE', ru: 'ru-RU' }[LANG];
+    u.lang = v?.lang || { en: 'en-US', ka: 'ka-GE', ru: 'ru-RU' }[L];
     u.rate = 0.95;
     u.pitch = asIsMale(v) || asPicked() ? 1 : 0.82;
     speechSynthesis.speak(u);
@@ -21637,8 +21743,24 @@ async function asArrive() {
     AS.door = false;
     AW.face = false;
     asRender();
-    asMood('wave', 2000);
     asSnd('hello');
+    asSay(
+      () => {
+        const c = asCounts(),
+          name = asFirstName(),
+          lines = [];
+        if (c.over) lines.push(t('as.over', { n: c.over }));
+        if (c.crit) lines.push(t('as.crit', { n: c.crit }));
+        if (!c.over && !c.crit) lines.push(t('as.allGood'));
+        const acts = [];
+        if (c.over) acts.push([t('as.showOver'), 'go-filter', 'overdue']);
+        if (c.crit) acts.push([t('as.showCrit'), 'go-filter', 'critical']);
+        return { title: name ? t('as.backN', { n: name }) : t('as.back'), lines, acts };
+      },
+      'wave',
+      2400
+    );
+    asSpeak('as.backN', 'as.back');
     if ($('#sheetRoot [data-act=as-set]')) settingsSheet();
   };
   if (asReduced()) return done();
@@ -22477,6 +22599,9 @@ document.addEventListener('click', async ev => {
       case 'as-test':
         closeSheet();
         setTimeout(() => asKnock(true), 300);
+        break;
+      case 'upd-reload':
+        location.reload();
         break;
       case 'as-reset':
         AS.pos = null;
