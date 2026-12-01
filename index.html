@@ -5319,6 +5319,54 @@
       transform: translate(-1px, 0);
     }
   }
+  .as-bubble.wide {
+    width: min(380px, calc(100vw - 32px));
+    max-height: min(70vh, 620px);
+    overflow-y: auto;
+  }
+  .as-rep {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 6px;
+    margin: 6px 0 4px;
+  }
+  .as-rr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 7px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12.5px;
+    line-height: 1.25;
+    text-align: left;
+  }
+  button.as-rr {
+    cursor: pointer;
+  }
+  button.as-rr:hover {
+    border-color: var(--steel);
+  }
+  .as-rr b {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .as-rr.crit b {
+    color: var(--crit);
+  }
+  .as-rr.warn b {
+    color: var(--warn);
+  }
+  .as-rr.ok b {
+    color: var(--ok);
+  }
+  .as-lh {
+    margin-top: 6px;
+  }
   .as-list {
     display: flex;
     flex-direction: column;
@@ -6283,6 +6331,33 @@ const I18N = {
     'f.done': 'Done',
     'f.all': 'All',
     'nav.chat': 'Chat',
+    'rep.kicker': 'Order report · {d}',
+    'rep.morning': 'Good morning!',
+    'rep.morningN': 'Good morning, {n}!',
+    'rep.day': 'Good afternoon!',
+    'rep.dayN': 'Good afternoon, {n}!',
+    'rep.evening': 'Good evening!',
+    'rep.eveningN': 'Good evening, {n}!',
+    'rep.sumBad': '{a} active orders: {o} overdue, {c} critical.',
+    'rep.sumOk': '{a} active orders, nothing overdue or critical.',
+    'rep.active': 'Active',
+    'rep.open': 'Open',
+    'rep.progress': 'In progress',
+    'rep.hold': 'On hold',
+    'rep.over': 'Overdue',
+    'rep.crit': 'Critical',
+    'rep.high': 'High priority',
+    'rep.today': 'Due today',
+    'rep.week': 'Due in 7 days',
+    'rep.noDue': 'No due date',
+    'rep.mine': 'Mine',
+    'rep.sig': 'Awaiting signature',
+    'rep.done7': 'Done (7 days)',
+    'rep.rej7': 'Rejected (7 days)',
+    'rep.new7': 'New (7 days)',
+    'rep.pm': 'Plans due soon',
+    'rep.urgent': 'Most urgent',
+    'rep.dash': 'Dashboard',
     'upd.new': 'A new version of the app is available ({v}).',
     'upd.reload': 'Reload',
     'as.vcloud': 'Automatic (natural voice from the server)',
@@ -7628,6 +7703,33 @@ const I18N = {
     'f.done': 'დასრულებული',
     'f.all': 'ყველა',
     'nav.chat': 'ჩატი',
+    'rep.kicker': 'დავალებების ანგარიში · {d}',
+    'rep.morning': 'დილა მშვიდობისა!',
+    'rep.morningN': 'დილა მშვიდობისა, {n}!',
+    'rep.day': 'გამარჯობა!',
+    'rep.dayN': 'გამარჯობა, {n}!',
+    'rep.evening': 'საღამო მშვიდობისა!',
+    'rep.eveningN': 'საღამო მშვიდობისა, {n}!',
+    'rep.sumBad': '{a} აქტიური დავალება: {o} ვადაგადაცილებული, {c} კრიტიკული.',
+    'rep.sumOk': '{a} აქტიური დავალება, ვადაგადაცილებული და კრიტიკული არ არის.',
+    'rep.active': 'აქტიური',
+    'rep.open': 'ღია',
+    'rep.progress': 'მიმდინარე',
+    'rep.hold': 'შეჩერებული',
+    'rep.over': 'ვადაგადაცილებული',
+    'rep.crit': 'კრიტიკული',
+    'rep.high': 'მაღალი პრიორიტეტი',
+    'rep.today': 'ვადა დღეს',
+    'rep.week': 'ვადა 7 დღეში',
+    'rep.noDue': 'ვადის გარეშე',
+    'rep.mine': 'ჩემი',
+    'rep.sig': 'ელოდება ხელმოწერას',
+    'rep.done7': 'დასრულდა (7 დღე)',
+    'rep.rej7': 'უარყოფილი (7 დღე)',
+    'rep.new7': 'ახალი (7 დღე)',
+    'rep.pm': 'გეგმები მალე',
+    'rep.urgent': 'ყველაზე სასწრაფო',
+    'rep.dash': 'მიმოხილვა',
     'upd.new': 'ხელმისაწვდომია აპის ახალი ვერსია ({v}).',
     'upd.reload': 'განახლება',
     'as.vcloud': 'ავტომატური (ბუნებრივი ხმა სერვერიდან)',
@@ -8972,6 +9074,33 @@ const I18N = {
     'f.done': 'Выполненные',
     'f.all': 'Все',
     'nav.chat': 'Чат',
+    'rep.kicker': 'Отчёт по нарядам · {d}',
+    'rep.morning': 'Доброе утро!',
+    'rep.morningN': 'Доброе утро, {n}!',
+    'rep.day': 'Добрый день!',
+    'rep.dayN': 'Добрый день, {n}!',
+    'rep.evening': 'Добрый вечер!',
+    'rep.eveningN': 'Добрый вечер, {n}!',
+    'rep.sumBad': 'Активных нарядов: {a}; просрочено: {o}, критичных: {c}.',
+    'rep.sumOk': 'Активных нарядов: {a}; просроченных и критичных нет.',
+    'rep.active': 'Активные',
+    'rep.open': 'Открытые',
+    'rep.progress': 'В работе',
+    'rep.hold': 'Приостановлены',
+    'rep.over': 'Просрочены',
+    'rep.crit': 'Критичные',
+    'rep.high': 'Высокий приоритет',
+    'rep.today': 'Срок сегодня',
+    'rep.week': 'Срок за 7 дней',
+    'rep.noDue': 'Без срока',
+    'rep.mine': 'Мои',
+    'rep.sig': 'Ждут подписи',
+    'rep.done7': 'Выполнено (7 дней)',
+    'rep.rej7': 'Отклонено (7 дней)',
+    'rep.new7': 'Новые (7 дней)',
+    'rep.pm': 'Планы скоро',
+    'rep.urgent': 'Самые срочные',
+    'rep.dash': 'Обзор',
     'upd.new': 'Доступна новая версия приложения ({v}).',
     'upd.reload': 'Обновить',
     'as.vcloud': 'Автоматически (естественный голос с сервера)',
@@ -20410,12 +20539,117 @@ function asTasks() {
   const list = [...new Set([...over, ...todayL, ...mine])].sort((a, b) => rank(a) - rank(b));
   return { me, mine: mine.length, over: over.length, today: todayL.length, list };
 }
+/* full order report: shown on the first opening of the planner each day, and on request ("report") */
+function asReportData() {
+  const all = S.tk,
+    open = all.filter(x => !tkClosed(x)),
+    td = today(),
+    wk = addDays(td, 7),
+    ago = addDays(td, -7),
+    me = myPerson();
+  const n = f => open.filter(f).length;
+  return {
+    total: all.length,
+    open: n(x => x.status === 'open'),
+    progress: n(x => x.status === 'progress'),
+    hold: n(x => x.status === 'hold'),
+    over: n(x => isOverdue(x)),
+    crit: n(x => x.priority === 'critical'),
+    high: n(x => x.priority === 'high'),
+    today: n(x => x.due === td && !isOverdue(x)),
+    week: n(x => x.due && x.due > td && x.due <= wk),
+    noDue: n(x => !x.due),
+    mine: me ? n(x => x.respId === me.id || x.apprId === me.id) : null,
+    done7: all.filter(x => x.status === 'done' && String(x.closedAt || '').slice(0, 10) >= ago).length,
+    rej7: all.filter(x => x.status === 'rejected' && String(x.closedAt || '').slice(0, 10) >= ago).length,
+    sig: all.filter(needsSig).length,
+    new7: all.filter(x => String(x.createdAt || '').slice(0, 10) >= ago).length,
+    pm: S.pm.filter(p => pmState(p).k !== 'later').length,
+  };
+}
+function asReport() {
+  if (!AS.on) return;
+  const hr = new Date().getHours(),
+    hiKey = hr < 12 ? 'rep.morning' : hr < 18 ? 'rep.day' : 'rep.evening';
+  asSay(
+    () => {
+      const r = asReportData(),
+        name = asFirstName(),
+        tk = asTasks();
+      const rows = [
+        [t('rep.active'), r.open + r.progress + r.hold, '', 'go-filter', 'active'],
+        [t('rep.open'), r.open, '', 'go-filter', 'active'],
+        [t('rep.progress'), r.progress, '', 'go-filter', 'progress'],
+        [t('rep.hold'), r.hold, '', '', ''],
+        [t('rep.over'), r.over, r.over ? 'crit' : 'ok', 'go-filter', 'overdue'],
+        [t('rep.crit'), r.crit, r.crit ? 'crit' : 'ok', 'go-filter', 'critical'],
+        [t('rep.high'), r.high, r.high ? 'warn' : '', '', ''],
+        [t('rep.today'), r.today, r.today ? 'warn' : '', '', ''],
+        [t('rep.week'), r.week, '', 'view', 'schedule'],
+        [t('rep.noDue'), r.noDue, r.noDue ? 'warn' : '', '', ''],
+        ...(r.mine != null ? [[t('rep.mine'), r.mine, '', '', '']] : []),
+        [t('rep.sig'), r.sig, r.sig ? 'warn' : '', 'go-filter', 'unsigned'],
+        [t('rep.done7'), r.done7, 'ok', 'go-filter', 'done'],
+        [t('rep.rej7'), r.rej7, '', 'go-filter', 'rejected'],
+        [t('rep.new7'), r.new7, '', '', ''],
+        [t('rep.pm'), r.pm, r.pm ? 'warn' : '', 'view', 'schedule'],
+      ];
+      const list = tk.list.slice(0, 5).map(x => [x.id, x.no, trT(x), isOverdue(x)]);
+      const acts = [];
+      if (r.over) acts.push([t('as.showOver'), 'go-filter', 'overdue']);
+      if (r.crit) acts.push([t('as.showCrit'), 'go-filter', 'critical']);
+      acts.push([t('rep.dash'), 'view', 'dashboard']);
+      return {
+        kicker: t('rep.kicker', { d: fmtDate(today()) }),
+        title: name ? t(hiKey + 'N', { n: name }) : t(hiKey),
+        lines: [
+          r.over || r.crit
+            ? t('rep.sumBad', { a: r.open + r.progress + r.hold, o: r.over, c: r.crit })
+            : t('rep.sumOk', { a: r.open + r.progress + r.hold }),
+        ],
+        rep: rows,
+        listHead: list.length ? t('rep.urgent') : '',
+        list,
+        more: Math.max(0, tk.list.length - list.length),
+        wide: true,
+        acts,
+      };
+    },
+    'talk',
+    2600
+  );
+  const r = asReportData(),
+    name = asFirstName();
+  asSpeakText(
+    (name ? t(hiKey + 'N', { n: name }) : t(hiKey)) +
+      ' ' +
+      (r.over || r.crit
+        ? t('rep.sumBad', { a: r.open + r.progress + r.hold, o: r.over, c: r.crit })
+        : t('rep.sumOk', { a: r.open + r.progress + r.hold }))
+  );
+}
 function asGreet() {
   if (!AS.on) return;
   const day = asLS('mp-asst-day', null),
     met = asLS('mp-asst-met', '0') === '1';
   asSet('mp-asst-day', today());
   asSet('mp-asst-met', '1');
+  if (day !== today() && S.tk.length) {
+    if (
+      AS.autoOver &&
+      asCounts().over &&
+      S.view === 'plan' &&
+      !S.drawer &&
+      !S.viewer &&
+      !$('#sheetRoot')?.innerHTML
+    )
+      asAct({ type: 'filter', status: 'overdue' });
+    if (!met) {
+      asSay(() => ({ title: t('as.hiAnon'), lines: [t('as.me'), t('as.drag')], noFoot: true }), 'wave', 2400);
+      setTimeout(asReport, 4500);
+    } else asReport();
+    return;
+  }
   /* every time the app opens: if work is overdue, Eddy shows it straight away (unless the user is already busy) */
   const c0 = asCounts();
   if (AS.autoOver && c0.over && S.view === 'plan' && !S.drawer && !S.viewer && !$('#sheetRoot')?.innerHTML) {
@@ -20584,7 +20818,7 @@ function asCheck() {
   AS.noteN = n;
 }
 const asBubble = m =>
-  `<div class="as-bubble${m.noFoot ? ' nofoot' : ''}${m.chat ? ' as-talk' : ''}" role="status" aria-live="polite"><button type="button" class="as-x" data-act="as-close" aria-label="${esc(t('as.close'))}" title="${esc(t('as.close'))}">×</button>${m.kicker ? `<div class="as-k">${esc(m.kicker)}</div>` : ''}${m.title ? `<b class="as-t">${esc(m.title)}</b>` : ''}${(m.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}${m.chat ? asChatHtml() : ''}${m.list?.length ? `<div class="as-list">${m.list.map(([id, no, ti, over]) => `<button type="button" class="as-tk${over ? ' over' : ''}" data-act="open-tk" data-id="${esc(id)}"><code>${esc(no)}</code><span>${esc(ti)}</span></button>`).join('')}${m.more ? `<small>${esc(t('as.more', { n: m.more }))}</small>` : ''}</div>` : ''}${m.acts?.length ? `<div class="as-acts">${m.acts.map(([l, a, id], i) => `<button type="button" class="btn sm${i ? '' : ' primary'}" data-act="${a}" data-id="${esc(id)}">${esc(l)}</button>`).join('')}</div>` : ''}${m.noFoot ? '' : `<form class="as-ask" autocomplete="off"><input id="asIn" maxlength="300" enterkeyhint="send" placeholder="${esc(t('ed.ph'))}" aria-label="${esc(t('ed.ph'))}"><button type="submit" class="iconbtn sm as-send" aria-label="${esc(t('ed.send'))}" title="${esc(t('ed.send'))}">${ico('send')}</button></form>`}<div class="as-foot">${m.chat ? `<button type="button" class="as-link" data-act="as-clear">${esc(t('ed.clear'))}</button>` : `<button type="button" class="as-link" data-act="as-next">${esc(t('as.next'))} →</button>`}<button type="button" class="as-link muted" data-act="as-hide">${esc(t('as.hide'))}</button></div></div>`;
+  `<div class="as-bubble${m.wide ? ' wide' : ''}${m.noFoot ? ' nofoot' : ''}${m.chat ? ' as-talk' : ''}" role="status" aria-live="polite"><button type="button" class="as-x" data-act="as-close" aria-label="${esc(t('as.close'))}" title="${esc(t('as.close'))}">×</button>${m.kicker ? `<div class="as-k">${esc(m.kicker)}</div>` : ''}${m.title ? `<b class="as-t">${esc(m.title)}</b>` : ''}${(m.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}${m.chat ? asChatHtml() : ''}${m.rep?.length ? `<div class="as-rep">${m.rep.map(([l, n, c, a, id]) => (a ? `<button type="button" class="as-rr ${c}" data-act="${a}" data-id="${esc(id)}">` : `<div class="as-rr ${c}">`) + `<span>${esc(l)}</span><b>${n}</b>` + (a ? '</button>' : '</div>')).join('')}</div>` : ''}${m.listHead && m.list?.length ? `<div class="as-k as-lh">${esc(m.listHead)}</div>` : ''}${m.list?.length ? `<div class="as-list">${m.list.map(([id, no, ti, over]) => `<button type="button" class="as-tk${over ? ' over' : ''}" data-act="open-tk" data-id="${esc(id)}"><code>${esc(no)}</code><span>${esc(ti)}</span></button>`).join('')}${m.more ? `<small>${esc(t('as.more', { n: m.more }))}</small>` : ''}</div>` : ''}${m.acts?.length ? `<div class="as-acts">${m.acts.map(([l, a, id], i) => `<button type="button" class="btn sm${i ? '' : ' primary'}" data-act="${a}" data-id="${esc(id)}">${esc(l)}</button>`).join('')}</div>` : ''}${m.noFoot ? '' : `<form class="as-ask" autocomplete="off"><input id="asIn" maxlength="300" enterkeyhint="send" placeholder="${esc(t('ed.ph'))}" aria-label="${esc(t('ed.ph'))}"><button type="submit" class="iconbtn sm as-send" aria-label="${esc(t('ed.send'))}" title="${esc(t('ed.send'))}">${ico('send')}</button></form>`}<div class="as-foot">${m.chat ? `<button type="button" class="as-link" data-act="as-clear">${esc(t('ed.clear'))}</button>` : `<button type="button" class="as-link" data-act="as-next">${esc(t('as.next'))} →</button>`}<button type="button" class="as-link muted" data-act="as-hide">${esc(t('as.hide'))}</button></div></div>`;
 /* safety net: if Eddy should be on screen but is not (e.g. a render was interrupted), put him back */
 setInterval(() => {
   if (AS.on && S.ready && !AS.door && !$('#asst') && !document.querySelector('.login')) {
@@ -21117,11 +21351,17 @@ async function asAI(text) {
   return null;
 }
 /* commands about Eddy himself: done at once, with or without Claude */
-const AS_VER = '1.15 (1 Dec 2026)';
+const AS_VER = '1.16 (1 Dec 2026)';
 function asQuick(text) {
   const s = text.toLowerCase().trim(),
     w = re => new RegExp('(^|[\\s,.!?])(' + re + ')(?=$|[\\s,.!?])', 'i').test(s);
   if (w('version|версия|ვერსია')) return { reply: t('ed.ver', { v: AS_VER }) };
+  if (
+    w(
+      'report|full report|daily report|status report|summary|отчет|отчёт|сводка|доклад|ანგარიში|რეპორტი|შეჯამება'
+    )
+  )
+    return { reply: t('ed.here'), delay: 700, run: asReport };
   if (w('wake up|wake|проснись|просыпайся|подъём|გაიღვიძე|ადექი'))
     return {
       reply: t('ed.wake'),
