@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f2a36">
 <title>Maintenance Planner</title>
-<link rel="manifest" href="manifest.webmanifest?v=2">
-<link rel="icon" type="image/png" href="icons/favicon-64.png?v=2">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<!-- icon files carry a new name (mp3-…) so no browser or Mac can keep showing an old cached icon -->
+<link rel="icon" type="image/png" sizes="32x32" href="icons/mp3-favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/mp3-favicon-64.png">
+<link rel="icon" type="image/png" sizes="256x256" href="icons/mp3-favicon-256.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/mp3-apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Maintenance Planner">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- Server settings. Fill in config.js to share data between computers (see README). -->
@@ -54,8 +58,9 @@
     --grid-line: rgba(40, 52, 62, 0.28);
     --nav-bg: #15232d;
     --grid-label: rgba(30, 42, 52, 0.75);
-    --f-display: 'Barlow Semi Condensed', 'IBM Plex Sans Condensed', 'Noto Sans Georgian', 'Arial Narrow',
-      system-ui, sans-serif;
+    --f-display:
+      'Barlow Semi Condensed', 'IBM Plex Sans Condensed', 'Noto Sans Georgian', 'Arial Narrow', system-ui,
+      sans-serif;
     --f-body: 'Barlow', 'IBM Plex Sans', 'Noto Sans Georgian', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --f-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   }
@@ -582,7 +587,8 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: calc(100% / 12) calc(100% / 8);
     box-shadow: inset -1px -1px 0 var(--grid-line);
@@ -2169,6 +2175,224 @@
   .yp-nav .iconbtn {
     font-size: 20px;
     line-height: 1;
+  }
+  /* annual budget */
+  .bu-big .k-v {
+    color: var(--steel);
+  }
+  .bu-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 899px) {
+    .bu-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .bu-mon {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px;
+    height: 220px;
+    align-items: end;
+  }
+  .bu-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    gap: 4px;
+    min-width: 0;
+  }
+  .bu-col small {
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @media (max-width: 599px) {
+    .bu-col small {
+      display: none;
+    }
+    .bu-mon {
+      gap: 3px;
+      height: 170px;
+    }
+  }
+  .bu-col b {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .bu-col.now b {
+    color: var(--ink);
+  }
+  .bu-bar {
+    flex: 1;
+    width: 100%;
+    max-width: 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1px;
+  }
+  .bu-bar i {
+    display: block;
+    width: 100%;
+    min-height: 2px;
+  }
+  .bu-bar i:first-child {
+    border-radius: 4px 4px 0 0;
+  }
+  .bu-lab {
+    background: var(--s1);
+  }
+  .bu-mat {
+    background: var(--s4);
+  }
+  .bu-svc {
+    background: var(--s5);
+  }
+  .bu-leg {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .bu-leg i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 6px;
+    vertical-align: -1px;
+  }
+  .bu-set {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bu-f {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .bu-f input {
+    width: 110px;
+    text-align: right;
+  }
+  .bu-k {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .bu-set .btn {
+    align-self: flex-start;
+  }
+  .bu-set .hint {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .bu-by {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 4px 0 10px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .bu-t {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .bu-t th,
+  .bu-t td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .bu-t th {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    background: var(--surface-2);
+  }
+  .bu-t .bu-n1 {
+    text-align: left;
+    white-space: normal;
+    min-width: 220px;
+  }
+  .bu-t tfoot td {
+    font-weight: 600;
+    background: var(--surface-2);
+  }
+  .bu-t .bu-grand td {
+    font-size: 15px;
+    color: var(--steel);
+  }
+  .bu-name {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  div.bu-name {
+    cursor: default;
+  }
+  .bu-name small {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .bu-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 99px;
+    background: var(--steel-soft);
+    color: var(--steel);
+    font-size: 11px;
+    font-weight: 600;
+    vertical-align: top;
+  }
+  .bu-tag.warn {
+    background: color-mix(in srgb, var(--warn) 16%, var(--surface));
+    color: var(--warn);
+  }
+  .bu-sh {
+    min-width: 110px;
+  }
+  .bu-sh span {
+    display: inline-block;
+    width: 56px;
+    height: 6px;
+    margin-right: 8px;
+    border-radius: 3px;
+    background: var(--surface-2);
+    vertical-align: middle;
+    overflow: hidden;
+  }
+  .bu-sh i {
+    display: block;
+    height: 100%;
+    background: var(--steel);
   }
   .yp-wrap {
     overflow-x: auto;
@@ -6676,6 +6900,59 @@ const I18N = {
     'f.done': 'Done',
     'f.all': 'All',
     'nav.chat': 'Chat',
+    'pi.tabBudget': 'Budget',
+    'bu.title': 'Maintenance budget {y}',
+    'bu.sub': 'Annual cost of the planned maintenance, from your maintenance plans',
+    'bu.total': 'Total budget',
+    'bu.totalS': 'incl. {p}% contingency',
+    'bu.lab': 'Labour',
+    'bu.labS': '{h} man-hours',
+    'bu.mat': 'Materials',
+    'bu.svc': 'Services & contractors',
+    'bu.cont': 'Contingency',
+    'bu.visits': '{n} planned jobs',
+    'bu.assump': 'Rates and assumptions',
+    'bu.rate': 'Labour rate per man-hour ({c})',
+    'bu.contP': 'Contingency (%)',
+    'bu.crewRates': 'Rate by crew ({c} per man-hour; empty = the rate above)',
+    'bu.save': 'Save rates',
+    'bu.saved': 'Budget rates saved',
+    'bu.ended': '{n} plans end before 31/12/{y}:',
+    'bu.endCont': 'Count as continuing',
+    'bu.endStop': 'Stop at end date',
+    'bu.month': 'Cost by month',
+    'bu.by': 'Group by',
+    'bu.g_plan': 'Plan',
+    'bu.g_eq': 'Equipment',
+    'bu.g_cat': 'Discipline',
+    'bu.g_crew': 'Crew',
+    'bu.colJobs': 'Jobs',
+    'bu.colTotal': 'Total',
+    'bu.subT': 'Subtotal',
+    'bu.share': 'Share',
+    'bu.perVisit': '≈ {v} per job',
+    'bu.hist': 'from history',
+    'bu.histT': 'Average of the completed work orders of this plan',
+    'bu.noCost': 'no cost',
+    'bu.missT':
+      '{n} plans have no cost estimate yet. Open each plan and add people, materials or services per job, so the budget is complete.',
+    'bu.noRate':
+      'No labour rate is set, so labour costs 0. Enter the rate per man-hour under Rates and assumptions.',
+    'bu.empty': 'No maintenance is planned in {y}.',
+    'bu.zero': 'The planned jobs have no costs yet.',
+    'bu.how':
+      'How it is calculated: jobs in the year × (man-hours × rate + materials + services per job). Man-hours = duration × people. When a plan has no figures, the average of its completed work orders is used.',
+    'bu.nPlans': '{n} plans',
+    'bu.cPerJob': 'Cost per job',
+    'bu.cRate': 'Rate',
+    'bu.cMhJob': 'Man-hours per job',
+    'bu.grand': 'Total with contingency',
+    'bu.sumT': 'Summary',
+    'bu.byPlan': 'By plan',
+    'fp.people': 'People on the job',
+    'fp.mat': 'Materials per job ({c})',
+    'fp.svc': 'Services / contractor per job ({c})',
+    'fp.costHint': 'People, materials and services are used for the annual budget (Schedule → Budget).',
     'fn.text': 'Filter on: {f} — showing {n} of {m} active work orders.',
     'fn.all': 'Show all',
     'fn.mine': 'my orders',
@@ -8053,6 +8330,59 @@ const I18N = {
     'f.done': 'დასრულებული',
     'f.all': 'ყველა',
     'nav.chat': 'ჩატი',
+    'pi.tabBudget': 'ბიუჯეტი',
+    'bu.title': 'ტექმომსახურების ბიუჯეტი {y}',
+    'bu.sub': 'დაგეგმილი ტექმომსახურების წლიური ღირებულება, თქვენი გეგმების მიხედვით',
+    'bu.total': 'სულ ბიუჯეტი',
+    'bu.totalS': '{p}% რეზერვის ჩათვლით',
+    'bu.lab': 'სამუშაო ძალა',
+    'bu.labS': '{h} კაც-საათი',
+    'bu.mat': 'მასალები',
+    'bu.svc': 'მომსახურება და კონტრაქტორები',
+    'bu.cont': 'რეზერვი',
+    'bu.visits': '{n} დაგეგმილი სამუშაო',
+    'bu.assump': 'განაკვეთები და დაშვებები',
+    'bu.rate': 'კაც-საათის განაკვეთი ({c})',
+    'bu.contP': 'რეზერვი (%)',
+    'bu.crewRates': 'განაკვეთი ბრიგადის მიხედვით ({c} კაც-საათზე; ცარიელი = ზემოთ მითითებული)',
+    'bu.save': 'განაკვეთების შენახვა',
+    'bu.saved': 'ბიუჯეტის განაკვეთები შენახულია',
+    'bu.ended': '{n} გეგმა სრულდება 31/12/{y}-მდე:',
+    'bu.endCont': 'ჩაითვალოს გაგრძელებულად',
+    'bu.endStop': 'შეწყდეს დასრულების თარიღზე',
+    'bu.month': 'ღირებულება თვეების მიხედვით',
+    'bu.by': 'დაჯგუფება',
+    'bu.g_plan': 'გეგმა',
+    'bu.g_eq': 'აღჭურვილობა',
+    'bu.g_cat': 'დისციპლინა',
+    'bu.g_crew': 'ბრიგადა',
+    'bu.colJobs': 'სამუშაო',
+    'bu.colTotal': 'სულ',
+    'bu.subT': 'ჯამი',
+    'bu.share': 'წილი',
+    'bu.perVisit': '≈ {v} ერთ სამუშაოზე',
+    'bu.hist': 'ისტორიიდან',
+    'bu.histT': 'ამ გეგმის დასრულებული დავალებების საშუალო',
+    'bu.noCost': 'ღირებულება არ არის',
+    'bu.missT':
+      '{n} გეგმას ჯერ არ აქვს ღირებულების შეფასება. გახსენით თითოეული გეგმა და მიუთითეთ ხალხი, მასალები ან მომსახურება ერთ სამუშაოზე, რომ ბიუჯეტი სრული იყოს.',
+    'bu.noRate':
+      'კაც-საათის განაკვეთი არ არის მითითებული, ამიტომ სამუშაო ძალის ხარჯი 0-ია. შეიყვანეთ განაკვეთი ბლოკში „განაკვეთები და დაშვებები“.',
+    'bu.empty': '{y} წელს ტექმომსახურება არ არის დაგეგმილი.',
+    'bu.zero': 'დაგეგმილ სამუშაოებს ჯერ ღირებულება არ აქვს.',
+    'bu.how':
+      'გაანგარიშება: სამუშაოები წელიწადში × (კაც-საათი × განაკვეთი + მასალები + მომსახურება ერთ სამუშაოზე). კაც-საათი = ხანგრძლივობა × ხალხი. თუ გეგმას მონაცემები არ აქვს, გამოიყენება მისი დასრულებული დავალებების საშუალო.',
+    'bu.nPlans': '{n} გეგმა',
+    'bu.cPerJob': 'ღირებულება ერთ სამუშაოზე',
+    'bu.cRate': 'განაკვეთი',
+    'bu.cMhJob': 'კაც-საათი ერთ სამუშაოზე',
+    'bu.grand': 'სულ რეზერვით',
+    'bu.sumT': 'შეჯამება',
+    'bu.byPlan': 'გეგმების მიხედვით',
+    'fp.people': 'ხალხი სამუშაოზე',
+    'fp.mat': 'მასალები ერთ სამუშაოზე ({c})',
+    'fp.svc': 'მომსახურება / კონტრაქტორი ერთ სამუშაოზე ({c})',
+    'fp.costHint': 'ხალხი, მასალები და მომსახურება გამოიყენება წლიური ბიუჯეტისთვის (განრიგი → ბიუჯეტი).',
     'fn.text': 'ფილტრი: {f} — ნაჩვენებია {n} / {m} აქტიური დავალება.',
     'fn.all': 'ყველას ჩვენება',
     'fn.mine': 'ჩემი',
@@ -9429,6 +9759,59 @@ const I18N = {
     'f.done': 'Выполненные',
     'f.all': 'Все',
     'nav.chat': 'Чат',
+    'pi.tabBudget': 'Бюджет',
+    'bu.title': 'Бюджет ТО на {y} год',
+    'bu.sub': 'Годовая стоимость планового обслуживания по вашим планам ТО',
+    'bu.total': 'Итого бюджет',
+    'bu.totalS': 'с резервом {p}%',
+    'bu.lab': 'Трудозатраты',
+    'bu.labS': '{h} чел.-ч',
+    'bu.mat': 'Материалы',
+    'bu.svc': 'Услуги и подрядчики',
+    'bu.cont': 'Резерв',
+    'bu.visits': 'Плановых работ: {n}',
+    'bu.assump': 'Ставки и допущения',
+    'bu.rate': 'Ставка за чел.-час ({c})',
+    'bu.contP': 'Резерв (%)',
+    'bu.crewRates': 'Ставка по бригадам ({c} за чел.-час; пусто = ставка выше)',
+    'bu.save': 'Сохранить ставки',
+    'bu.saved': 'Ставки бюджета сохранены',
+    'bu.ended': 'Планов, заканчивающихся до 31/12/{y}: {n}.',
+    'bu.endCont': 'Считать продолженными',
+    'bu.endStop': 'Остановить на дате окончания',
+    'bu.month': 'Стоимость по месяцам',
+    'bu.by': 'Группировать',
+    'bu.g_plan': 'План',
+    'bu.g_eq': 'Оборудование',
+    'bu.g_cat': 'Дисциплина',
+    'bu.g_crew': 'Бригада',
+    'bu.colJobs': 'Работ',
+    'bu.colTotal': 'Итого',
+    'bu.subT': 'Подытог',
+    'bu.share': 'Доля',
+    'bu.perVisit': '≈ {v} за работу',
+    'bu.hist': 'по истории',
+    'bu.histT': 'Среднее по выполненным нарядам этого плана',
+    'bu.noCost': 'нет стоимости',
+    'bu.missT':
+      'Планов без оценки стоимости: {n}. Откройте каждый план и укажите людей, материалы или услуги на одну работу, чтобы бюджет был полным.',
+    'bu.noRate':
+      'Ставка за чел.-час не задана, поэтому трудозатраты равны 0. Введите ставку в блоке «Ставки и допущения».',
+    'bu.empty': 'На {y} год обслуживание не запланировано.',
+    'bu.zero': 'У плановых работ пока нет стоимости.',
+    'bu.how':
+      'Расчёт: число работ за год × (чел.-часы × ставка + материалы + услуги на одну работу). Чел.-часы = длительность × люди. Если в плане нет данных, берётся среднее по его выполненным нарядам.',
+    'bu.nPlans': 'Планов: {n}',
+    'bu.cPerJob': 'Стоимость одной работы',
+    'bu.cRate': 'Ставка',
+    'bu.cMhJob': 'Чел.-часы на работу',
+    'bu.grand': 'Итого с резервом',
+    'bu.sumT': 'Итоги',
+    'bu.byPlan': 'По планам',
+    'fp.people': 'Людей на работе',
+    'fp.mat': 'Материалы на одну работу ({c})',
+    'fp.svc': 'Услуги / подрядчик на одну работу ({c})',
+    'fp.costHint': 'Люди, материалы и услуги используются для годового бюджета (График → Бюджет).',
     'fn.text': 'Фильтр: {f} — показано {n} из {m} активных нарядов.',
     'fn.all': 'Показать все',
     'fn.mine': 'мои',
@@ -12974,6 +13357,7 @@ const pmTabs = () =>
   `<div class="opt-row sch-tabs" role="group">${[
     ['plans', 'pi.tabPlans'],
     ['year', 'pi.tabYear'],
+    ['budget', 'pi.tabBudget'],
   ]
     .map(
       ([k, l]) =>
@@ -13227,8 +13611,436 @@ async function ypRenew(y) {
   toast(t('pi.renewed', { n, y: y + 1 }), 5000);
   setTimeout(() => pmAutoRun(true), 400);
 }
+/* ---------- annual maintenance budget, from the maintenance plans ----------
+   jobs in the year (the same dates as the year plan) × cost per job;
+   cost per job = man-hours × labour rate + materials + services.
+   man-hours per job = duration × people; when a plan has no figures, the average of its completed work orders */
+const numOrNull = v => (v === '' || v == null || isNaN(+v) ? null : +v);
+S.bud = { y: +today().slice(0, 4) + (+today().slice(5, 7) >= 10 ? 1 : 0), by: 'plan', cont: true };
+const budRate = crew => {
+  const r = S.site.crewRates?.[crew];
+  return r != null && r !== '' ? +r : +(S.site.labRate || 0);
+};
+const budContP = () => (S.site.budCont != null ? +S.site.budCont : 10);
+const fmtCur = n => `${Math.round(+n || 0).toLocaleString(loc())} ${cur()}`;
+const fmtK = n =>
+  Math.abs(n) >= 1e6
+    ? (n / 1e6).toLocaleString(loc(), { maximumFractionDigits: 1 }) + 'M'
+    : Math.abs(n) >= 1e4
+      ? Math.round(n / 1e3).toLocaleString(loc()) + 'k'
+      : Math.round(n).toLocaleString(loc());
+/* what one job of a plan costs */
+function budJob(p) {
+  const done = S.tk.filter(x => x.pmId === p.id && x.status === 'done');
+  const withMh = done.filter(x => manHours(x) > 0),
+    withMat = done.filter(x => matCost(x) > 0);
+  const hMh = withMh.length ? withMh.reduce((a, x) => a + manHours(x), 0) / withMh.length : null,
+    hMat = withMat.length ? withMat.reduce((a, x) => a + matCost(x), 0) / withMat.length : null;
+  const people = +p.crewN || 0;
+  let mh = 0,
+    mhSrc = 'none';
+  if (p.estHours && people) [mh, mhSrc] = [p.estHours * people, 'plan'];
+  else if (hMh != null) [mh, mhSrc] = [hMh, 'hist'];
+  else if (p.estHours) [mh, mhSrc] = [+p.estHours, 'plan'];
+  let mat = 0,
+    matSrc = 'none';
+  if (p.matCost != null && p.matCost !== '') [mat, matSrc] = [+p.matCost, 'plan'];
+  else if (hMat != null) [mat, matSrc] = [hMat, 'hist'];
+  const svc = +p.svcCost || 0,
+    rate = budRate(p.crew),
+    lab = mh * rate;
+  return {
+    mh,
+    rate,
+    lab,
+    mat,
+    svc,
+    total: lab + mat + svc,
+    mhSrc,
+    matSrc,
+    hist: mhSrc === 'hist' || matSrc === 'hist',
+  };
+}
+/* the plan as it is counted in year y: plans that end earlier can be counted as continuing */
+function budPlan(p, y, cont) {
+  if (!cont || !p.end || p.end >= y + '-12-31') return p;
+  const q = { ...p, end: null };
+  if (!q.nextDue) q.nextDue = pmStepFrom(p, p.lastDone || p.end, 1);
+  return q;
+}
+function budData(y = S.bud.y, cont = S.bud.cont) {
+  const z = () => ({ jobs: 0, mh: 0, lab: 0, mat: 0, svc: 0, total: 0 });
+  const rows = S.pm
+    .map(p => {
+      const cells = pmYearCells(budPlan(p, y, cont), y).filter(c => c.k !== 'rej'),
+        j = budJob(p),
+        mon = [...Array(12)].map(z);
+      cells.forEach(c => {
+        const m = mon[+c.d.slice(5, 7) - 1];
+        m.jobs++;
+        m.mh += j.mh;
+        m.lab += j.lab;
+        m.mat += j.mat;
+        m.svc += j.svc;
+        m.total += j.total;
+      });
+      const n = cells.length;
+      return {
+        p,
+        j,
+        mon,
+        jobs: n,
+        mh: j.mh * n,
+        lab: j.lab * n,
+        mat: j.mat * n,
+        svc: j.svc * n,
+        total: j.total * n,
+      };
+    })
+    .filter(r => r.jobs)
+    .sort(
+      (a, b) =>
+        b.total - a.total || (eqById(a.p.assetId)?.code || '').localeCompare(eqById(b.p.assetId)?.code || '')
+    );
+  const tot = z(),
+    mon = [...Array(12)].map(z);
+  rows.forEach(r => {
+    ['jobs', 'mh', 'lab', 'mat', 'svc', 'total'].forEach(k => (tot[k] += r[k]));
+    r.mon.forEach((m, i) => ['jobs', 'mh', 'lab', 'mat', 'svc', 'total'].forEach(k => (mon[i][k] += m[k])));
+  });
+  const cp = budContP(),
+    cont$ = (tot.total * cp) / 100;
+  const ending = S.pm.filter(p => p.end && p.end < y + '-12-31' && p.end >= y - 1 + '-01-01');
+  return {
+    y,
+    rows,
+    tot,
+    mon,
+    cp,
+    cont: cont$,
+    grand: tot.total + cont$,
+    missing: rows.filter(r => !r.j.total),
+    noRate: !+(S.site.labRate || 0) && rows.some(r => r.j.mh && !r.j.rate),
+    ending,
+  };
+}
+const BUD_G = {
+  plan: r => [r.p.id, T('pm', r.p.id, 'title', r.p.title), eqById(r.p.assetId)?.code || ''],
+  eq: r => {
+    const e = eqById(r.p.assetId);
+    return [r.p.assetId || '-', e ? eqN(e) : t('row.noEq'), e?.code || ''];
+  },
+  cat: r => [r.p.category || '-', r.p.category ? tv(r.p.category) : '—', ''],
+  crew: r => [r.p.crew || '-', r.p.crew ? tv(r.p.crew) : t('ls.none'), ''],
+};
+function budGroups(D, by) {
+  const m = new Map();
+  D.rows.forEach(r => {
+    const [k, name, code] = BUD_G[by](r);
+    const g = m.get(k) || { k, name, code, rows: [], jobs: 0, mh: 0, lab: 0, mat: 0, svc: 0, total: 0 };
+    g.rows.push(r);
+    ['jobs', 'mh', 'lab', 'mat', 'svc', 'total'].forEach(f => (g[f] += r[f]));
+    m.set(k, g);
+  });
+  return [...m.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+}
+function vBudget() {
+  const D = budData(),
+    y = D.y,
+    ed = S.canWrite;
+  const kp = (l, v, s, cls = '') =>
+    `<div class="kpi${cls}"><div class="k-l">${esc(l)}</div><div class="k-v">${esc(v)}</div><div class="k-s">${esc(s)}</div></div>`;
+  const crews = [...new Set(S.pm.map(p => p.crew).filter(Boolean))].sort();
+  const inp = (id, v, ph, extra = '') =>
+    `<input id="${id}" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(v ?? '')}" placeholder="${esc(ph)}"${ed ? '' : ' disabled'}${extra}>`;
+  const maxM = Math.max(1, ...D.mon.map(m => m.total));
+  const seg = (v, c) => (v ? `<i class="bu-${c}" style="height:${(v / maxM) * 100}%"></i>` : '');
+  const groups = budGroups(D, S.bud.by);
+  const src = r =>
+    !r.j.total
+      ? `<span class="bu-tag warn">${esc(t('bu.noCost'))}</span>`
+      : r.j.hist
+        ? `<span class="bu-tag" title="${esc(t('bu.histT'))}">${esc(t('bu.hist'))}</span>`
+        : '';
+  const rowsHtml = groups
+    .map(g => {
+      const one = S.bud.by === 'plan' ? g.rows[0] : null;
+      const name = one
+        ? `<button type="button" class="bu-name" data-act="pm-edit" data-id="${one.p.id}"><b>${esc(g.name)}</b><small>${g.code ? `<code>${esc(g.code)}</code> ` : ''}${esc(pmEveryLbl(one.p))} · ${esc(t('bu.perVisit', { v: fmtCur(one.j.total) }))}</small></button>${src(one)}`
+        : `<div class="bu-name"><b>${esc(g.name)}</b><small>${g.code ? `<code>${esc(g.code)}</code> · ` : ''}${esc(t('bu.nPlans', { n: g.rows.length }))}</small></div>`;
+      const share = D.tot.total ? (g.total / D.tot.total) * 100 : 0;
+      return `<tr><td class="bu-n1">${name}</td><td>${g.jobs}</td><td>${esc(fmtDur(g.mh))}</td><td>${esc(fmtK(g.lab))}</td><td>${esc(fmtK(g.mat))}</td><td>${esc(fmtK(g.svc))}</td><td><b>${esc(fmtCur(g.total))}</b></td><td class="bu-sh"><span><i style="width:${share.toFixed(1)}%"></i></span>${share.toFixed(0)}%</td></tr>`;
+    })
+    .join('');
+  return (
+    topbar(
+      esc(t('bu.title', { y })),
+      esc(t('bu.sub')),
+      `<div class="yp-nav"><button class="iconbtn" data-act="bu-step" data-id="-1" aria-label="${esc(t('dp.prev'))}">‹</button><b>${y}</b><button class="iconbtn" data-act="bu-step" data-id="1" aria-label="${esc(t('dp.next'))}">›</button></div><button class="btn" data-act="bu-csv">${ico('dl')}CSV</button><button class="btn" data-act="bu-pdf">${ico('dl')}PDF</button>`
+    ) +
+    pmTabs() +
+    `<div class="kpis">${kp(t('bu.total'), fmtCur(D.grand), t('bu.totalS', { p: fmtN(D.cp) }), ' bu-big')}${kp(t('bu.lab'), fmtCur(D.tot.lab), t('bu.labS', { h: fmtDur(D.tot.mh) }))}${kp(t('bu.mat'), fmtCur(D.tot.mat), t('bu.visits', { n: D.tot.jobs }))}${kp(t('bu.svc'), fmtCur(D.tot.svc), t('bu.cont') + ': ' + fmtCur(D.cont))}</div>` +
+    (D.noRate
+      ? `<div class="f-notice" role="status">${ico('bell')}<span>${esc(t('bu.noRate'))}</span></div>`
+      : '') +
+    (D.missing.length
+      ? `<div class="f-notice" role="status">${ico('bell')}<span>${esc(t('bu.missT', { n: D.missing.length }))}</span></div>`
+      : '') +
+    `<div class="bu-grid"><div class="panel"><h2>${esc(t('bu.month'))}</h2>${
+      D.tot.total
+        ? `<div class="bu-mon">${D.mon.map((m, i) => `<div class="bu-col${y + '-' + pad(i + 1) === today().slice(0, 7) ? ' now' : ''}" title="${esc(monName(i) + ': ' + fmtCur(m.total) + ' · ' + t('bu.visits', { n: m.jobs }))}"><small>${m.total ? esc(fmtK(m.total)) : ''}</small><span class="bu-bar">${seg(m.svc, 'svc')}${seg(m.mat, 'mat')}${seg(m.lab, 'lab')}</span><b>${esc(monName(i, true))}</b></div>`).join('')}</div><div class="bu-leg"><span><i class="bu-lab"></i>${esc(t('bu.lab'))}</span><span><i class="bu-mat"></i>${esc(t('bu.mat'))}</span><span><i class="bu-svc"></i>${esc(t('bu.svc'))}</span></div>`
+        : `<p style="color:var(--muted)">${esc(D.rows.length ? t('bu.zero') : t('bu.empty', { y }))}</p>`
+    }</div>
+    <div class="panel bu-set"><h2>${esc(t('bu.assump'))}</h2>
+     <div class="bu-f"><label for="buRate">${esc(t('bu.rate', { c: cur() }))}</label>${inp('buRate', S.site.labRate, '0')}</div>
+     <div class="bu-f"><label for="buCont">${esc(t('bu.contP'))}</label>${inp('buCont', S.site.budCont ?? 10, '10', ' max="100"')}</div>
+     ${crews.length ? `<div class="bu-k">${esc(t('bu.crewRates', { c: cur() }))}</div>${crews.map((c, i) => `<div class="bu-f"><label for="buCr${i}">${esc(tv(c))}</label>${inp('buCr' + i, S.site.crewRates?.[c], S.site.labRate || '0', ` data-crew="${esc(c)}"`)}</div>`).join('')}` : ''}
+     ${ed ? `<button type="button" class="btn primary sm" data-act="bu-save">${esc(t('bu.save'))}</button>` : ''}
+     ${D.ending.length ? `<div class="bu-k">${esc(t('bu.ended', { n: D.ending.length, y }))}</div><div class="opt-row"><button type="button" data-act="bu-cont" data-id="1" aria-pressed="${S.bud.cont}">${esc(t('bu.endCont'))}</button><button type="button" data-act="bu-cont" data-id="0" aria-pressed="${!S.bud.cont}">${esc(t('bu.endStop'))}</button></div>` : ''}
+     <p class="hint">${esc(t('bu.how'))}</p></div></div>` +
+    (D.rows.length
+      ? `<div class="bu-by"><span>${esc(t('bu.by'))}</span><div class="opt-row">${['plan', 'eq', 'cat', 'crew'].map(k => `<button type="button" data-act="bu-by" data-id="${k}" aria-pressed="${S.bud.by === k}">${esc(t('bu.g_' + k))}</button>`).join('')}</div></div>
+    <div class="yp-wrap"><table class="bu-t"><thead><tr><th class="bu-n1">${esc(t('bu.g_' + S.bud.by))}</th><th>${esc(t('bu.colJobs'))}</th><th>${esc(t('c.mh'))}</th><th>${esc(t('bu.lab'))}</th><th>${esc(t('bu.mat'))}</th><th>${esc(t('bu.svc'))}</th><th>${esc(t('bu.colTotal'))}</th><th>${esc(t('bu.share'))}</th></tr></thead>
+    <tbody>${rowsHtml}</tbody>
+    <tfoot><tr><td class="bu-n1">${esc(t('bu.subT'))}</td><td>${D.tot.jobs}</td><td>${esc(fmtDur(D.tot.mh))}</td><td>${esc(fmtK(D.tot.lab))}</td><td>${esc(fmtK(D.tot.mat))}</td><td>${esc(fmtK(D.tot.svc))}</td><td><b>${esc(fmtCur(D.tot.total))}</b></td><td></td></tr>
+    <tr><td class="bu-n1">${esc(t('bu.cont'))} (${esc(fmtN(D.cp))}%)</td><td></td><td></td><td></td><td></td><td></td><td>${esc(fmtCur(D.cont))}</td><td></td></tr>
+    <tr class="bu-grand"><td class="bu-n1">${esc(t('bu.grand'))}</td><td></td><td></td><td></td><td></td><td></td><td><b>${esc(fmtCur(D.grand))}</b></td><td></td></tr></tfoot></table></div>`
+      : `<div class="plan-card"><div class="empty"><h3>${esc(t('bu.empty', { y }))}</h3><p>${esc(t('pm.emptyP'))}</p></div></div>`)
+  );
+}
+async function budSave() {
+  if (!S.canWrite) return;
+  const rates = { ...(S.site.crewRates || {}) };
+  document.querySelectorAll('[data-crew]').forEach(i => {
+    const v = numOrNull(i.value);
+    if (v == null) delete rates[i.dataset.crew];
+    else rates[i.dataset.crew] = v;
+  });
+  const c = numOrNull($('#buCont').value);
+  await Store.update('meta/site', {
+    labRate: numOrNull($('#buRate').value),
+    budCont: c == null ? null : Math.min(100, Math.max(0, c)),
+    crewRates: rates,
+  });
+  toast(t('bu.saved'));
+}
+function budCsvData(D) {
+  const n2 = v => fmtCsvN(Math.round((+v || 0) * 100) / 100);
+  const head = [
+    t('pi.colPlan'),
+    t('c.eqCode'),
+    t('c.eq'),
+    t('fm.discipline'),
+    t('fp.crew'),
+    t('pi.repeat'),
+    t('bu.cMhJob'),
+    t('bu.cRate'),
+    t('bu.mat'),
+    t('bu.svc'),
+    t('bu.cPerJob'),
+    ...[...Array(12)].map((_, m) => monName(m, true)),
+    t('bu.colJobs'),
+    t('c.mh'),
+    t('bu.lab'),
+    t('bu.mat'),
+    t('bu.svc'),
+    t('bu.colTotal'),
+  ];
+  const rows = D.rows.map(r => {
+    const e = eqById(r.p.assetId);
+    return [
+      T('pm', r.p.id, 'title', r.p.title),
+      e?.code || '',
+      e ? eqN(e) : '',
+      r.p.category ? tv(r.p.category) : '',
+      r.p.crew ? tv(r.p.crew) : '',
+      pmEveryLbl(r.p),
+      n2(r.j.mh),
+      n2(r.j.rate),
+      n2(r.j.mat),
+      n2(r.j.svc),
+      n2(r.j.total),
+      ...r.mon.map(m => (m.total ? n2(m.total) : '')),
+      r.jobs,
+      n2(r.mh),
+      n2(r.lab),
+      n2(r.mat),
+      n2(r.svc),
+      n2(r.total),
+    ];
+  });
+  const blank = n => Array(n).fill('');
+  rows.push(
+    [
+      t('bu.subT'),
+      ...blank(10),
+      ...D.mon.map(m => n2(m.total)),
+      D.tot.jobs,
+      n2(D.tot.mh),
+      n2(D.tot.lab),
+      n2(D.tot.mat),
+      n2(D.tot.svc),
+      n2(D.tot.total),
+    ],
+    [
+      t('bu.cont') + ' ' + fmtN(D.cp) + '%',
+      ...blank(10),
+      ...D.mon.map(m => n2((m.total * D.cp) / 100)),
+      ...blank(5),
+      n2(D.cont),
+    ],
+    [
+      t('bu.grand') + ' (' + cur() + ')',
+      ...blank(10),
+      ...D.mon.map(m => n2(m.total * (1 + D.cp / 100))),
+      ...blank(5),
+      n2(D.grand),
+    ]
+  );
+  return '﻿' + [head, ...rows].map(r => r.map(q).join(',')).join('\r\n');
+}
+async function budCsv() {
+  const D = budData();
+  if (!D.rows.length) {
+    toast(t('bu.empty', { y: D.y }));
+    return;
+  }
+  const data = budCsvData(D),
+    name = `maintenance-budget-${D.y}.csv`;
+  if (S.dl) {
+    try {
+      const r = await S.dl.save({ filename: name, data });
+      if (r?.status === 'saved') toast(t('ts.csvSaved'));
+    } catch (e) {
+      if (e?.code !== 'cancelled' && e?.code !== 'declined') toast(t('ts.csvFail'));
+    }
+    return;
+  }
+  sheet(
+    esc(t('csv.title')),
+    `${fld('csvOut', 'csv.label', `<textarea id="csvOut" style="min-height:240px;font-family:var(--f-mono);font-size:12px" readonly>${esc(data)}</textarea>`, 'full')}`,
+    `<button type="button" class="btn primary" data-act="copy-csv">${esc(t('btn.copy'))}</button><button type="button" class="btn" data-act="close-sheet">${esc(t('btn.close'))}</button>`
+  );
+}
+async function budPdfBuild(D) {
+  const fonts = await rptFonts();
+  const d = new PDFDoc(fonts, true);
+  const y = D.y,
+    L = mkLayout(d, up(t('app.name')) + '  ·  ' + up(t('bu.title', { y })), fmtTime(nowIso()));
+  L.head();
+  d.text(t('bu.title', { y }), L.M, L.y + 16, 17, 1);
+  L.y += 24;
+  d.text(t('bu.sub') + (S.site.name ? ' · ' + S.site.name : ''), L.M, L.y + 8, 8.5, 0, RC.muted);
+  L.y += 18;
+  L.section(t('bu.sumT'));
+  L.table(
+    [
+      { h: '', w: 300 },
+      { h: cur(), w: 120, al: 'r' },
+      { h: t('bu.share'), w: 70, al: 'r' },
+    ],
+    [
+      [
+        t('bu.lab') + ' (' + t('bu.labS', { h: fmtDur(D.tot.mh) }) + ')',
+        fmtCur(D.tot.lab),
+        D.grand ? Math.round((D.tot.lab / D.grand) * 100) + '%' : '',
+      ],
+      [t('bu.mat'), fmtCur(D.tot.mat), D.grand ? Math.round((D.tot.mat / D.grand) * 100) + '%' : ''],
+      [t('bu.svc'), fmtCur(D.tot.svc), D.grand ? Math.round((D.tot.svc / D.grand) * 100) + '%' : ''],
+      [
+        t('bu.cont') + ' (' + fmtN(D.cp) + '%)',
+        fmtCur(D.cont),
+        D.grand ? Math.round((D.cont / D.grand) * 100) + '%' : '',
+      ],
+    ],
+    { total: [t('bu.grand') + ' · ' + t('bu.visits', { n: D.tot.jobs }), fmtCur(D.grand), '100%'] }
+  );
+  L.section(t('bu.month'));
+  L.table(
+    [
+      { h: '', w: 96 },
+      ...[...Array(12)].map((_, m) => ({ h: monName(m, true), w: 50, al: 'r' })),
+      { h: t('bu.colTotal'), w: 86, al: 'r' },
+    ],
+    [
+      [t('bu.lab'), ...D.mon.map(m => (m.lab ? fmtK(m.lab) : '—')), fmtCur(D.tot.lab)],
+      [t('bu.mat'), ...D.mon.map(m => (m.mat ? fmtK(m.mat) : '—')), fmtCur(D.tot.mat)],
+      [t('bu.svc'), ...D.mon.map(m => (m.svc ? fmtK(m.svc) : '—')), fmtCur(D.tot.svc)],
+      [t('bu.colJobs'), ...D.mon.map(m => (m.jobs ? String(m.jobs) : '—')), String(D.tot.jobs)],
+    ],
+    { total: [t('bu.colTotal'), ...D.mon.map(m => (m.total ? fmtK(m.total) : '—')), fmtCur(D.tot.total)] }
+  );
+  L.section(t('bu.byPlan'));
+  L.table(
+    [
+      { h: t('pi.colPlan'), w: 214 },
+      { h: t('c.eqCode'), w: 58 },
+      { h: t('pi.repeat'), w: 70 },
+      { h: t('bu.colJobs'), w: 40, al: 'r' },
+      { h: t('c.mh'), w: 62, al: 'r' },
+      { h: t('bu.lab'), w: 76, al: 'r' },
+      { h: t('bu.mat'), w: 76, al: 'r' },
+      { h: t('bu.svc'), w: 76, al: 'r' },
+      { h: t('bu.colTotal'), w: 98, al: 'r' },
+    ],
+    D.rows.map(r => [
+      T('pm', r.p.id, 'title', r.p.title) + (r.j.total ? '' : ' — ' + t('bu.noCost')),
+      eqById(r.p.assetId)?.code || '',
+      pmEveryLbl(r.p),
+      String(r.jobs),
+      fmtDur(r.mh),
+      fmtK(r.lab),
+      fmtK(r.mat),
+      fmtK(r.svc),
+      fmtCur(r.total),
+    ]),
+    {
+      total: [
+        t('bu.subT'),
+        '',
+        '',
+        String(D.tot.jobs),
+        fmtDur(D.tot.mh),
+        fmtK(D.tot.lab),
+        fmtK(D.tot.mat),
+        fmtK(D.tot.svc),
+        fmtCur(D.tot.total),
+      ],
+    }
+  );
+  L.para(t('bu.how'), 7.5, 0, RC.muted);
+  if (D.missing.length) L.para(t('bu.missT', { n: D.missing.length }), 7.5, 0, RC.muted);
+  return d.build();
+}
+async function budPdf() {
+  if (RPT.busy) return;
+  const D = budData();
+  if (!D.rows.length) {
+    toast(t('bu.empty', { y: D.y }));
+    return;
+  }
+  RPT.busy = true;
+  toast(t('rp.building'));
+  try {
+    const blob = await budPdfBuild(D);
+    window.__lastReport = blob;
+    if (!S.dl) {
+      toast(t('rp.noSave'));
+      return;
+    }
+    const r = await S.dl.save({ filename: `maintenance-budget-${D.y}.pdf`, data: blob });
+    if (r?.status === 'saved' || r?.status === 'delivered') toast(t('rp.saved'));
+  } catch (e) {
+    if (e?.code === 'declined') return;
+    console.error(e);
+    toast(t('rp.fail'));
+  } finally {
+    RPT.busy = false;
+  }
+}
 function vSchedule() {
   if (S.schTab === 'year') return vYearPlan();
+  if (S.schTab === 'budget') return vBudget();
   const ps = [...S.pm].sort((a, b) => String(a.nextDue || '9').localeCompare(String(b.nextDue || '9')));
   const groups = { over: [], soon: [], later: [] };
   ps.forEach(p => groups[pmState(p).k].push(p));
@@ -13242,7 +14054,10 @@ function vSchedule() {
       return `<button type="button" class="pm bulk${on ? ' picked' : ''}" style="--c:${st.c}" data-act="bulk-toggle" data-id="pm:${p.id}">${chk(on)}<div style="min-width:0;flex:1"><div class="pm-title">${esc(T('pm', p.id, 'title', p.title))}</div><div class="pm-meta"><span>${e ? `<code>${esc(e.code)}</code> ${esc(eqN(e))}` : esc(t('row.noEq'))}</span><span class="interval">${esc(pmEveryLbl(p))}</span></div></div><span class="pill" style="--c:${st.c}">${esc(st.txt)}</span></button>`;
     }
     return `<div class="pm" style="--c:${st.c}"><div style="min-width:0"><div class="pm-title">${esc(T('pm', p.id, 'title', p.title))} ${p.demo ? exTag() : ''}</div>
-     <div class="pm-meta"><span>${e ? `<code>${esc(e.code)}</code> ${esc(eqN(e))}` : esc(t('row.noEq'))}</span><span class="interval">${esc(pmEveryLbl(p))}</span>${p.crew ? `<span>${esc(tv(p.crew))}</span>` : ''}<span>${esc(t('pm.last', { d: p.lastDone ? fmtDate(p.lastDone) : t('pm.never') }))}</span><span class="pi-tag">${esc(pmBasis(p) === 'fixed' ? t('pi.fixedS') : t('pi.doneS'))}${p.end ? ' · ' + esc(t('pi.until', { d: fmtDate(p.end) })) : ''}</span>${!wo && pmAutoOn() && p.auto !== false && p.nextDue ? `<span class="pa-when">${ico('cal')}${esc(pmAutoDay(p) <= today() ? t('pa.today') : t('pa.on', { d: fmtDate(pmAutoDay(p)) }))}</span>` : ''}${!wo && (!pmAutoOn() || p.auto === false) ? `<span class="pa-when off">${esc(t('pa.manual'))}</span>` : ''}</div></div>
+     <div class="pm-meta"><span>${e ? `<code>${esc(e.code)}</code> ${esc(eqN(e))}` : esc(t('row.noEq'))}</span><span class="interval">${esc(pmEveryLbl(p))}</span>${p.crew ? `<span>${esc(tv(p.crew))}</span>` : ''}${(() => {
+       const j = budJob(p);
+       return j.total ? `<span>${esc(t('bu.perVisit', { v: fmtCur(j.total) }))}</span>` : '';
+     })()}<span>${esc(t('pm.last', { d: p.lastDone ? fmtDate(p.lastDone) : t('pm.never') }))}</span><span class="pi-tag">${esc(pmBasis(p) === 'fixed' ? t('pi.fixedS') : t('pi.doneS'))}${p.end ? ' · ' + esc(t('pi.until', { d: fmtDate(p.end) })) : ''}</span>${!wo && pmAutoOn() && p.auto !== false && p.nextDue ? `<span class="pa-when">${ico('cal')}${esc(pmAutoDay(p) <= today() ? t('pa.today') : t('pa.on', { d: fmtDate(pmAutoDay(p)) }))}</span>` : ''}${!wo && (!pmAutoOn() || p.auto === false) ? `<span class="pa-when off">${esc(t('pa.manual'))}</span>` : ''}</div></div>
      <div class="pm-actions"><span class="pill" style="--c:${st.c}">${esc(st.txt)}</span>
      ${wo ? `<button class="btn sm" data-act="open-tk" data-id="${wo.id}">${esc(t('pm.openWo', { no: wo.no }))}</button>` : S.canWrite ? `<button class="btn sm primary" data-act="pm-wo" data-id="${p.id}">${esc(t('pm.createWo'))}</button>` : ''}
      ${S.canWrite && !wo ? `<button class="btn sm" data-act="pm-done" data-id="${p.id}">${esc(t('pm.markDone'))}</button>` : ''}
@@ -14705,6 +15520,10 @@ function pmForm(p) {
    ${fld('pEnd', 'pi.end', `${dateInp('pEnd', p.id ? p.end || '' : today().slice(0, 4) + '-12-31')}<div class="opt-row"><button type="button" data-act="pi-end" data-id="y0">${esc(t('pi.endYear', { y: today().slice(0, 4) }))}</button><button type="button" data-act="pi-end" data-id="y1">${esc(t('pi.endYear', { y: +today().slice(0, 4) + 1 }))}</button><button type="button" data-act="pi-end" data-id="none">${esc(t('pi.noEnd'))}</button></div>`)}
    <div class="fld full"><p class="pi-prev" id="pPrev"></p></div>
    ${fld('pEst', 'fp.est', durInputs('pEst', 'pEstM', p.estHours, '4'), 'full')}
+   ${fld('pPeople', 'fp.people', `<input id="pPeople" type="number" min="1" max="99" step="1" inputmode="numeric" value="${esc(p.crewN ?? '')}" placeholder="1">`)}
+   <div class="fld"><label for="pMat">${esc(t('fp.mat', { c: cur() }))}</label><input id="pMat" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(p.matCost ?? '')}" placeholder="${esc(t('res.optional'))}"></div>
+   <div class="fld"><label for="pSvc">${esc(t('fp.svc', { c: cur() }))}</label><input id="pSvc" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(p.svcCost ?? '')}" placeholder="${esc(t('res.optional'))}"></div>
+   <div class="fld full"><span class="hint">${esc(t('fp.costHint'))}</span></div>
    ${fld('pCat', 'fm.discipline', `<select id="pCat">${opts(CATS, p.category || 'Inspection')}</select>`)}
    ${fld('pResp', 'fm.resp', `<select id="pResp">${personOpts(p.respId || '', t('fm.nobody'))}</select>`)}
    ${fld('pAppr', 'fm.appr', `<select id="pAppr">${personOpts(p.apprId || '', t('fm.nobody'))}</select>`)}
@@ -14756,6 +15575,9 @@ async function submitPm() {
     crew: canon($('#pCrew').value.trim()),
     priority: f.prio,
     estHours: readDur('pEst', 'pEstM'),
+    crewN: numOrNull($('#pPeople').value),
+    matCost: numOrNull($('#pMat').value),
+    svcCost: numOrNull($('#pSvc').value),
     auto: $('#pAuto') ? $('#pAuto').checked : true,
     checklist: $('#pCl')
       .value.split('\n')
@@ -16548,7 +17370,7 @@ function vrPlay(mid) {
    A short sound (and vibration on phones) when something new arrives, and a system notification
    when the app is in the background. Each device remembers its own choice. */
 const SIG = {
-  icon: 'icons/icon-192.png?v=2',
+  icon: 'icons/mp3-icon-192.png',
   ctx: null,
   on: (() => {
     try {
@@ -16659,7 +17481,7 @@ async function sysNotify(title, body, go, force) {
     tag: 'mp-' + (go?.th || go?.tk || 'x'),
     renotify: true,
     icon: S.sb ? SIG.icon : undefined,
-    badge: S.sb ? 'icons/badge-96.png?v=2' : undefined,
+    badge: S.sb ? 'icons/mp3-badge-96.png' : undefined,
     data: { mpGo: go || null },
   };
   try {
@@ -20306,16 +21128,16 @@ async function loadDemo() {
     });
   }
   const pm = [
-    ['BC-01', 7, -2, 'Inspection', 'Mechanical crew', 2],
-    ['BC-05', 30, 2, 'Inspection', 'Mechanical crew', 3],
-    ['TT-02', 14, 5, 'Structural', 'Civil / structural', 4],
-    ['BC-02', 14, 0, 'Lubrication', 'Lubrication team', 2],
-    ['SU-01', 30, 1, 'Safety', 'Mechanical crew', 3],
-    ['SR-01', 90, 21, 'Lubrication', 'Lubrication team', 6],
-    ['SS-01', 180, 40, 'Electrical', 'Electrical crew', 4],
-    ['WH-01', 90, 12, 'Safety', 'Safety officer', 3],
+    ['BC-01', 7, -2, 'Inspection', 'Mechanical crew', 2, 2, 0, 0],
+    ['BC-05', 30, 2, 'Inspection', 'Mechanical crew', 3, 2, 40, 0],
+    ['TT-02', 14, 5, 'Structural', 'Civil / structural', 4, 2, 120, 0],
+    ['BC-02', 14, 0, 'Lubrication', 'Lubrication team', 2, 1, 65, 0],
+    ['SU-01', 30, 1, 'Safety', 'Mechanical crew', 3, 2, 0, 0],
+    ['SR-01', 90, 21, 'Lubrication', 'Lubrication team', 6, 2, 900, 0],
+    ['SS-01', 180, 40, 'Electrical', 'Electrical crew', 4, 2, 150, 1200],
+    ['WH-01', 90, 12, 'Safety', 'Safety officer', 3, 1, 0, 350],
   ];
-  for (const [code, iv, next, category, crew, est] of pm) {
+  for (const [code, iv, next, category, crew, est, crewN, matCost, svcCost] of pm) {
     const [title, cl] = D.pm[code];
     await Store.set('pm/ex-' + newId(), {
       title,
@@ -20329,6 +21151,9 @@ async function loadDemo() {
       crew,
       priority: 'medium',
       estHours: est,
+      crewN,
+      matCost,
+      svcCost,
       checklist: cl,
       openTicketId: null,
       demo: true,
@@ -21800,7 +22625,7 @@ async function asAI(text) {
   return null;
 }
 /* commands about Eddy himself: done at once, with or without Claude */
-const AS_VER = '1.21 (1 Dec 2026)';
+const AS_VER = '1.23 (10 Dec 2026)';
 function asQuick(text) {
   const s = text.toLowerCase().trim(),
     w = re => new RegExp('(^|[\\s,.!?])(' + re + ')(?=$|[\\s,.!?])', 'i').test(s);
@@ -21811,6 +22636,17 @@ function asQuick(text) {
     )
   )
     return { reply: t('ed.here'), delay: 700, run: asReport };
+  if (w('budget|annual budget|бюджет|бюджета|бюджет на год|ბიუჯეტი|ბიუჯეტს|ბიუჯეტის'))
+    return {
+      reply: t('ed.here'),
+      delay: 500,
+      run: () => {
+        closeSheet();
+        S.view = 'schedule';
+        S.schTab = 'budget';
+        renderAll();
+      },
+    };
   if (w('wake up|wake|проснись|просыпайся|подъём|გაიღვიძე|ადექი'))
     return {
       reply: t('ed.wake'),
@@ -23735,6 +24571,27 @@ document.addEventListener('click', async ev => {
         S.bulk = null;
         S.confirmRenew = false;
         renderAll();
+        break;
+      case 'bu-step':
+        S.bud.y += +id;
+        renderAll();
+        break;
+      case 'bu-by':
+        S.bud.by = id;
+        renderAll();
+        break;
+      case 'bu-cont':
+        S.bud.cont = id === '1';
+        renderAll();
+        break;
+      case 'bu-save':
+        await budSave();
+        break;
+      case 'bu-csv':
+        await budCsv();
+        break;
+      case 'bu-pdf':
+        await budPdf();
         break;
       case 'yp-step':
         S.yp += +id;
